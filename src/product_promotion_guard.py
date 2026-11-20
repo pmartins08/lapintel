@@ -182,6 +182,7 @@ def install(tracker_module) -> None:
                 "method": str(method),
                 "url": str(getattr(response, "url", url) or url),
                 "html": str(getattr(response, "text", "") or ""),
+                "response": response,
             }
         return response, profile, outcome
 
@@ -196,7 +197,9 @@ def install(tracker_module) -> None:
 
         title = str(result.get("titulo") or item.get("titulo") or "")
         store = str(result.get("loja") or item.get("loja") or "")
-        soup = BeautifulSoup(page["html"], "html.parser")
+        soup = getattr(page.get("response"), "_parsed_soup", None) or BeautifulSoup(
+            page["html"], "html.parser"
+        )
         promotions = extract_live_product_promotions(
             page["html"],
             store=store,

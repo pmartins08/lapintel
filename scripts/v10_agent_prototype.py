@@ -112,6 +112,11 @@ if HAS_PYDANTIC:
         tier: TierType
         should_notify_ntfy: bool
         audit_summary: str
+        artificial_discount: bool = False
+        promotion_authenticity: str = "UNVERIFIED_HISTORY"
+        cross_store_best_store: str | None = None
+        cross_store_best_price: float | None = None
+        cross_store_competitiveness: str = "SINGLE_STORE"
 
 else:
 
@@ -151,6 +156,11 @@ else:
         tier: TierType
         should_notify_ntfy: bool
         audit_summary: str
+        artificial_discount: bool = False
+        promotion_authenticity: str = "UNVERIFIED_HISTORY"
+        cross_store_best_store: str | None = None
+        cross_store_best_price: float | None = None
+        cross_store_competitiveness: str = "SINGLE_STORE"
         ineligibility_reason: str | None = None
 
 
@@ -184,6 +194,9 @@ def evaluate_laptop_deal_v10(
     is_new_condition: bool = True,
     in_stock_confirmed: bool = False,
     historical_bonus_pts: float = 0.0,
+    artificial_discount: bool = False,
+    peer_best_store: str | None = None,
+    peer_best_price_eur: float | None = None,
 ) -> str:
     """Calcula a elegibilidade, custo total e Value V9/V10 para um portátil.
 
@@ -214,9 +227,35 @@ def evaluate_laptop_deal_v10(
         is_new_condition: True se artigo novo (não recondicionado/usado).
         in_stock_confirmed: True se disponibilidade imediata confirmada.
         historical_bonus_pts: Bónus histórico validado (0.0 a 5.0 pontos).
+        artificial_discount: True quando o histórico deteta falso saldo / campanha artificial.
+        peer_best_store: Melhor loja concorrente identificada para o mesmo modelo (opcional).
+        peer_best_price_eur: Melhor preço de par concorrente para o mesmo modelo (opcional).
     """
     surcharge = NO_OS_SURCHARGE_EUR if os_status == "none_or_freedos" else 0.0
-    effective_price = round(max(0.0, listed_price_eur - promo_discount_eur) + surcharge, 2)
+    net_price = round(max(0.0, listed_price_eur - promo_discount_eur), 2)
+    effective_price = round(net_price + surcharge, 2)
+
+    if artificial_discount:
+        promotion_authenticity = "ARTIFICIAL_DISCOUNT"
+    elif historical_bonus_pts > 0.0:
+        promotion_authenticity = "GENUINE_DISCOUNT"
+    else:
+        promotion_authenticity = "UNVERIFIED_HISTORY"
+
+    best_store_out = peer_best_store
+    best_price_out = round(float(peer_best_price_eur), 2) if peer_best_price_eur is not None else None
+    if best_store_out and best_price_out is not None:
+        tolerance = max(5.0, best_price_out * 0.005)
+        if net_price < best_price_out - tolerance:
+            competitiveness = "MARKET_LEADER"
+            best_store_out = store
+            best_price_out = net_price
+        elif net_price <= best_price_out + tolerance:
+            competitiveness = "MARKET_LEADER" if best_store_out == store else "MARKET_ALIGNED"
+        else:
+            competitiveness = "UNCOMPETITIVE_VS_PEERS"
+    else:
+        competitiveness = "SINGLE_STORE"
 
     reasons: list[str] = []
     if not is_new_condition:
@@ -243,6 +282,11 @@ def evaluate_laptop_deal_v10(
             "value_score": 0.0,
             "tier": "Sem Tier",
             "should_notify_ntfy": False,
+            "artificial_discount": bool(artificial_discount),
+            "promotion_authenticity": promotion_authenticity,
+            "cross_store_best_store": best_store_out,
+            "cross_store_best_price": best_price_out,
+            "cross_store_competitiveness": competitiveness,
         }
         return json.dumps(payload, ensure_ascii=False)
 
@@ -288,7 +332,7 @@ def evaluate_laptop_deal_v10(
     price_adjustment = max(-15.0, min(18.0, price_delta / 25.0))
     base_value += price_adjustment
 
-    clamped_history = max(0.0, min(5.0, historical_bonus_pts))
+    clamped_history = 0.0 if artificial_discount else max(0.0, min(5.0, historical_bonus_pts))
     unified_value = round(
         min(150.0, (0.80 * base_value) + (0.30 * gaming_score) + clamped_history),
         2,
@@ -314,9 +358,15 @@ def evaluate_laptop_deal_v10(
             else "SO desconhecido (incerteza sinalizada)"
         )
     )
+    summary_notes: list[str] = []
+    if artificial_discount:
+        summary_notes.append("Falso saldo detetado (bónus histórico bloqueado)")
+    if best_store_out and best_price_out is not None:
+        summary_notes.append(f"Concorrência: {competitiveness} vs {best_store_out} {best_price_out:.2f} €")
+    notes_suffix = f" | {'; '.join(summary_notes)}" if summary_notes else ""
     summary = (
         f"[{tier}] {brand} {model_name} ({sku_or_mpn}) na {store}: "
-        f"{effective_price:.2f} € ({os_note}) -> Value {unified_value:.2f}"
+        f"{effective_price:.2f} € ({os_note}) -> Value {unified_value:.2f}{notes_suffix}"
     )
 
     payload = {
@@ -330,6 +380,11 @@ def evaluate_laptop_deal_v10(
         "tier": tier,
         "should_notify_ntfy": tier == "Diamante",
         "audit_summary": summary,
+        "artificial_discount": bool(artificial_discount),
+        "promotion_authenticity": promotion_authenticity,
+        "cross_store_best_store": best_store_out,
+        "cross_store_best_price": best_price_out,
+        "cross_store_competitiveness": competitiveness,
     }
     return json.dumps(payload, ensure_ascii=False)
 
@@ -506,6 +561,9 @@ def run_dry_run_demo() -> dict[str, Any]:
         is_new_condition=sample_spec.is_new_condition,
         in_stock_confirmed=sample_spec.in_stock_confirmed,
         historical_bonus_pts=4.0,
+        artificial_discount=False,
+        peer_best_store="PCDIGA",
+        peer_best_price_eur=1259.0,
     )
     eval_data = json.loads(eval_json)
 
@@ -519,6 +577,11 @@ def run_dry_run_demo() -> dict[str, Any]:
         tier=eval_data["tier"],
         should_notify_ntfy=eval_data["should_notify_ntfy"],
         audit_summary=eval_data["audit_summary"],
+        artificial_discount=eval_data["artificial_discount"],
+        promotion_authenticity=eval_data["promotion_authenticity"],
+        cross_store_best_store=eval_data["cross_store_best_store"],
+        cross_store_best_price=eval_data["cross_store_best_price"],
+        cross_store_competitiveness=eval_data["cross_store_competitiveness"],
     )
 
     if HAS_PYDANTIC and hasattr(decision, "model_dump"):
@@ -600,6 +663,17 @@ def to_canonical_decision(decision: DealDecision | dict[str, Any]) -> Any:
         "rejection_reason": data.get("ineligibility_reason"),
         "should_notify_ntfy": bool(data.get("should_notify_ntfy")),
         "timestamp": None,
+        "artificial_discount": bool(data.get("artificial_discount", False)),
+        "promotion_authenticity": str(data.get("promotion_authenticity") or "UNVERIFIED_HISTORY"),
+        "cross_store_best_store": data.get("cross_store_best_store"),
+        "cross_store_best_price": (
+            float(data["cross_store_best_price"])
+            if data.get("cross_store_best_price") is not None
+            else None
+        ),
+        "cross_store_competitiveness": str(
+            data.get("cross_store_competitiveness") or "SINGLE_STORE"
+        ),
     }
     if agent_contracts.HAS_PYDANTIC:
         return agent_contracts.DealDecision(**canonical_data)

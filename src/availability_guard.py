@@ -7,28 +7,29 @@ from bs4 import BeautifulSoup
 _LOCAL = threading.local()
 
 
-def availability(item, html, tracker):
+def availability(item, html, tracker, *, soup=None):
     if item.get('stock') is False:
         return {'status':'OUT_OF_STOCK', 'eligible':False, 'source':'live_stock'}
-    soup = BeautifulSoup(html or '', 'html.parser')
+    if item.get('loja') != 'Darty':
+        if item.get('stock') is True:
+            return {'status':'AVAILABLE', 'eligible':True, 'source':'live_stock'}
+        return {'status':'AVAILABILITY_UNCONFIRMED', 'eligible':False, 'source':'stock_missing'}
+    if soup is None:
+        soup = BeautifulSoup(html or '', 'html.parser')
     h1 = soup.find('h1')
     scope = h1.find_parent(id=re.compile(r'^ProductInfo-')) if h1 else None
     scope = scope or soup.find('main') or soup
     text = tracker.scraper.norm(scope.get_text(' ', strip=True))
-    if item.get('loja') == 'Darty':
-        # 1. Indicadores explícitos e prioritários de indisponibilidade ou restrição a loja física
-        if re.search(r'entrega ao dom[ií]cilio indispon[ií]vel|indispon[ií]vel para entrega|apenas recolha em loja|exclusivo loja|recolha em loja apenas', text):
-            return {'status':'STORE_ONLY_UNVERIFIED', 'eligible':False, 'source':'product_fulfilment', 'home_delivery':False}
-        if re.search(r'esgotado|fora de stock|artigo indispon[ií]vel', text):
-            return {'status':'OUT_OF_STOCK', 'eligible':False, 'source':'product_fulfilment', 'home_delivery':False}
-        # 2. Confirmação positiva com modalidade de entrega ao domicílio comprovada no âmbito do produto
-        if re.search(r'dispon[ií]vel para entrega ao dom[ií]cilio|entrega ao dom[ií]cilio dispon[ií]vel|receb[ea] em casa(?:\s+entrega|\s+em|\s+at[eé]|\s+previst[ao])?|entrega ao dom[ií]cilio\s+(?:(?:em|entre|at[eé])\s+)?\d|entrega\s+(?:ao dom[ií]cilio\s+)?(?:(?:em|entre|at[eé])\s+)?\d', text):
-            return {'status':'AVAILABLE', 'eligible':True, 'source':'product_fulfilment', 'home_delivery':True}
-        # 3. Fallback estrito quando não há prova inequívoca de modalidade de entrega ao domicílio
-        return {'status':'AVAILABILITY_UNCONFIRMED', 'eligible':False, 'source':'product_fulfilment_missing'}
-    if item.get('stock') is True:
-        return {'status':'AVAILABLE', 'eligible':True, 'source':'live_stock'}
-    return {'status':'AVAILABILITY_UNCONFIRMED', 'eligible':False, 'source':'stock_missing'}
+    # 1. Indicadores explícitos e prioritários de indisponibilidade ou restrição a loja física
+    if re.search(r'entrega ao dom[ií]cilio indispon[ií]vel|indispon[ií]vel para entrega|apenas recolha em loja|exclusivo loja|recolha em loja apenas', text):
+        return {'status':'STORE_ONLY_UNVERIFIED', 'eligible':False, 'source':'product_fulfilment', 'home_delivery':False}
+    if re.search(r'esgotado|fora de stock|artigo indispon[ií]vel', text):
+        return {'status':'OUT_OF_STOCK', 'eligible':False, 'source':'product_fulfilment', 'home_delivery':False}
+    # 2. Confirmação positiva com modalidade de entrega ao domicílio comprovada no âmbito do produto
+    if re.search(r'dispon[ií]vel para entrega ao dom[ií]cilio|entrega ao dom[ií]cilio dispon[ií]vel|receb[ea] em casa(?:\s+entrega|\s+em|\s+at[eé]|\s+previst[ao])?|entrega ao dom[ií]cilio\s+(?:(?:em|entre|at[eé])\s+)?\d|entrega\s+(?:ao dom[ií]cilio\s+)?(?:(?:em|entre|at[eé])\s+)?\d', text):
+        return {'status':'AVAILABLE', 'eligible':True, 'source':'product_fulfilment', 'home_delivery':True}
+    # 3. Fallback estrito quando não há prova inequívoca de modalidade de entrega ao domicílio
+    return {'status':'AVAILABILITY_UNCONFIRMED', 'eligible':False, 'source':'product_fulfilment_missing'}
 
 
 def fresh(data, settings):
@@ -55,15 +56,20 @@ def install(tracker):
         response, profile, outcome = fetch(url, config, timeout_s, store=store, method=method, **kwargs)
         if str(method).startswith('product') and response is not None and outcome == 'http_success':
             _LOCAL.html = str(getattr(response, 'text', '') or '')
+            _LOCAL.response = response
         return response, profile, outcome
 
     def enrich_offer(item, config):
         _LOCAL.html = None
+        _LOCAL.response = None
         result, status = enrich(item, config)
         html = getattr(_LOCAL, 'html', None)
+        response = getattr(_LOCAL, 'response', None)
         _LOCAL.html = None
+        _LOCAL.response = None
         if not status.get('error') and html:
-            data = availability(result, html, tracker)
+            cached_soup = getattr(response, '_parsed_soup', None)
+            data = availability(result, html, tracker, soup=cached_soup)
             data['checked_at'] = tracker.now_iso()
             result['offer_availability'] = data
             cache = tracker.bucket(result.get('loja')).setdefault('availability_by_url', {})

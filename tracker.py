@@ -23,6 +23,11 @@ from curl_cffi import requests
 import scraper
 from src.access_health import summarize_access
 
+try:
+    from fast_html import visible_title_and_text
+except ImportError:
+    from src.fast_html import visible_title_and_text
+
 
 VERSION = "8.8.1"
 COMPATIBLE_STATE_VERSIONS = {"8.5", "8.6", "8.6.1", "8.7", "8.7.1", "8.8", "8.8.1"}
@@ -382,11 +387,9 @@ def classify(response) -> tuple[str, bool]:
         raw_sample = scraper.norm(str(response.text or "")[:60000])
         if any(hint in raw_sample for hint in _CHALLENGE_RAW_HINTS):
             try:
-                soup = BeautifulSoup(response.text, "html.parser")
-                title = scraper.norm(soup.title.get_text(" ", strip=True) if soup.title else "")
-                for node in soup(["script", "style", "noscript"]):
-                    node.decompose()
-                visible = scraper.norm(" ".join(soup.stripped_strings))[:20000]
+                raw_title, raw_visible = visible_title_and_text(response.text, max_chars=25000)
+                title = scraper.norm(raw_title)
+                visible = scraper.norm(raw_visible)[:20000]
                 markers = (
                     "just a moment",
                     "checking your browser",
@@ -877,6 +880,10 @@ def enrich(item: dict, config: dict) -> tuple[dict, dict]:
         return item, {"error": "access_failed", "profile": profile, "access": access}
 
     soup = BeautifulSoup(response.text, "html.parser")
+    try:
+        setattr(response, "_parsed_soup", soup)
+    except Exception:
+        pass
     text = soup.get_text(" ", strip=True)
     structured = jsonld_primary_product(soup, str(response.url), item.get("titulo", ""))
     price_ld = float(structured["preco"]) if structured.get("preco") is not None else None
