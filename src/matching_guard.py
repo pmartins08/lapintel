@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from statistics import median
 
 from version import VERSION
 
@@ -154,6 +155,107 @@ def _identity_key(tracker_module, record: dict) -> str:
     return str(tracker_module.configuration_signature(item, spec))
 
 
+def evaluate_cross_store_dispersion(
+    tracker_module,
+    records: list[dict],
+    *,
+    settings: dict | None = None,
+) -> dict[str, dict]:
+    """Calcula a dispersão de preços entre lojas para o mesmo EAN/MPN sem conflitos técnicos."""
+    cfg = settings or {}
+    ambiguous = ambiguous_market_identifiers(tracker_module, records)
+    grouped: dict[str, list[dict]] = {}
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        item = record.get("item") or {}
+        spec = record.get("spec")
+        if isinstance(spec, dict):
+            spec.pop("cross_store_context", None)
+        if isinstance(item, dict):
+            item.pop("cross_store_context", None)
+        key = _market_key(item)
+        if not key or key in ambiguous or item.get("preco") is None:
+            continue
+        grouped.setdefault(key, []).append(record)
+
+    summary_by_key: dict[str, dict] = {}
+    for key, members in grouped.items():
+        store_prices: dict[str, float] = {}
+        for member in members:
+            item = member.get("item") or {}
+            store = str(item.get("loja") or "").strip()
+            if not store or item.get("preco") is None:
+                continue
+            price = float(item["preco"])
+            if store not in store_prices or price < store_prices[store]:
+                store_prices[store] = price
+
+        if len(store_prices) < 2:
+            for member in members:
+                single_ctx = {
+                    "available": False,
+                    "identity": key,
+                    "store_count": len(store_prices),
+                    "competitiveness": "SINGLE_STORE",
+                }
+                if isinstance(member.get("spec"), dict):
+                    member["spec"]["cross_store_context"] = single_ctx
+                if isinstance(member.get("item"), dict):
+                    member["item"]["cross_store_context"] = single_ctx
+            continue
+
+        best_store, best_price = min(store_prices.items(), key=lambda kv: (kv[1], kv[0]))
+        worst_store, worst_price = max(store_prices.items(), key=lambda kv: (kv[1], kv[0]))
+        peer_median = round(float(median(store_prices.values())), 2)
+        spread_eur = round(worst_price - best_price, 2)
+        spread_pct = round((spread_eur / best_price * 100.0) if best_price > 0 else 0.0, 2)
+        tolerance = max(float(cfg.get("price_confirmation_tolerance_eur", 5.0)), best_price * 0.005)
+
+        group_info = {
+            "identity": key,
+            "store_count": len(store_prices),
+            "stores": sorted(store_prices.keys()),
+            "best_store": best_store,
+            "best_price": round(best_price, 2),
+            "peer_median_price": peer_median,
+            "worst_store": worst_store,
+            "worst_price": round(worst_price, 2),
+            "spread_eur": spread_eur,
+            "spread_pct": spread_pct,
+        }
+        summary_by_key[key] = group_info
+
+        for member in members:
+            item = member.get("item") or {}
+            spec = member.get("spec")
+            offer_price = float(item.get("preco") or best_price)
+            delta_eur = round(offer_price - best_price, 2)
+            delta_pct = round((delta_eur / best_price * 100.0) if best_price > 0 else 0.0, 2)
+            is_cheapest = bool(offer_price <= best_price + tolerance)
+            if is_cheapest and spread_eur > tolerance:
+                comp = "MARKET_LEADER"
+            elif offer_price > peer_median + tolerance:
+                comp = "UNCOMPETITIVE_VS_PEERS"
+            else:
+                comp = "MARKET_ALIGNED"
+
+            ctx = {
+                "available": True,
+                **group_info,
+                "delta_vs_best_eur": delta_eur,
+                "delta_vs_best_pct": delta_pct,
+                "is_cheapest_store": is_cheapest,
+                "competitiveness": comp,
+            }
+            if isinstance(spec, dict):
+                spec["cross_store_context"] = ctx
+            if isinstance(item, dict):
+                item["cross_store_context"] = ctx
+
+    return summary_by_key
+
+
 def _identity_summary(tracker_module, records: list[dict]) -> list[dict]:
     grouped: dict[str, list[dict]] = {}
     for record in records:
@@ -162,21 +264,38 @@ def _identity_summary(tracker_module, records: list[dict]) -> list[dict]:
     rows: list[dict] = []
     for key, members in grouped.items():
         offers = []
+        store_prices: dict[str, float] = {}
         for member in members:
             item = member.get("item") or {}
             spec = member.get("spec") or {}
+            store = item.get("loja")
+            price = item.get("preco")
+            if store and price is not None:
+                p_val = float(price)
+                if str(store) not in store_prices or p_val < store_prices[str(store)]:
+                    store_prices[str(store)] = p_val
             offers.append({
-                "store": item.get("loja"), "url": item.get("url"), "title": item.get("titulo"),
-                "price": item.get("preco"), "ean": item.get("ean"), "mpn": item.get("mpn"),
+                "store": store, "url": item.get("url"), "title": item.get("titulo"),
+                "price": price, "ean": item.get("ean"), "mpn": item.get("mpn"),
                 "cpu": spec.get("cpu_modelo"), "gpu": spec.get("gpu_modelo") or spec.get("gpu_tipo"),
                 "ram_gb": spec.get("ram_gb"), "storage_tb": spec.get("armazenamento_tb"),
                 "resolution": spec.get("ecra_res"), "refresh_hz": spec.get("ecra_hz"),
             })
-        rows.append({
+        entry = {
             "identity": key,
             "stores": sorted({str(row.get("store")) for row in offers if row.get("store")}),
             "offers": offers,
-        })
+        }
+        if len(store_prices) >= 2:
+            best_store, best_price = min(store_prices.items(), key=lambda kv: (kv[1], kv[0]))
+            worst_price = max(store_prices.values())
+            spread_eur = round(worst_price - best_price, 2)
+            entry["best_store"] = best_store
+            entry["best_price"] = round(best_price, 2)
+            entry["peer_median_price"] = round(float(median(store_prices.values())), 2)
+            entry["spread_eur"] = spread_eur
+            entry["spread_pct"] = round((spread_eur / best_price * 100.0) if best_price > 0 else 0.0, 2)
+        rows.append(entry)
     rows.sort(key=lambda row: (-len(row["stores"]), row["identity"]))
     return rows
 
@@ -245,7 +364,9 @@ def install(tracker_module) -> None:
                 spec.pop(field, None)
 
         if not ambiguous:
-            return base_market_evidence(records, settings)
+            summary = base_market_evidence(records, settings)
+            evaluate_cross_store_dispersion(tracker_module, records, settings=settings)
+            return summary
 
         sentinel = object()
         backups: list[tuple[dict, object, object]] = []
@@ -277,6 +398,7 @@ def install(tracker_module) -> None:
                 else:
                     item["mpn"] = mpn
 
+        evaluate_cross_store_dispersion(tracker_module, records, settings=settings)
         summary = dict(summary or {})
         summary["identity_conflicts"] = len(ambiguous)
         summary["identity_conflict_offers"] = affected

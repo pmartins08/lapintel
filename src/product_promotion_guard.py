@@ -65,9 +65,14 @@ def probe_due(
     return age_hours >= ttl
 
 
-def _targeted_promotion_contexts(html: str) -> list[str]:
+def _targeted_promotion_contexts(html: str, *, soup: BeautifulSoup | None = None) -> list[str]:
     """Extrai apenas blocos pequenos que parecem promoções ligadas ao checkout."""
-    soup = BeautifulSoup(html or "", "html.parser")
+    raw_lower = str(html or "").lower()
+    if ("%" not in raw_lower and "€" not in raw_lower) or not any(
+        kw in raw_lower for kw in ("carrinho", "cup", "código", "codigo")
+    ):
+        return []
+    soup = soup or BeautifulSoup(html or "", "html.parser")
     contexts: list[str] = []
     seen: set[str] = set()
     for node in soup.find_all(string=True):
@@ -96,12 +101,21 @@ def _targeted_promotion_contexts(html: str) -> list[str]:
     return contexts[:20]
 
 
-def extract_live_product_promotions(html: str, *, store: str, title: str = "") -> list[dict]:
+def extract_live_product_promotions(
+    html: str,
+    *,
+    store: str,
+    title: str = "",
+    soup: BeautifulSoup | None = None,
+) -> list[dict]:
     """Deteta promoções explícitas na própria ficha, sem inventar desconto a partir do PVPR."""
+    parsed_soup = soup or BeautifulSoup(html or "", "html.parser")
     promotions = list(
-        promotion_value.extract_product_promotions(html, store=store, title=title)
+        promotion_value.extract_product_promotions(
+            html, store=store, title=title, soup=parsed_soup
+        )
     )
-    for context in _targeted_promotion_contexts(html):
+    for context in _targeted_promotion_contexts(html, soup=parsed_soup):
         promotions.extend(
             promotion_value.parse_promotion_text(
                 context,
@@ -182,10 +196,12 @@ def install(tracker_module) -> None:
 
         title = str(result.get("titulo") or item.get("titulo") or "")
         store = str(result.get("loja") or item.get("loja") or "")
+        soup = BeautifulSoup(page["html"], "html.parser")
         promotions = extract_live_product_promotions(
             page["html"],
             store=store,
             title=title,
+            soup=soup,
         )
         checked_at = tracker_module.now_iso()
         result["product_promotion_checked_at"] = checked_at
@@ -198,7 +214,6 @@ def install(tracker_module) -> None:
             [*(result.get("promotions") or []), *promotions]
         )
 
-        soup = BeautifulSoup(page["html"], "html.parser")
         structured_price = _structured_price(
             tracker_module,
             soup,

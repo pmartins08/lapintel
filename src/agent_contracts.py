@@ -82,6 +82,9 @@ if HAS_PYDANTIC:
         timestamp: str | None = None
         artificial_discount: bool = False
         promotion_authenticity: str = "UNVERIFIED_HISTORY"
+        cross_store_best_store: str | None = None
+        cross_store_best_price: float | None = None
+        cross_store_competitiveness: str = "SINGLE_STORE"
 
 else:
     @dataclass
@@ -142,6 +145,9 @@ else:
         timestamp: str | None = None
         artificial_discount: bool = False
         promotion_authenticity: str = "UNVERIFIED_HISTORY"
+        cross_store_best_store: str | None = None
+        cross_store_best_price: float | None = None
+        cross_store_competitiveness: str = "SINGLE_STORE"
 
 
 # =============================================================================
@@ -240,6 +246,15 @@ def decision_from_assessment(item: dict[str, Any], spec: dict[str, Any], assessm
         rejection_reason = alerts[0] if alerts else "Oferta rejeitada pelos critérios de seleção"
 
     hist = assessment.get("historical_price") if isinstance(assessment.get("historical_price"), dict) else {}
+    cross = (
+        spec.get("cross_store_context")
+        if isinstance(spec.get("cross_store_context"), dict)
+        else item.get("cross_store_context")
+        if isinstance(item.get("cross_store_context"), dict)
+        else assessment.get("cross_store_context")
+        if isinstance(assessment.get("cross_store_context"), dict)
+        else {}
+    )
 
     decision_data = {
         "url": str(item.get("url") or spec.get("page_url") or ""),
@@ -257,6 +272,9 @@ def decision_from_assessment(item: dict[str, Any], spec: dict[str, Any], assessm
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "artificial_discount": bool(hist.get("artificial_discount", False)),
         "promotion_authenticity": str(hist.get("promotion_authenticity") or "UNVERIFIED_HISTORY"),
+        "cross_store_best_store": cross.get("best_store"),
+        "cross_store_best_price": float(cross["best_price"]) if cross.get("best_price") is not None else None,
+        "cross_store_competitiveness": str(cross.get("competitiveness") or "SINGLE_STORE"),
     }
 
     if HAS_PYDANTIC:

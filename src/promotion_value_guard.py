@@ -297,8 +297,8 @@ def parse_promotion_text(text: str, *, source: str = "page", eligibility: str = 
     return dedupe(out)
 
 
-def _product_context(html: str, title: str) -> str:
-    soup = BeautifulSoup(html or "", "html.parser")
+def _product_context(html: str, title: str, *, soup: BeautifulSoup | None = None) -> str:
+    soup = soup or BeautifulSoup(html or "", "html.parser")
     h1 = soup.find("h1")
     if h1:
         node = h1
@@ -323,6 +323,12 @@ def _product_context(html: str, title: str) -> str:
     return text[:9000]
 
 
-def extract_product_promotions(html: str, *, store: str, title: str = "") -> list[dict]:
-    context = _product_context(html, title)
+def extract_product_promotions(
+    html: str,
+    *,
+    store: str,
+    title: str = "",
+    soup: BeautifulSoup | None = None,
+) -> list[dict]:
+    context = _product_context(html, title, soup=soup)
     return parse_promotion_text(context, source="product_page", eligibility="explicit")

@@ -234,6 +234,49 @@ class MatchingGuardTests(unittest.TestCase):
             self.assertTrue(path.exists())
             self.assertEqual(run["matching_state_conflicts"], 1)
 
+    def test_cross_store_dispersion_identifies_market_leader_and_uncompetitive_peers(self):
+        tracker = self._tracker()
+        records = [
+            {
+                "item": {"ean": "4711636047258", "loja": "Globaldata", "url": "https://gd/item", "titulo": "Laptop X", "preco": 1199.0},
+                "spec": {"cpu_modelo": "ryzen 7 8845hs", "gpu_modelo": "rtx 5060", "ram_gb": 32, "armazenamento_tb": 1.0},
+            },
+            {
+                "item": {"ean": "4711636047258", "loja": "FNAC", "url": "https://fnac/item", "titulo": "Laptop X", "preco": 1299.0},
+                "spec": {"cpu_modelo": "ryzen 7 8845hs", "gpu_modelo": "rtx 5060", "ram_gb": 32, "armazenamento_tb": 1.0},
+            },
+            {
+                "item": {"ean": "4711636047258", "loja": "Darty", "url": "https://darty/item", "titulo": "Laptop X", "preco": 1399.0},
+                "spec": {"cpu_modelo": "ryzen 7 8845hs", "gpu_modelo": "rtx 5060", "ram_gb": 32, "armazenamento_tb": 1.0},
+            },
+        ]
+        tracker.apply_exact_market_price_evidence(records, {})
+
+        ctx_gd = records[0]["spec"]["cross_store_context"]
+        self.assertEqual(ctx_gd["competitiveness"], "MARKET_LEADER")
+        self.assertTrue(ctx_gd["is_cheapest_store"])
+        self.assertEqual(ctx_gd["best_store"], "Globaldata")
+        self.assertEqual(ctx_gd["best_price"], 1199.0)
+        self.assertEqual(ctx_gd["peer_median_price"], 1299.0)
+        self.assertEqual(ctx_gd["spread_eur"], 200.0)
+
+        ctx_fnac = records[1]["spec"]["cross_store_context"]
+        self.assertEqual(ctx_fnac["competitiveness"], "MARKET_ALIGNED")
+        self.assertEqual(ctx_fnac["delta_vs_best_eur"], 100.0)
+
+        ctx_darty = records[2]["spec"]["cross_store_context"]
+        self.assertEqual(ctx_darty["competitiveness"], "UNCOMPETITIVE_VS_PEERS")
+        self.assertEqual(ctx_darty["delta_vs_best_eur"], 200.0)
+
+    def test_cross_store_dispersion_skips_conflicting_hardware_variants(self):
+        tracker = self._tracker()
+        records = self._conflicting_records()
+        summary = matching_guard.evaluate_cross_store_dispersion(tracker, records, settings={})
+        self.assertEqual(summary, {})
+        for record in records:
+            self.assertNotIn("cross_store_context", record["spec"])
+            self.assertNotIn("cross_store_context", record["item"])
+
 
 if __name__ == "__main__":
     unittest.main()

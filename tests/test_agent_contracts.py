@@ -214,3 +214,31 @@ class AgentContractsTests(unittest.TestCase):
         decision = decision_from_assessment(item, spec, assessment)
         self.assertTrue(decision.artificial_discount)
         self.assertEqual(decision.promotion_authenticity, "ARTIFICIAL_DISCOUNT")
+
+    def test_decision_from_assessment_propagates_cross_store_dispersion(self):
+        item = {
+            "url": "https://example.test/laptop-expensive-peer",
+            "loja": "Darty",
+            "titulo": "Portátil Caro vs Concorrência",
+            "preco": 1399.0,
+            "stock": True,
+        }
+        spec = {
+            "os_status": "windows",
+            "cross_store_context": {
+                "best_store": "Globaldata",
+                "best_price": 1199.0,
+                "competitiveness": "UNCOMPETITIVE_VS_PEERS",
+            },
+        }
+        assessment = {
+            "status": "ACEITE",
+            "tier": "PRATA",
+            "value_score": 96.0,
+            "purchase_total_eur": 1399.0,
+            "installation_cost_eur": 0.0,
+        }
+        decision = decision_from_assessment(item, spec, assessment)
+        self.assertEqual(decision.cross_store_best_store, "Globaldata")
+        self.assertEqual(decision.cross_store_best_price, 1199.0)
+        self.assertEqual(decision.cross_store_competitiveness, "UNCOMPETITIVE_VS_PEERS")

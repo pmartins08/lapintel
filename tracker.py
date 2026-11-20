@@ -349,6 +349,26 @@ def _looks_like_xml(response) -> bool:
     return prefix.startswith("<?xml") or prefix.startswith("<urlset") or prefix.startswith("<sitemapindex")
 
 
+def _looks_like_json(response) -> bool:
+    content_type = str(response.headers.get("Content-Type", "")).lower()
+    if "json" in content_type:
+        return True
+    prefix = str(response.text or "").lstrip()[:40]
+    return prefix.startswith(("{", "["))
+
+
+_CHALLENGE_RAW_HINTS = (
+    "just a moment",
+    "checking your browser",
+    "verify you are human",
+    "access denied",
+    "robot check",
+    "are you a robot",
+    "captcha",
+    "cf-chl-",
+)
+
+
 def classify(response) -> tuple[str, bool]:
     if response is None:
         return "no_response", True
@@ -358,26 +378,28 @@ def classify(response) -> tuple[str, bool]:
     if code == 404:
         return "http_404", False
 
-    if not _looks_like_xml(response):
-        try:
-            soup = BeautifulSoup(response.text, "html.parser")
-            title = scraper.norm(soup.title.get_text(" ", strip=True) if soup.title else "")
-            for node in soup(["script", "style", "noscript"]):
-                node.decompose()
-            visible = scraper.norm(" ".join(soup.stripped_strings))[:20000]
-            markers = (
-                "just a moment",
-                "checking your browser",
-                "verify you are human",
-                "access denied",
-                "robot check",
-                "are you a robot",
-                "captcha",
-            )
-            if any(marker in title or marker in visible for marker in markers) or "cf-chl-" in title:
-                return "challenge", True
-        except Exception:
-            pass
+    if not _looks_like_xml(response) and not _looks_like_json(response):
+        raw_sample = scraper.norm(str(response.text or "")[:60000])
+        if any(hint in raw_sample for hint in _CHALLENGE_RAW_HINTS):
+            try:
+                soup = BeautifulSoup(response.text, "html.parser")
+                title = scraper.norm(soup.title.get_text(" ", strip=True) if soup.title else "")
+                for node in soup(["script", "style", "noscript"]):
+                    node.decompose()
+                visible = scraper.norm(" ".join(soup.stripped_strings))[:20000]
+                markers = (
+                    "just a moment",
+                    "checking your browser",
+                    "verify you are human",
+                    "access denied",
+                    "robot check",
+                    "are you a robot",
+                    "captcha",
+                )
+                if any(marker in title or marker in visible for marker in markers) or "cf-chl-" in title:
+                    return "challenge", True
+            except Exception:
+                pass
     return (f"http_{code}", False) if code >= 400 else ("http_success", False)
 
 
