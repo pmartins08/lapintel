@@ -1,0 +1,262 @@
+# Evolução do Rastreador de Portáteis (LapIntel PT) — V1 → V8.8.4 → V9 → V10
+
+> De um script simples para vigiar o preço de um único ASUS TUF a um motor auditável de inteligência de mercado de portáteis em Portugal, preparado para a próxima geração multi-agente.
+
+---
+
+## V1 — A ideia inicial: um portátil, várias lojas
+
+No início, o sistema não tentava decidir qual era o melhor portátil do mercado. Essa escolha já tinha sido feita à mão: o alvo era um **ASUS TUF** específico.
+
+```text
+[ASUS TUF escolhido manualmente]
+        │
+        ▼
+  Procurar em várias lojas
+        │
+        ▼
+  Extrair preços ──► Comparar ──► Notificar
+```
+
+Parecia um problema pequeno, mas expôs logo todos os desafios que moldariam o projeto inteiro: HTML inconsistente entre lojas, preços carregados apenas via JavaScript, promoções com valores antigos misturados, sistemas anti-bot, produtos com nomes quase iguais e fichas técnicas incompletas.
+
+---
+
+## V2 → V4 — Aprender a observar o mercado
+
+- **V2 — A extração passa a ser o problema principal:** o mesmo preço podia surgir no HTML visível, em meta tags, em JSON estruturado (`JSON-LD`) ou apenas depois de JavaScript.
+- **V3 — Experiência fora do GitHub (Apify):** o projeto passou temporariamente pelo Apify para testar infraestrutura dedicada a scraping e automação de browser.
+- **V4 — Primeira prova de conceito real:** o sistema conseguiu extrair o preço do ASUS TUF em praticamente todas as lojas pretendidas (com a Worten a manter-se como a exceção mais resistente). Provado o conceito, o projeto regressou ao GitHub.
+
+---
+
+## V5 — A pergunta que mudou o projeto
+
+A grande viragem não foi técnica — foi conceptual:
+
+> *"Se já conseguimos comparar este portátil entre lojas, porque temos de ser nós a escolher manualmente todos os modelos que o sistema analisa?"*
+
+```text
+ANTES (V1–V4):  Nós escolhemos ──► Sistema compara
+AGORA (V5+):    Sistema descobre ──► Sistema analisa ──► Sistema escolhe
+```
+
+Aqui o projeto deixou de ser um simples rastreador de preços e começou a tornar-se um **motor de descoberta e decisão**.
+
+---
+
+## V6 — Nasce o cérebro
+
+Para escolher autonomamente, o sistema precisava de traduzir *"o que é um bom portátil para este utilizador"* em critérios objetivos. Nasceu o cérebro de quatro dimensões:
+
+- **FEUP** — produtividade, engenharia, programação e utilização universitária;
+- **Gaming** — desempenho gráfico e adequação a jogos;
+- **Longevidade** — margem de RAM, CPU e GPU para vários anos de uso;
+- **Portabilidade** — peso, autonomia e adequação ao transporte diário.
+
+CPU, GPU, RAM, SSD, VRAM e ecrã deixaram de ser texto solto e passaram a variáveis estruturadas de decisão. Na mesma fase, o workflow ganhou velocidade ao remover dependências pesadas como Playwright/Chromium.
+
+---
+
+## V7 — Qualidade não chega: nasce o Value
+
+Um portátil excelente a 3.000 € não é automaticamente uma boa compra. A V7 introduziu o **Value Score**, cruzando capacidade técnica, perfil de utilização e preço real, e organizou o mercado em patamares claros:
+
+```text
+Bronze  ──►  Prata  ──►  Ouro  ──►  Diamante
+```
+
+---
+
+## V8.0 → V8.7 — De script isolado a sistema modular
+
+A linha V8 transformou anos de aprendizagem incremental numa arquitetura em camadas, onde cada problema fica contido num módulo responsável:
+
+```text
+Mercado ──► Descoberta ──► Extração ──► Identidade ──► Validação ──► Cérebro ──► Value ──► Decisão ──► ntfy
+```
+
+- **V8.1 → V8.4 — Acesso adaptativo e budgets formais:** o crawler passou a aprender quais métodos e perfis (`curl_cffi`) funcionavam melhor em cada loja e impôs limites estritos de pedidos, tempo, páginas e fichas. Regra de ouro: **nenhuma loja pode comprometer a execução inteira**.
+- **V8.5 — Paginação, cache útil e histórico:** as especificações relativamente imutáveis passaram a ser reutilizadas por cache, mantendo o preço com tratamento mais volátil.
+- **V8.6 → V8.7 — Matching cross-store e identidade progressiva:** o sistema começou a reconhecer quando duas URLs de lojas diferentes apontam para a mesma configuração, usando EAN/GTIN, MPN, SKU e hardware (`EXATO · FORTE · PROVÁVEL · NÃO FUNDIR`), enriquecendo a identidade progressivamente ao longo das execuções.
+
+---
+
+## V8.8 → V8.8.4 — Aprender a desconfiar dos próprios dados
+
+Um erro marcante moldou toda a segurança do projeto: um portátil próximo de **4.999 €** foi lido como **499 €**. O cérebro cumpriu o seu papel e classificou-o como uma oportunidade extraordinária — o problema estava **antes** do cérebro.
+
+- **V8.8 — Price Guard:** o preço deixou de ser um número cego e passou a exigir evidência independente (JSON-LD, metadata, preço visível). Sem confirmação suficiente, a oferta entra em **quarentena** (`PRICE_UNCONFIRMED` / `PRICE_CONFLICT`) e nunca gera um falso Diamante.
+- **V8.8.2 — Market Guard (desacordo de mercado):** se várias lojas concordam num preço próximo de 1.500 € para o mesmo EAN/MPN exato e uma loja isolada anuncia 499 € sem prova forte, o sistema coloca-a em quarentena.
+- **V8.8.3 — Brain Guard:** camada de regressões testadas para corrigir lacunas técnicas comprovadas — como a longevidade de capacidades intermédias de RAM (24 GB) — sem reescrever arbitrariamente o cérebro base.
+- **V8.8.4 — Verified Market Outlier:** o sistema aprendeu o inverso do problema anterior — **um preço muito abaixo do mercado pode ser uma promoção real**. Quando a própria ficha comprova o preço com evidência `HIGH`, o desconto sobrevive ao desacordo de mercado. Nesta versão entrou também a **Darty** e o heartbeat redundante no workflow.
+
+---
+
+## V8.8.5 → V8.8.9 — Promo Intelligence, GPU/iGPU, Cobertura Resiliente e Fecho da Era V8
+
+As últimas revisões da linha V8 levaram o motor à maturidade operacional e consolidaram a identidade **LapIntel PT — Laptop Market Intelligence Engine**:
+
+- **V8.8.5 — Promo Intelligence e histórico de 90 dias:** campanhas deixaram de ser páginas isoladas e passaram a alterar o preço efetivo e o Value; o histórico ganhou uma janela diária compacta de 90 dias por EAN/MPN.
+- **V8.8.6 — Confiança GPU e eficiência:** Ouro e Diamante passaram a exigir GPU confirmada por modelo e classe conhecida; rotas promocionais passaram a ser medidas pelo rendimento.
+- **V8.8.7 — iGPU Intelligence:** gráficos integrados modernos (como **Intel Arc 140V/130V** e **AMD Radeon 780M/860M/880M/890M**) deixaram de cair todos no fallback genérico e ganharam classes próprias e conservadoras.
+- **V8.8.8 — Coverage Guard e `state_epoch`:** proteção de rotas improdutivas em cooldown, recuperação controlada de leads e introdução de época de estado (`8.8.8-refresh-1`) para merges seguros sem perder aprendizagem.
+- **V8.8.9 — Reorganização e fecho do ciclo V8:** módulos auxiliares organizados em `src/`, fallback de catálogo JSON público da **Darty**, suporte opcional a feeds Awin e influência contínua do Gaming no tier (`Value > 120 ⇒ DIAMANTE`).
+  - **Marco validado V8.8.9:** **325 testes**, **9 lojas** (6/9 úteis), **356 candidatos**, 300 avaliados e **230 aceites** em 341,6 s — com destaque para a campanha paginada da Rádio Popular (*50 € por cada 250 €*), que trouxe 3 Diamantes à tona (Lenovo Legion 5 `123,6` e dois ASUS TUF A16 `123,3` e `121,9`).
+
+---
+
+## V9.0.0-beta.1 → V9.0.0-beta.12 — Decision Truth, Expansão a 15 Lojas e Compra Concluída
+
+Entre setembro e outubro de 2026, a linha V9 beta refinou o rigor económico e técnico até concretizar o objetivo que deu origem ao projeto:
+
+- **V9.0.0-beta.1 → beta.9 (Decision Truth e identidade forte):**
+  - Unificação da verdade de decisão em histórico, resumos e auditoria E2E.
+  - Deteção de promoções live na ficha, alertas de quedas materiais de preço, GTIN canónico e discovery por índice de pesquisa (`INDEX_ONLY` nunca entra no cérebro sem confirmação live `HIGH`).
+- **V9.0.0-beta.10 (Expansão 9 → 15 lojas e abertura de marcas):**
+  - Orçamento ajustado para **1.400 € preferencial / 1.600 € máximo** e limiar **Diamante ≥ 120**.
+  - Adição de 6 novas fontes (**You Get, Tek4life, Auchan, MEO, Clickfiel e Novo Atalho**), passando de 9 para **15 lojas configuradas**, e inclusão de **Acer** e **Gigabyte** nas marcas elegíveis.
+- **V9.0.0-beta.11 (Disponibilidade obrigatória e contexto técnico no cérebro):**
+  - Ofertas sem stock confirmado ou com entrega por provar passaram a ser barradas **antes** do cálculo de Value (sem tier nem alerta).
+  - **TGP** (com curva limitada e não linear) e qualidade real do ecrã (**brilho SDR em nits, gamut sRGB/DCI-P3/NTSC, tipo de painel e área útil**) passaram a pontuar dentro do cérebro.
+- **V9.0.0-beta.12 (Compra concluída e manutenção silenciosa):**
+  - O objetivo real cumpriu-se com a compra do **ASUS TUF A16 adquirido na Worten**.
+  - Consolidação da **fórmula unificada do Value** (`0,80 × BaseValue + 0,20 × (Gaming × 1,5) + BonusHistorico`, teto 150), custo mandatório de **+110 € para equipamentos Sem SO / FreeDOS** (incluído no teto de 1.600 €), exclusão estrita de **teclados espanhóis (`ES`)** e **artigos usados/recondicionados/exposição**, histórico 30/60/90 dias e passagem a **manutenção silenciosa** (NTFY exclusivo para **Diamante ≥ 120** em stock, heartbeat desligado).
+
+---
+
+## V9.0.0 Estável & Nova Fase de Evolução (Novembro–Dezembro 2026 — Fases 1 a 4.3)
+
+A partir da baseline `beta.12`, iniciou-se uma nova etapa focada em qualidade de dados, eliminação de falsas rejeições, inteligência económica de mercado, performance e preparação arquitetural para a V10.
+
+```text
+[V9.0.0-beta.12]
+      │
+      ▼
+ Fase 1: Sync 6h/24h + Refreshes 12→48 + Lenovo/HP ──► V9.0.0 Estável (+45,7% aceites)
+      │
+      ▼
+ System Guardian: 8 Pilares Inegociáveis + Auditoria obrigatória no CI
+      │
+      ▼
+ Fase 2: Profundidade 9 Lojas + Recuperação Darty (0→28 aceites) + SO PT + Contratos V9↔V10
+      │
+      ▼
+ Fase 3: Deteção de Falsos Saldos (ARTIFICIAL_DISCOUNT) + Volatilidade (Run #514: 194 aceites)
+      │
+      ▼
+ Fase 4.1 & 4.2: Dispersão Cross-Store + fast_html + Reutilização DOM (360→120 parses) + V10 SDK
+      │
+      ▼
+ Fase 4.3 (Opção B): Enriquecimento Técnico de SKU — TGP (9,1%→27,3%), Ecrã e HP/Lenovo (476 testes)
+```
+
+### Fase 1 & Promoção a V9.0.0 Estável
+- **Desacoplamento temporal 6h vs. 24h (`src/availability_guard.py`):** sincronização entre o TTL curto de disponibilidade (**6 horas**) e a cache de hardware (**24 horas**), forçando refresh live quando o stock expira em lojas sem texto explícito na listagem (`Auchan`, `Clickfiel`, `Rádio Popular`, `Darty`).
+- **Refreshes e enriquecimento oficial:** quota de refreshes de preço live alargada de **12 → 48** por execução; reabertura gradual de fichas antigas sem `os_status`; ativação oficial de **Lenovo PSREF** e **HP Support** (`8/run`, `4/marca`).
+- **Promoção a `9.0.0` Estável:** validada em produção com uma subida de **94 → 137 ofertas aceites (+45,7%)**, reativando candidatos em Novo Atalho, Rádio Popular, Tek4life e UPTECHBOX.
+
+### System Guardian — Os 8 Pilares Inegociáveis
+- Instituição do **Agente 4 — Salvaguardador do Sistema** (`docs/SYSTEM_GUARDIAN_BASELINE.md` e `scripts/system_guardian_audit.py`), integrado como barreira obrigatória no CI (`.github/workflows/ci.yml`).
+- Protege automaticamente com protocolo de veto os 8 pilares fundamentais: foco exclusivo em portáteis, fórmula unificada do Value, penalização de +110 € sem SO, exclusão de teclados `ES` e usados/exposição, orçamento 1.400 €/1.600 €, alertas NTFY apenas Diamante ≥ 120 em stock, sincronização 6h/24h e integridade total da suite de testes.
+
+### Profundidade nas 9 Lojas Ativas & Recuperação da Darty (Fase 2)
+- **Profundidade controlada nas 9 lojas ativas:** expansão de limites por loja (`max_requests_per_store` 60 → 65, novas rotas gaming e limites de catálogo JSON) mantendo o teto global seguro, acompanhada por **isolamento de variantes em cache por EAN/MPN** para impedir mistura de configurações na mesma URL.
+- **Recuperação da Darty:** endurecimento das expressões regulares de entrega ao domicílio em `availability_guard.py`, distinguindo inequivocamente entre *entrega ao domicílio confirmada*, *apenas recolha em loja* e *esgotado*. Na **Run #514**, a Darty passou de **0 para 28 ofertas aceites**, com **0 rejeições por disponibilidade**.
+- **SO em lojas portuguesas & Contratos V9 ↔ V10:** reconhecimento de abreviaturas PT (`s/ so`, `s/ s.o.`, `nao incluido`, `w10`/`w11`) em `src/purchase_policy.py` e formalização dos contratos canónicos de interface (`DiscoveryCandidate`, `LaptopSpecExtraction`, `DealDecision`) em `src/agent_contracts.py`, já ligados ao enriquecimento oficial (Lenovo PSREF / HP Support) e ao protótipo V10.
+
+### Fase 3 — Deteção de Falsos Saldos e Volatilidade de Preços
+- Implementação de `evaluate_promotion_authenticity` e cálculo de `volatility_pct` / `delta_vs_median_pct` em `src/historical_guard.py`.
+- O motor distingue agora **descontos genuínos (`GENUINE_DISCOUNT`)** de **falsos saldos (`ARTIFICIAL_DISCOUNT`)** — campanhas que sobem artificialmente o preço antes de "baixar" de volta à mediana habitual — e **bloqueia o bónus histórico** sempre que a promoção é inflacionada.
+- **Validação em produção (Run #514):** **374 candidatos descobertos**, **300 avaliados**, **194 ofertas aceites** e **549 identidades** com série temporal em `data/price_history.json` (com 889 ofertas distintas preservadas no histórico local).
+
+### Fase 4.1 & 4.2 — Dispersão Cross-Store, Otimização de Parsing e Ponte V10 SDK *(concluído localmente)*
+- **Comparador de dispersão cross-store (`src/matching_guard.py`):** para o mesmo EAN/MPN sem conflitos técnicos, calcula `best_store`, `best_price`, mediana dos pares e spread (`€` e `%`), classificando cada oferta como `MARKET_LEADER`, `MARKET_ALIGNED`, `UNCOMPETITIVE_VS_PEERS` ou `SINGLE_STORE` (identificados **114 grupos multi-loja** nos dados locais).
+- **Otimização de parsing HTML/JSON e reutilização de DOM:**
+  - Criação de `src/fast_html.py` (com suporte a `selectolax` opcional e fallback transparente para `BeautifulSoup`) e pré-filtros de challenges/JSON em `tracker.py`.
+  - Partilha do DOM já parseado (`response._parsed_soup`) entre `tracker.enrich()`, `availability_guard.py` e `product_promotion_guard.py`, reduzindo os parses completos de HTML de **360 → 120** por ciclo e acelerando `tracker.classify()` em **6,5x**.
+- **Ponte completa com o V10 SDK:** integração dos sinais da Fase 3 (falsos saldos) e Fase 4 (competitividade cross-store) na tool `evaluate_laptop_deal_v10` e em `DealDecision` do protótipo `scripts/v10_agent_prototype.py`.
+
+### Fase 4.3 / Opção B — Enriquecimento Técnico de SKU: TGP, Ecrã e SO *(concluído localmente — 476 testes)*
+- **Propagação cross-store conservadora por EAN exato (`src/spec_truth_guard.py`, Escolha 2):** partilha automática entre lojas apenas de especificações físicas imutáveis do mesmo SKU (**TGP, brilho em nits, gama sRGB/NTSC/DCI-P3 e tipo de painel**), mantendo o **Sistema Operativo isolado por loja** para evitar assumir Windows onde uma loja vende FreeDOS.
+  - *Impacto validado em simulação sobre as 193 ofertas reais do último snapshot:* `25` grupos aproveitados (`58` campos preenchidos sem nenhum pedido HTTP extra); **TGP em GPU dedicada subiu de `3/33` (`9,1%`) para `9/33` (`27,3%`)**, **brilho subiu de `70` para `93` (`48,2%`)** e **painéis de `97` para `119` (`61,7%`)**, mantendo **0 alterações indevidas de `os_status`**.
+- **Ativação inteligente de fontes oficiais (`src/manufacturer_source_guard.py` e `hp.py`):** a falta de TGP em GPU dedicada ou a ausência de brilho/sRGB/SO passa a acionar consultas ao **Lenovo PSREF** e ao **HP Support** (transferindo também `sRGB` e `os_status` oficial quando desconhecido na loja). O conector HP reconhece agora códigos HP Portugal diretamente no título (`34/37` portáteis HP resolvidos nos dados locais).
+- **Expansão dos extratores de fichas (`scraper.py`, `technical_context_guard.py`, `purchase_policy.py`):** suporte para etiquetas de gama de cores (`Gama de cores`, `Color gamut`, `sRGB`), variações de potência gráfica (`MGP`, `Max TGP`), `nit` singular e abreviaturas de sistema operativo (`W11H`, `Win11Pro`, `No Operating System`).
+
+---
+
+## V9 — O que já foi alcançado vs. o que falta
+
+A V9 já não é uma promessa futura: a **V9.0.0 Estável** está em operação contínua e madura, mas o projeto mantém total transparência sobre os limites reais do mercado:
+
+### O que já foi alcançado na V9.0.0 Estável
+- **Motor económico e técnico completo:** fórmula unificada do Value, penalização real de +110 € sem SO, TGP e ecrã no cérebro (reforçados pela Fase 4.3), veto a teclados `ES` e usados, deteção de falsos saldos e comparador cross-store.
+- **Operação resiliente e auditável:** **476 testes unitários** em 61 ficheiros, auditoria automática do **System Guardian** no CI, 9–10 lojas acessíveis com destaque para a recuperação da Darty, parsing DOM otimizado e alertas silenciosos de alta precisão (NTFY apenas Diamante ≥ 120).
+
+### O que ainda falta resolver
+1. **As 5 lojas bloqueadas por Cloudflare/WAF no GitHub Actions:** **PCDiga, PcComponentes, CHIP7, Worten e You Get** continuam sem acesso direto estável no runner cloud. A política do projeto mantém-se firme: sem bypass de CAPTCHA nem anti-bot; a cobertura sustentável depende de feeds oficiais autorizados (como **Awin** para Worten/PcComponentes assim que exista `AWIN_DATAFEED_API_KEY`) ou de fontes públicas legítimas.
+2. **Gargalo de disponibilidade em `Clickfiel`, `Rádio Popular` e `Auchan`:** apesar do acesso HTTP limpo (0 bloqueios), a quota global de 48 refreshes por run esgota-se antes em lojas de catálogo maior e a Clickfiel ainda não reconhece o marcador textual de stock — deixando ofertas válidas retidas por `availability_not_eligible`.
+3. **Ligação do agente V10 aos dados reais (`--audit-history`) e pré-filtro de promoções (Opção A):** falta ainda expor um comando direto que audite o Top N real de `data/history.json` usando o contrato V10 completo e adicionar *early-exit* no scanner de promoções.
+
+---
+
+## V10 — Estado atual do protótipo e caminho para a frente
+
+A **V10 (Autonomous Market Intelligence Engine)** deixou de ser apenas uma ideia abstrata e já tem fundações concretas no repositório:
+
+### O que já existe hoje
+- **Arquitetura especificada (`docs/FUTURE_V10_ROADMAP.md`):** desenho de orquestração hierárquica multi-agente (`Coordinator Agent` → `store_catalog_scout`, `spec_extractor`, `deal_auditor`, sob fiscalização do `System Guardian`) com `BudgetConfig` nativo para controlo estrito de chamadas e tokens.
+- **Contratos canónicos (`src/agent_contracts.py`):** schemas tipados (`DiscoveryCandidate`, `LaptopSpecExtraction`, `DealDecision`) com adaptadores bidirecionais V9 ↔ V10 que preservam intactas todas as regras matemáticas da V9.
+- **Protótipo executável (`scripts/v10_agent_prototype.py`):** já funcional com o **Google Antigravity SDK** (e modo `--dry-run` offline coberto por testes unitários), integrando falsos saldos e competitividade cross-store e suportando execução híbrida: **Gemini Cloud**, **LiteRT on-device gratuito** (ex.: Gemma 4 em GPU/NPU) ou servidor local compatível OpenAI (**Ollama / LM Studio**).
+
+### O que falta para a V10 completa
+1. **Execução live multi-agente em produção:** ligar os subagentes ao ciclo real de recolha e interpretação de campanhas complexas em linguagem natural, com memória persistente entre sessões e auditoria direta do histórico real (`--audit-history`).
+2. **Migração de ficheiros JSON para Base de Dados:** substituir `history.json` e `price_history.json` por armazenamento relacional/analítico (ex.: PostgreSQL via Supabase) para séries temporais longas e consultas rápidas sem conflitos de merge.
+3. **Dashboard visual final:** interface leve (ex.: Cloudflare Pages / aplicação web) para explorar o histórico de 30/60/90 dias, dispersão cross-store, alertas de falsos saldos e decomposição do Value.
+
+---
+
+## Toda a evolução numa linha
+
+```text
+V1 (1 ASUS TUF)
+  → V2–V4 (extração multi-fonte & Apify)
+    → V5 (descoberta autónoma)
+      → V6 (cérebro 4D)
+        → V7 (Value & tiers)
+          → V8.0–V8.7 (arquitetura modular, budgets, cache & matching)
+            → V8.8–V8.8.4 (Price Guard, Market Guard, Brain Guard & Verified Outlier)
+              → V8.8.5–V8.8.9 (Promo 90d, iGPU Intelligence, src/ & 325 testes)
+                → V9 beta.1–beta.12 (15 lojas, TGP/ecrã, +110 € SO & compra do ASUS TUF A16)
+                  → V9.0.0 Estável + Fases 1–4.3 (6h/24h, System Guardian, Darty, falsos saldos, cross-store, fast_html/DOM & SKU)
+                    → V10 (protótipo Google Antigravity SDK → motor autónomo, BD & dashboard)
+```
+
+---
+
+## De onde partimos e onde queremos chegar
+
+```text
+  [V1]      Vigiar o preço de 1 ASUS TUF escolhido à mão
+   │
+  [V5–V7]   Descobrir sozinho, avaliar em 4 dimensões e calcular Value
+   │
+  [V8.8]    Desconfiar dos dados: evidência multi-sinal, quarentena e mercado
+   │
+  [V9 beta] Expandir para 15 lojas, provar stock, incluir SO/TGP/ecrã e comprar o portátil
+   │
+  [V9.0.0]  Consolidar a verdade económica:
+            • System Guardian (8 pilares no CI)
+            • Recuperação da Darty e profundidade nas 9 lojas ativas
+            • Deteção de falsos saldos e volatilidade histórica
+            • Comparador cross-store, DOM reutilizado e enriquecimento técnico SKU (476 testes)
+   │
+  [V10]     Motor autónomo multi-agente (Google Antigravity SDK),
+            inferência híbrida Cloud/On-Device, base de dados dedicada e dashboard
+```
+
+---
+
+## Em uma frase
+
+O **LapIntel PT** começou por perguntar *"onde está mais barato este ASUS TUF?"*, evoluiu até descobrir, validar e apoiar uma compra real em Portugal com rigor económico e 476 testes de salvaguarda, e prepara agora a transição de um motor determinístico de referência (**V9.0.0 Estável**) para uma arquitetura autónoma multi-agente (**V10**).
