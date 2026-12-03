@@ -125,7 +125,7 @@ Entre setembro e outubro de 2026, a linha V9 beta refinou o rigor económico e t
 
 ---
 
-## V9.0.0 Estável & Nova Fase de Evolução (Novembro–Dezembro 2026 — Fases 1 a 4.3)
+## V9.0.0 Estável & Nova Fase de Evolução (Novembro–Dezembro 2026 — Fases 1 a 4.4)
 
 A partir da baseline `beta.12`, iniciou-se uma nova etapa focada em qualidade de dados, eliminação de falsas rejeições, inteligência económica de mercado, performance e preparação arquitetural para a V10.
 
@@ -149,6 +149,9 @@ A partir da baseline `beta.12`, iniciou-se uma nova etapa focada em qualidade de
       │
       ▼
  Fase 4.3 (Opção B): Enriquecimento Técnico de SKU — TGP (9,1%→27,3%), Ecrã e HP/Lenovo (476 testes)
+      │
+      ▼
+ Fase 4.4 (Caminho 1): Disponibilidade Clickfiel (JSON-LD defensivo) & Refreshes Justos RP/Auchan (479 testes)
 ```
 
 ### Fase 1 & Promoção a V9.0.0 Estável
@@ -183,6 +186,12 @@ A partir da baseline `beta.12`, iniciou-se uma nova etapa focada em qualidade de
 - **Ativação inteligente de fontes oficiais (`src/manufacturer_source_guard.py` e `hp.py`):** a falta de TGP em GPU dedicada ou a ausência de brilho/sRGB/SO passa a acionar consultas ao **Lenovo PSREF** e ao **HP Support** (transferindo também `sRGB` e `os_status` oficial quando desconhecido na loja). O conector HP reconhece agora códigos HP Portugal diretamente no título (`34/37` portáteis HP resolvidos nos dados locais).
 - **Expansão dos extratores de fichas (`scraper.py`, `technical_context_guard.py`, `purchase_policy.py`):** suporte para etiquetas de gama de cores (`Gama de cores`, `Color gamut`, `sRGB`), variações de potência gráfica (`MGP`, `Max TGP`), `nit` singular e abreviaturas de sistema operativo (`W11H`, `Win11Pro`, `No Operating System`).
 
+### Fase 4.4 / Caminho 1 — Desbloqueio de Disponibilidade em `Clickfiel`, `Rádio Popular` e `Auchan` *(concluído localmente — 479 testes)*
+- **Proteção contra falsos positivos de stock (`scraper.py`):** expressões como *"brevemente disponível"*, *"disponível brevemente"*, *"notificação de stock"* e *"alerta de stock"* passaram a marcar explicitamente sem stock (`SNO`), impedindo que fichas esgotadas fossem confundidas por conterem a palavra *"disponível"*.
+- **Uso defensivo de `stock` do JSON-LD (`tracker.py`):** `tracker.enrich()` cruza agora `structured.get("stock")` com `scraper.stock(text)` — rejeitando sempre (`False`) se qualquer uma das fontes acusar esgotado e aproveitando `schema.org/InStock` quando o texto da loja não usa os marcadores habituais.
+  - *Validação ao vivo sobre ficha real da Clickfiel:* `HTTP 200`, `stock=True`, preço `1464.9 €`, `availability={'status': 'AVAILABLE', 'eligible': True, 'source': 'live_stock'}` (preservando intacto o controlo estrito de entrega ao domicílio da Darty).
+- **Repartição equilibrada (*round-robin*) dos 48 *price refreshes* (`tracker.py`):** `_select_balanced_price_refreshes()` distribui por rondas entre lojas as mesmas 48 vagas globais, garantindo vagas reais de renovação de disponibilidade (6h) para `Rádio Popular` e `Auchan` sem aumentar o teto de pedidos HTTP.
+
 ---
 
 ## V9 — O que já foi alcançado vs. o que falta
@@ -191,12 +200,12 @@ A V9 já não é uma promessa futura: a **V9.0.0 Estável** está em operação 
 
 ### O que já foi alcançado na V9.0.0 Estável
 - **Motor económico e técnico completo:** fórmula unificada do Value, penalização real de +110 € sem SO, TGP e ecrã no cérebro (reforçados pela Fase 4.3), veto a teclados `ES` e usados, deteção de falsos saldos e comparador cross-store.
-- **Operação resiliente e auditável:** **476 testes unitários** em 61 ficheiros, auditoria automática do **System Guardian** no CI, 9–10 lojas acessíveis com destaque para a recuperação da Darty, parsing DOM otimizado e alertas silenciosos de alta precisão (NTFY apenas Diamante ≥ 120).
+- **Operação resiliente e auditável:** **479 testes unitários** em 61 ficheiros, auditoria automática do **System Guardian** no CI, 10 lojas acessíveis sem bloqueio (incluindo recuperação da Darty e desbloqueio local da disponibilidade de `Clickfiel`, `Rádio Popular` e `Auchan`), parsing DOM otimizado e alertas silenciosos de alta precisão (NTFY apenas Diamante ≥ 120).
 
 ### O que ainda falta resolver
 1. **As 5 lojas bloqueadas por Cloudflare/WAF no GitHub Actions:** **PCDiga, PcComponentes, CHIP7, Worten e You Get** continuam sem acesso direto estável no runner cloud. A política do projeto mantém-se firme: sem bypass de CAPTCHA nem anti-bot; a cobertura sustentável depende de feeds oficiais autorizados (como **Awin** para Worten/PcComponentes assim que exista `AWIN_DATAFEED_API_KEY`) ou de fontes públicas legítimas.
-2. **Gargalo de disponibilidade em `Clickfiel`, `Rádio Popular` e `Auchan`:** apesar do acesso HTTP limpo (0 bloqueios), a quota global de 48 refreshes por run esgota-se antes em lojas de catálogo maior e a Clickfiel ainda não reconhece o marcador textual de stock — deixando ofertas válidas retidas por `availability_not_eligible`.
-3. **Ligação do agente V10 aos dados reais (`--audit-history`) e pré-filtro de promoções (Opção A):** falta ainda expor um comando direto que audite o Top N real de `data/history.json` usando o contrato V10 completo e adicionar *early-exit* no scanner de promoções.
+2. **Ligação do agente V10 aos dados reais (`--audit-history`) e pré-filtro de promoções (Opção A):** expor um comando direto que audite o Top N real de `data/history.json` usando o contrato V10 completo e adicionar *early-exit* no scanner de promoções em `src/promotion_value_guard.py`.
+3. **Sincronização remota em GitHub Actions:** validar em execução live (`Run` pós stand-by) os ganhos locais acumulados das Fases 4.1 a 4.4.
 
 ---
 
@@ -228,7 +237,7 @@ V1 (1 ASUS TUF)
             → V8.8–V8.8.4 (Price Guard, Market Guard, Brain Guard & Verified Outlier)
               → V8.8.5–V8.8.9 (Promo 90d, iGPU Intelligence, src/ & 325 testes)
                 → V9 beta.1–beta.12 (15 lojas, TGP/ecrã, +110 € SO & compra do ASUS TUF A16)
-                  → V9.0.0 Estável + Fases 1–4.3 (6h/24h, System Guardian, Darty, falsos saldos, cross-store, fast_html/DOM & SKU)
+                  → V9.0.0 Estável + Fases 1–4.4 (6h/24h, System Guardian, Darty, falsos saldos, cross-store, DOM/SKU & Clickfiel/RP/Auchan)
                     → V10 (protótipo Google Antigravity SDK → motor autónomo, BD & dashboard)
 ```
 
@@ -247,9 +256,9 @@ V1 (1 ASUS TUF)
    │
   [V9.0.0]  Consolidar a verdade económica:
             • System Guardian (8 pilares no CI)
-            • Recuperação da Darty e profundidade nas 9 lojas ativas
+            • Recuperação da Darty e disponibilidade Clickfiel/RP/Auchan
             • Deteção de falsos saldos e volatilidade histórica
-            • Comparador cross-store, DOM reutilizado e enriquecimento técnico SKU (476 testes)
+            • Comparador cross-store, DOM reutilizado e enriquecimento SKU (479 testes)
    │
   [V10]     Motor autónomo multi-agente (Google Antigravity SDK),
             inferência híbrida Cloud/On-Device, base de dados dedicada e dashboard
@@ -259,4 +268,4 @@ V1 (1 ASUS TUF)
 
 ## Em uma frase
 
-O **LapIntel PT** começou por perguntar *"onde está mais barato este ASUS TUF?"*, evoluiu até descobrir, validar e apoiar uma compra real em Portugal com rigor económico e 476 testes de salvaguarda, e prepara agora a transição de um motor determinístico de referência (**V9.0.0 Estável**) para uma arquitetura autónoma multi-agente (**V10**).
+O **LapIntel PT** começou por perguntar *"onde está mais barato este ASUS TUF?"*, evoluiu até descobrir, validar e apoiar uma compra real em Portugal com rigor económico e 479 testes de salvaguarda, e prepara agora a transição de um motor determinístico de referência (**V9.0.0 Estável**) para uma arquitetura autónoma multi-agente (**V10**).
