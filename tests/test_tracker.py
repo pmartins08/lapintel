@@ -617,6 +617,80 @@ class PriceSafetyV871Tests(unittest.TestCase):
         self.assertNotIn("price_confirmed", cached)
         self.assertNotIn("market_price_confirmed", cached)
 
+    def test_stock_rejects_brevemente_disponivel_and_alerta_stock(self):
+        self.assertFalse(scraper.stock("Disponibilidade: Brevemente disponível"))
+        self.assertFalse(scraper.stock("Receber alerta de stock por email"))
+
+    def test_enrich_combines_jsonld_stock_defensively(self):
+        class FakeResponse:
+            def __init__(self, html, url):
+                self.status_code = 200
+                self.text = html
+                self.url = url
+
+        def make_html(title, availability_uri, body_text):
+            ld = {
+                "@context": "https://schema.org",
+                "@type": "Product",
+                "name": title,
+                "url": "https://www.clickfiel.pt/produtos/loq-15",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "1464.90",
+                    "availability": availability_uri,
+                },
+            }
+            return (
+                f"<html><head><script type='application/ld+json'>{json.dumps(ld)}</script></head>"
+                f"<body><h1>{title}</h1><p>1464,90 €</p><p>{body_text}</p></body></html>"
+            )
+
+        cfg = {"category_urls": []}
+        item = {
+            "loja": "Clickfiel",
+            "titulo": "Lenovo LOQ 15AHP10 Ryzen 7 250 16GB 512GB RTX 5050",
+            "url": "https://www.clickfiel.pt/produtos/loq-15",
+            "preco": 1464.90,
+        }
+
+        scenarios = [
+            ("https://schema.org/InStock", "Adicionar Comprar já Expedição 2 a 4 dias", True),
+            ("https://schema.org/OutOfStock", "Em stock entrega imediata", False),
+            ("https://schema.org/InStock", "Disponibilidade: Brevemente disponível", False),
+        ]
+        for avail_uri, body_text, expected in scenarios:
+            html = make_html(item["titulo"], avail_uri, body_text)
+            with (
+                patch.object(tracker, "adaptive_fetch", return_value=(FakeResponse(html, item["url"]), "chrome131", "http_success")),
+                patch.object(tracker, "record_result"),
+            ):
+                enriched, status = tracker.enrich(dict(item), cfg)
+            self.assertIsNone(status.get("error"))
+            self.assertIs(enriched.get("stock"), expected, (avail_uri, body_text))
+
+    def test_balanced_price_refreshes_prevents_store_starvation(self):
+        candidates = []
+        for idx in range(25):
+            candidates.append((300 - idx, {"loja": "UPTECHBOX", "url": f"https://uptech/{idx}"}, {}, {}))
+        for idx in range(20):
+            candidates.append((280 - idx, {"loja": "Darty", "url": f"https://darty/{idx}"}, {}, {}))
+        for idx in range(10):
+            candidates.append((80 - idx, {"loja": "Radio Popular", "url": f"https://rp/{idx}"}, {}, {}))
+        for idx in range(8):
+            candidates.append((70 - idx, {"loja": "Auchan", "url": f"https://auchan/{idx}"}, {}, {}))
+
+        candidates.sort(key=lambda row: -row[0])
+        selected = tracker._select_balanced_price_refreshes(candidates, 48)
+        self.assertEqual(len(selected), 48)
+
+        counts = {}
+        for _, item, _, _ in selected:
+            store = item["loja"]
+            counts[store] = counts.get(store, 0) + 1
+        self.assertEqual(counts["Radio Popular"], 10)
+        self.assertEqual(counts["Auchan"], 8)
+        self.assertEqual(counts["UPTECHBOX"] + counts["Darty"], 30)
+
 
 
 if __name__ == "__main__":

@@ -922,7 +922,14 @@ def enrich(item: dict, config: dict) -> tuple[dict, dict]:
     if price is not None and 200 <= float(price) <= 10000:
         result["preco"] = float(price)
 
-    stock_value = scraper.stock(text)
+    stock_ld = structured.get("stock")
+    stock_text = scraper.stock(text)
+    if stock_ld is False or stock_text is False:
+        stock_value = False
+    elif stock_text is not None:
+        stock_value = stock_text
+    else:
+        stock_value = stock_ld
     if stock_value is not None:
         result["stock"] = stock_value
 
@@ -1976,6 +1983,32 @@ def maybe_alert_cross_store(history: dict, group: dict, settings: dict) -> bool:
 # ---------------------------------------------------------------------------
 
 
+def _select_balanced_price_refreshes(candidates: list[tuple], limit: int) -> list[tuple]:
+    """Reparte as vagas de price refresh por loja em round-robin sem perder prioridade interna."""
+    if limit <= 0 or not candidates:
+        return []
+    buckets: dict[str, deque] = {}
+    for row in candidates:
+        store = str((row[1] or {}).get("loja") or "")
+        if store not in buckets:
+            buckets[store] = deque()
+        buckets[store].append(row)
+
+    selected: list[tuple] = []
+    active = list(buckets.values())
+    while active and len(selected) < limit:
+        next_active: list[deque] = []
+        for queue in active:
+            if len(selected) >= limit:
+                break
+            if queue:
+                selected.append(queue.popleft())
+            if queue:
+                next_active.append(queue)
+        active = next_active
+    return selected
+
+
 def main() -> dict:
     global RUN_STARTED, RUN_DEADLINE, REQUESTS_USED, REQUESTS_BY_STORE
     global DETAIL_FETCHES_USED, MAX_REQUESTS, MAX_REQUESTS_PER_STORE, MAX_DETAIL_FETCHES, LEARNING
@@ -2107,7 +2140,9 @@ def main() -> dict:
     )
     price_refresh_urls = set()
     price_fetch: list[tuple[dict, dict]] = []
-    for _, original, cached_item, _ in price_refresh_candidates:
+    for _, original, cached_item, _ in _select_balanced_price_refreshes(
+        price_refresh_candidates, max_price_refreshes
+    ):
         if len(price_fetch) >= max_price_refreshes or not reserve_detail_slot():
             break
         price_refresh_urls.add(original["url"])
