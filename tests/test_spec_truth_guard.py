@@ -98,6 +98,35 @@ class SpecTruthGuardTests(unittest.TestCase):
         self.assertEqual(summary["fields_filled"], 0)
         self.assertIsNone(records[0]["spec"]["peso_kg"])
 
+    def test_propagates_tgp_and_display_hardware_but_never_os_status(self):
+        hist = self._history()
+        hist_spec = hist["offers"]["https://globaldata.test/loq"][0]["specs"]
+        hist_spec.update({
+            "tgp_w": 115,
+            "ecra_painel": "IPS",
+            "ecra_brightness_nits": 350,
+            "ecra_srgb_percent": 100,
+            "os_status": "windows",
+        })
+        records = self._current()
+        records[0]["spec"].update({
+            "tgp_w": None,
+            "ecra_painel": None,
+            "ecra_brightness_nits": None,
+            "ecra_srgb_percent": None,
+            "os_status": "unknown",
+        })
+        summary = spec_truth_guard.enrich_exact_specs(records, hist)
+        spec = records[0]["spec"]
+        self.assertGreaterEqual(summary["fields_filled"], 7)
+        self.assertEqual(spec["tgp_w"], 115)
+        self.assertEqual(spec["ecra_painel"], "IPS")
+        self.assertEqual(spec["ecra_brightness_nits"], 350)
+        self.assertEqual(spec["ecra_srgb_percent"], 100)
+        self.assertEqual(spec["os_status"], "unknown")
+        self.assertEqual(spec["fontes"]["tgp"], "cross_store_exact")
+        self.assertEqual(spec["fontes"]["gamut"], "cross_store_exact")
+
 
 if __name__ == "__main__":
     unittest.main()

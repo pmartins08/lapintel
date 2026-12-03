@@ -12,7 +12,9 @@ def enrich_purchase_specs(spec, title, pairs, norm):
             keyboard_evidence.append(norm(value))
     missing = any(
         re.search(
-            r'\b(?:sem\s+(?:sistema(?:\s+operativ[oa])?|s[ .]?o)|no[ -]?os|without[ -]?os|freedos|free[ -]?dos|dos)\b|'
+            r'\b(?:sem\s+(?:sistema(?:\s+operativ[oa]|\s+operacional)?|s[ .]?o)|no[ -]?os|without[ -]?os|'
+            r'no\s+operating\s+system|without\s+operating\s+system|sistema\s+operativ[oa]\s+nao\s+incluid[oa]|'
+            r'freedos|free[ -]?dos|dos)\b|'
             r'(?:^|[\s|/])s/\s*(?:so|s\.?o\.?|sistema(?:\s+operativ[oa])?)(?:$|[\s|/])|'
             r'\b(?:nao\s+incluid[oa]|nenhum)\b',
             text,
@@ -21,7 +23,7 @@ def enrich_purchase_specs(spec, title, pairs, norm):
     )
     windows = any(
         re.search(
-            r'\b(?:windows\s*(?:10|11)?|win\s*1[01]|w1[01](?:\s*(?:home|pro|h|p))?)\b',
+            r'\b(?:windows\s*(?:10|11)?|win\s*1[01](?:\s*(?:home|pro))?|w1[01](?:\s*(?:home|pro|h|p))?)\b',
             text,
         )
         for text in os_evidence

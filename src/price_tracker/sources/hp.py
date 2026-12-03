@@ -38,7 +38,10 @@ def product_number(item: dict) -> str | None:
         title,
         re.I,
     )
-    return normalize_product_number(labelled.group(1)) if labelled else None
+    if labelled:
+        return normalize_product_number(labelled.group(1))
+    model_code = re.search(r"\b(\d{2}-[A-Z]{2}\d{4}NP[A-Z]?)\b", title, re.I)
+    return normalize_product_number(model_code.group(1)) if model_code else None
 
 
 def search_url(item: dict) -> str | None:

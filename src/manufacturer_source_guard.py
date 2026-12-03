@@ -35,6 +35,10 @@ _MERGE_FIELDS = (
     "ecra_painel",
     "ecra_hz",
     "ecra_brightness_nits",
+    "ecra_srgb_percent",
+    "ecra_ntsc_percent",
+    "ecra_dci_p3_percent",
+    "os_status",
     "teclado_pt",
 )
 _SUPPLEMENTAL_FIELDS = (
@@ -76,7 +80,17 @@ def _same(scraper, field: str, left: object, right: object) -> bool:
 def _needs_enrichment(spec: dict) -> bool:
     core_missing = sum(_missing(spec.get(field)) for field in _CORE_FIELDS)
     supplemental_missing = sum(_missing(spec.get(field)) for field in _SUPPLEMENTAL_FIELDS)
-    return core_missing >= 1 or supplemental_missing >= 3
+    ded_missing_tgp = (
+        str(spec.get("gpu_tipo") or "").lower() == "dedicada"
+        and _missing(spec.get("tgp_w"))
+    )
+    quality_missing = sum([
+        _missing(spec.get("ecra_brightness_nits")),
+        _missing(spec.get("ecra_srgb_percent")),
+        _missing(spec.get("ecra_painel")),
+        spec.get("os_status") in {None, "", "unknown"},
+    ])
+    return core_missing >= 1 or supplemental_missing >= 3 or ded_missing_tgp or quality_missing >= 2
 
 
 def _brand(scraper, item: dict, spec: dict) -> str | None:
@@ -160,6 +174,11 @@ def _merge_official(scraper, spec: dict, official: dict, source_name: str, sourc
     for field in _MERGE_FIELDS:
         current = result.get(field)
         candidate = official.get(field)
+        if field == "os_status":
+            if current in {None, "", "unknown"} and candidate in {"windows", "none"}:
+                result[field] = candidate
+                merged.append(field)
+            continue
         confirmed_true = field in _BOOLEAN_CONFIRM_FIELDS and candidate is True and current is not True
         if (_missing(current) and not _missing(candidate)) or confirmed_true:
             result[field] = candidate

@@ -86,3 +86,32 @@ assert p['ecra_srgb_percent'] == 100, p
 '''
         result = subprocess.run([sys.executable, "-c", code], cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_gamut_alias_mgp_max_tgp_and_nit_singular(self):
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup(
+            "<table>"
+            "<tr><th>Gama de cores</th><td>100% sRGB</td></tr>"
+            "<tr><th>Brilho</th><td>300 nit</td></tr>"
+            "<tr><th>MGP</th><td>115W</td></tr>"
+            "</table>",
+            "html.parser",
+        )
+        parsed = enrich(scraper.specs("Lenovo LOQ RTX 4060"), scraper.pairs(soup), scraper)
+        self.assertEqual(parsed["ecra_srgb_percent"], 100)
+        self.assertEqual(parsed["ecra_brightness_nits"], 300)
+        self.assertEqual(parsed["tgp_w"], 115)
+
+        max_tgp_spec = enrich({}, [("tgp", "Max TGP", "140W", "table")], scraper)
+        self.assertEqual(max_tgp_spec["tgp_w"], 140)
+
+    def test_purchase_policy_extended_os_tokens(self):
+        from purchase_policy import enrich_purchase_specs
+        win_spec = enrich_purchase_specs({}, "ASUS TUF W11H", [], scraper.norm)
+        self.assertEqual(win_spec["os_status"], "windows")
+        win_pro = enrich_purchase_specs({}, "Lenovo LOQ Win11Pro", [], scraper.norm)
+        self.assertEqual(win_pro["os_status"], "windows")
+        no_os = enrich_purchase_specs({}, "Acer Nitro", [("os", "OS", "No Operating System")], scraper.norm)
+        self.assertEqual(no_os["os_status"], "none")
+        unknown_os = enrich_purchase_specs({}, "HP Victus RTX 4060", [], scraper.norm)
+        self.assertEqual(unknown_os["os_status"], "unknown")

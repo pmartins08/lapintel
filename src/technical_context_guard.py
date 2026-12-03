@@ -24,15 +24,19 @@ def enrich(spec, pairs, scraper):
     for key, label, raw, source, *_ in pairs:
         text = scraper.norm(raw)
         label_text = scraper.norm(label)
-        if key == "tgp" or (key == "gpu" and re.search(r"\b(?:tgp|dynamic boost)\b", text)) or re.search(r"potencia grafica|max.*graphics power", label_text):
+        if (
+            key == "tgp"
+            or (key == "gpu" and re.search(r"\b(?:tgp|mgp|dynamic boost|max\s*tgp)\b", text))
+            or re.search(r"potencia(?:\s+maxima)?\s+grafica|max(?:imum)?\s+graphics\s+power|\b(?:mgp|max\s*tgp)\b", label_text)
+        ):
             power.update(float(v.replace(",", ".")) for v in re.findall(r"(\d{2,3}(?:[.,]\d+)?)\s*w\b", text))
-        if key in {"screen", "brightness", "panel"}:
-            typical = re.findall(r'(\d{2,4}(?:[.,]\d+)?)\s*(?:nits|cd/m[²2])\s*\(?\s*(?:sdr(?:\s+typical)?|typical|tipic[oa])', text)
+        if key in {"screen", "brightness", "panel", "gamut"}:
+            typical = re.findall(r'(\d{2,4}(?:[.,]\d+)?)\s*(?:nits?|cd/m[²2]|cd/m\^2)\s*\(?\s*(?:sdr(?:\s+typical)?|typical|tipic[oa])', text)
             if typical:
                 brightness.update(float(v.replace(',', '.')) for v in typical)
             elif not re.search(r"\b(?:hdr|peak|pico)\b", text):
-                brightness.update(float(v.replace(",", ".")) for v in re.findall(r"(\d{2,4}(?:[.,]\d+)?)\s*(?:nits|cd/m[²2])", text))
-            elif re.search(r"nits|cd/m[²2]", text):
+                brightness.update(float(v.replace(",", ".")) for v in re.findall(r"(\d{2,4}(?:[.,]\d+)?)\s*(?:nits?|cd/m[²2]|cd/m\^2)", text))
+            elif re.search(r"nits?|cd/m[²2]|cd/m\^2", text):
                 peak_brightness = True
             for pattern in (r"(\d{1,3}(?:[.,]\d+)?)\s*%\s*srgb", r"srgb\s*[:=]?\s*(\d{1,3}(?:[.,]\d+)?)\s*%"):
                 srgb.update(float(v.replace(",", ".")) for v in re.findall(pattern, text))

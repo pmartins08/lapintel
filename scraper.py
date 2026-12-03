@@ -195,7 +195,14 @@ CPU_PAT = [
 ]
 
 ALIASES = {
-    "os": ["sistema operativo", "sistema operacional", "operating system"],
+    "os": [
+        "sistema operativo",
+        "sistema operacional",
+        "operating system",
+        "sistema operativo instalado",
+        "sistema operativo pre-instalado",
+        "sistema operacional instalado",
+    ],
     "gpu": [
         "gpu",
         "placa grafica",
@@ -215,7 +222,17 @@ ALIASES = {
         "integrated gpu",
     ],
     "vram": ["memoria grafica", "graphics memory", "video memory", "vram"],
-    "tgp": ["tgp", "total graphics power", "potencia grafica", "maximum graphics power", "potencia grafica maxima"],
+    "tgp": [
+        "tgp",
+        "mgp",
+        "max tgp",
+        "total graphics power",
+        "potencia grafica",
+        "maximum graphics power",
+        "max graphics power",
+        "potencia grafica maxima",
+        "potencia maxima grafica",
+    ],
     "cpu": ["processador", "cpu", "processor", "modelo do processador"],
     "ram": ["memoria ram", "ram", "system memory", "memory", "memoria instalada"],
     "ram_type": ["tipo de memoria", "memory type", "tipo ram", "ram type"],
@@ -225,6 +242,16 @@ ALIASES = {
     "refresh": ["refresh rate", "frequencia", "taxa de atualizacao", "hz"],
     "brightness": ["brilho", "brightness", "nits", "cd/m2"],
     "panel": ["tipo de painel", "panel type", "panel", "technology"],
+    "gamut": [
+        "gama de cores",
+        "gama de cor",
+        "color gamut",
+        "colour gamut",
+        "cobertura de cor",
+        "espaco de cor",
+        "color space",
+        "srgb",
+    ],
     "battery": ["bateria", "battery", "capacidade da bateria", "battery capacity"],
     "weight": ["peso", "weight", "peso do produto"],
     "keyboard": ["teclado", "keyboard", "layout"],

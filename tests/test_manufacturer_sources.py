@@ -84,6 +84,16 @@ class HPSourceTests(unittest.TestCase):
             hp.response_matches("Product specifications HP Laptop (7W6H8UA)", item)
         )
 
+    def test_product_number_extracts_hp_pt_model_code_from_title(self):
+        self.assertEqual(
+            hp.product_number({"titulo": "OMEN 16-am0044np (16\" 2K, Ultra 5-225H)"}),
+            "16AM0044NP",
+        )
+        self.assertEqual(
+            hp.product_number({"titulo": "Victus 15-fa2004np (15,6'' FHD 144Hz)"}),
+            "15FA2004NP",
+        )
+
 
 class ManufacturerMergeTests(unittest.TestCase):
     def test_official_source_only_fills_missing_fields(self):
@@ -122,6 +132,54 @@ class ManufacturerMergeTests(unittest.TestCase):
         self.assertIsNone(merged["bateria_wh"])
         self.assertEqual(merged["official_spec_status"], "CONFLICT_REJECTED")
         self.assertEqual(merged["official_source_conflicts"][0]["field"], "gpu_modelo")
+
+    def test_needs_enrichment_triggers_on_missing_tgp_or_quality_fields(self):
+        complete_core = {
+            "cpu_modelo": "ryzen 7 7840hs",
+            "gpu_modelo": "rtx 4060",
+            "gpu_tipo": "dedicada",
+            "ram_gb": 16,
+            "armazenamento_tb": 1.0,
+            "bateria_wh": 80,
+            "peso_kg": 2.2,
+            "ecra_res": "1920x1080",
+            "ecra_hz": 144,
+            "ecra_brightness_nits": 300,
+            "ecra_srgb_percent": 100,
+            "ecra_painel": "IPS",
+            "os_status": "windows",
+            "tgp_w": 115,
+        }
+        self.assertFalse(manufacturer_source_guard._needs_enrichment(complete_core))
+        no_tgp = dict(complete_core, tgp_w=None)
+        self.assertTrue(manufacturer_source_guard._needs_enrichment(no_tgp))
+        low_quality = dict(complete_core, gpu_tipo="integrada", tgp_w=None, ecra_srgb_percent=None, os_status="unknown")
+        self.assertTrue(manufacturer_source_guard._needs_enrichment(low_quality))
+
+    def test_merge_official_transfers_gamut_and_safe_os_without_overwriting(self):
+        retail = {
+            "cpu_modelo": "ryzen 7 7840hs",
+            "gpu_tipo": "dedicada",
+            "gpu_modelo": "rtx 4060",
+            "ram_gb": 16,
+            "armazenamento_tb": 1.0,
+            "os_status": "unknown",
+            "ecra_srgb_percent": None,
+            "fontes": {},
+            "evidencias": {},
+        }
+        official = dict(retail, os_status="windows", ecra_srgb_percent=100)
+        merged = manufacturer_source_guard._merge_official(
+            scraper, retail, official, "HP Support", "https://support.hp.com/x"
+        )
+        self.assertEqual(merged["os_status"], "windows")
+        self.assertEqual(merged["ecra_srgb_percent"], 100)
+
+        confirmed_none = dict(retail, os_status="none")
+        merged_keep = manufacturer_source_guard._merge_official(
+            scraper, confirmed_none, official, "HP Support", "https://support.hp.com/x"
+        )
+        self.assertEqual(merged_keep["os_status"], "none")
 
 
 class AsusStoreTests(unittest.TestCase):
