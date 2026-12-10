@@ -197,17 +197,18 @@ class HistoricalGuardTests(unittest.TestCase):
         current = {"schema_version": 1, "identities": {}}
         run_state = {"schema_version": 1, "identities": {}}
         item = {"ean": "4711636047258", "url": "https://a/item", "loja": "A"}
-        historical_guard.observe(run_state, item, 1299.0, observed_at="2026-09-08T10:00:00Z")
+        day_key = date.today().isoformat()
+        historical_guard.observe(run_state, item, 1299.0, observed_at=f"{day_key}T10:00:00Z")
         once = historical_guard.merge_price_history(current, run_state)
         twice = historical_guard.merge_price_history(once, run_state)
         key = historical_guard.identity_key(item)[0]
         self.assertEqual(
-            once["identities"][key]["days"]["2026-09-08"]["samples"],
-            twice["identities"][key]["days"]["2026-09-08"]["samples"],
+            once["identities"][key]["days"][day_key]["samples"],
+            twice["identities"][key]["days"][day_key]["samples"],
         )
         self.assertEqual(
-            once["identities"][key]["days"]["2026-09-08"]["sum"],
-            twice["identities"][key]["days"]["2026-09-08"]["sum"],
+            once["identities"][key]["days"][day_key]["sum"],
+            twice["identities"][key]["days"][day_key]["sum"],
         )
 
     def test_observe_computes_daily_average_and_tracks_promo_discount(self):

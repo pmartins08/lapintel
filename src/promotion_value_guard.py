@@ -181,11 +181,16 @@ def _dates_from_text(text: str) -> tuple[str | None, str | None]:
     return None, None
 
 
+_PROMO_TEXT_HINTS = ("€", "%", "oferta", "gratis", "grátis", "sem juros")
+
+
 def parse_promotion_text(text: str, *, source: str = "page", eligibility: str = "explicit") -> list[dict]:
     """Extrai benefícios claros sem descontar duas vezes preços já promocionais."""
     clean = " ".join(str(text or "").split())
     lower = clean.lower()
     if not clean:
+        return []
+    if not any(hint in lower for hint in _PROMO_TEXT_HINTS):
         return []
     valid_from, valid_until = _dates_from_text(clean)
     common = {"source": source, "eligibility": eligibility, "applicable": eligibility not in {"potential", "unknown"}}
@@ -308,9 +313,11 @@ def _product_context(html: str, title: str, *, soup: BeautifulSoup | None = None
             if parent is None:
                 break
             text = parent.get_text(" ", strip=True)
-            if 150 <= len(text) <= 18000:
+            if len(text) > 18000:
+                break
+            if 150 <= len(text):
                 best = text
-            if "adicionar ao carrinho" in text.lower() and len(text) <= 18000:
+            if "adicionar ao carrinho" in text.lower():
                 return text
             node = parent
         if best:

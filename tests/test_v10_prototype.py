@@ -223,6 +223,129 @@ class V10AgentPrototypeTests(unittest.TestCase):
         finally:
             fast_html.HAS_SELECTOLAX = orig_flag
 
+    def test_audit_real_history_top_deals_uses_latest_snapshot_and_enrichments(self):
+        import tempfile
+        from datetime import datetime, timedelta, timezone
+
+        now = datetime.now(timezone.utc)
+        d0 = (now - timedelta(days=5)).date().isoformat()
+        d1 = (now - timedelta(days=3)).date().isoformat()
+        d2 = (now - timedelta(days=1)).date().isoformat()
+        today_str = now.date().isoformat()
+        old_str = (now - timedelta(days=2)).date().isoformat()
+
+        fake_history = {
+            "offers": {
+                "https://store-a.test/legion": [
+                    {
+                        "loja": "Globaldata",
+                        "url": "https://store-a.test/legion",
+                        "titulo": "Lenovo Legion 5 RTX 4070",
+                        "price": 1200.0,
+                        "effective_price": 1200.0,
+                        "effective_value_score": 118.5,
+                        "effective_tier": "OURO",
+                        "ean": "0198153214501",
+                        "promotion_applied": True,
+                        "timestamp": f"{today_str}T10:00:00Z",
+                        "specs": {
+                            "cpu_modelo": "i7-14650hx",
+                            "gpu_modelo": "rtx 4070",
+                            "ram_gb": 32,
+                            "armazenamento_tb": 1.0,
+                            "ecra_res": "1920x1080",
+                            "ecra_hz": 165,
+                            "os_status": "windows",
+                            "tgp_w": 140,
+                        },
+                    }
+                ],
+                "https://store-b.test/legion": [
+                    {
+                        "loja": "FNAC",
+                        "url": "https://store-b.test/legion",
+                        "titulo": "Lenovo Legion 5 RTX 4070",
+                        "price": 1350.0,
+                        "effective_price": 1350.0,
+                        "effective_value_score": 112.0,
+                        "effective_tier": "OURO",
+                        "ean": "0198153214501",
+                        "timestamp": f"{today_str}T10:00:00Z",
+                        "specs": {
+                            "cpu_modelo": "i7-14650hx",
+                            "gpu_modelo": "rtx 4070",
+                            "ram_gb": 32,
+                            "armazenamento_tb": 1.0,
+                            "ecra_res": "1920x1080",
+                            "ecra_hz": 165,
+                            "os_status": "windows",
+                        },
+                    }
+                ],
+                "https://old-store.test/old-top": [
+                    {
+                        "loja": "Darty",
+                        "url": "https://old-store.test/old-top",
+                        "titulo": "Old Deal High Score",
+                        "price": 999.0,
+                        "effective_price": 999.0,
+                        "effective_value_score": 125.0,
+                        "effective_tier": "DIAMANTE",
+                        "timestamp": f"{old_str}T10:00:00Z",
+                        "specs": {"os_status": "windows"},
+                    }
+                ],
+            }
+        }
+        fake_price_history = {
+            "schema_version": 1,
+            "updated_at": f"{today_str}T10:00:00Z",
+            "identities": {
+                "ean:00198153214501": {
+                    "days": {
+                        d0: {"min": 1100.0, "max": 1100.0, "sum": 1100.0, "samples": 1, "stores": ["Globaldata"]},
+                        d1: {"min": 1100.0, "max": 1100.0, "sum": 1100.0, "samples": 1, "stores": ["Globaldata"]},
+                        d2: {"min": 1350.0, "max": 1350.0, "sum": 1350.0, "samples": 1, "stores": ["Globaldata"]},
+                    }
+                }
+            },
+        }
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            hist_p = Path(tmpdir) / "history.json"
+            ph_p = Path(tmpdir) / "price_history.json"
+            hist_p.write_text(json.dumps(fake_history), encoding="utf-8")
+            ph_p.write_text(json.dumps(fake_price_history), encoding="utf-8")
+
+            latest_report = v10.audit_real_history_top_deals(
+                top_n=5, history_path=hist_p, price_history_path=ph_p, all_history=False
+            )
+            self.assertEqual(latest_report["scope"], "latest_run")
+            self.assertEqual(latest_report["snapshot_date"], today_str)
+            self.assertEqual(latest_report["total_evaluated"], 2)
+            self.assertEqual(latest_report["multi_store_groups"], 1)
+            self.assertEqual(latest_report["artificial_discounts_detected"], 1)
+            top = latest_report["top_deals"][0]
+            self.assertEqual(top["loja"], "Globaldata")
+            self.assertEqual(top["value_score"], 118.5)
+            self.assertEqual(top["tier"], "OURO")
+            self.assertTrue(top["artificial_discount"])
+            self.assertEqual(top["promotion_authenticity"], "ARTIFICIAL_DISCOUNT")
+            self.assertEqual(top["cross_store_competitiveness"], "MARKET_LEADER")
+            self.assertEqual(top["cross_store_best_store"], "Globaldata")
+
+            all_report = v10.audit_real_history_top_deals(
+                top_n=5, history_path=hist_p, price_history_path=ph_p, all_history=True
+            )
+            self.assertEqual(all_report["scope"], "all_history")
+            self.assertEqual(all_report["total_evaluated"], 3)
+            self.assertEqual(all_report["top_deals"][0]["loja"], "Darty")
+
+            table = v10.format_audit_table(latest_report)
+            self.assertIn("Globaldata", table)
+            self.assertIn("ARTIFICIAL_DISCOUNT", table)
+            self.assertIn("MARKET_LEADER", table)
+
 
 if __name__ == "__main__":
     unittest.main()

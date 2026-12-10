@@ -21,10 +21,13 @@ import json
 import os
 import sys
 from dataclasses import asdict, dataclass
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Literal
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
@@ -34,6 +37,18 @@ try:
 except ImportError:
     agent_contracts = None  # type: ignore[assignment]
     HAS_CANONICAL_CONTRACTS = False
+
+try:
+    import historical_guard  # type: ignore[import-not-found]
+    import matching_guard  # type: ignore[import-not-found]
+except ImportError:
+    historical_guard = None  # type: ignore[assignment]
+    matching_guard = None  # type: ignore[assignment]
+
+try:
+    import tracker as _tracker_mod  # type: ignore[import-not-found]
+except ImportError:
+    _tracker_mod = None  # type: ignore[assignment]
 
 try:
     import pydantic  # type: ignore[import-not-found]
@@ -680,6 +695,256 @@ def to_canonical_decision(decision: DealDecision | dict[str, Any]) -> Any:
     return agent_contracts.DealDecision(**canonical_data)
 
 
+def audit_real_history_top_deals(
+    top_n: int = 10,
+    *,
+    history_path: Path | str | None = None,
+    price_history_path: Path | str | None = None,
+    all_history: bool = False,
+) -> dict[str, Any]:
+    """Audita o Top N real de data/history.json preservando o Value V9 + Fase 3 e 4.1."""
+    hist_file = Path(history_path) if history_path is not None else ROOT / "data" / "history.json"
+    ph_file = (
+        Path(price_history_path)
+        if price_history_path is not None
+        else ROOT / "data" / "price_history.json"
+    )
+
+    if not hist_file.exists():
+        return {
+            "mode": "audit-history",
+            "snapshot_date": None,
+            "scope": "all_history" if all_history else "latest_run",
+            "total_evaluated": 0,
+            "multi_store_groups": 0,
+            "artificial_discounts_detected": 0,
+            "genuine_discounts_detected": 0,
+            "top_deals": [],
+        }
+
+    with hist_file.open(encoding="utf-8") as fh:
+        history = json.load(fh)
+    if ph_file.exists():
+        with ph_file.open(encoding="utf-8") as fh:
+            price_history = json.load(fh)
+    else:
+        price_history = {"schema_version": 1, "identities": {}}
+
+    latest_entries = [
+        entries[-1]
+        for entries in (history.get("offers") or {}).values()
+        if isinstance(entries, list) and entries
+    ]
+    latest_ts = max((str(row.get("timestamp") or "") for row in latest_entries), default="")
+    latest_date = latest_ts[:10] if len(latest_ts) >= 10 else ""
+
+    if all_history or not latest_date:
+        scoped_entries = latest_entries
+    else:
+        scoped_entries = [
+            row for row in latest_entries if str(row.get("timestamp") or "")[:10] == latest_date
+        ]
+
+    ph_date_str = str(price_history.get("updated_at") or "")[:10]
+    try:
+        today_ref = date.fromisoformat(ph_date_str) if len(ph_date_str) == 10 else (
+            date.fromisoformat(latest_date) if len(latest_date) == 10 else datetime.now(timezone.utc).date()
+        )
+    except ValueError:
+        today_ref = datetime.now(timezone.utc).date()
+
+    records: list[dict[str, Any]] = []
+    for entry in scoped_entries:
+        price = entry.get("price")
+        score = (
+            entry.get("effective_value_score")
+            if entry.get("effective_value_score") is not None
+            else entry.get("value_score")
+        )
+        if price is None or score is None:
+            continue
+        avail = entry.get("offer_availability")
+        if isinstance(avail, dict) and avail.get("eligible") is False:
+            continue
+
+        item = dict(entry)
+        item["preco"] = float(price)
+        if entry.get("promotion_applied"):
+            item["promotion_price_live_confirmed"] = True
+        spec = dict(entry.get("specs") or {})
+        records.append(
+            {
+                "item": item,
+                "spec": spec,
+                "_entry": entry,
+                "_score": float(score),
+            }
+        )
+
+    artificial_count = 0
+    genuine_count = 0
+    for row in records:
+        if historical_guard is not None:
+            ctx = historical_guard.historical_context(
+                price_history,
+                row["item"],
+                float(row["item"]["preco"]),
+                today=today_ref,
+            )
+        else:
+            ctx = {}
+        row["_hist_ctx"] = ctx
+        if ctx.get("artificial_discount"):
+            artificial_count += 1
+        if ctx.get("genuine_discount"):
+            genuine_count += 1
+
+    groups = (
+        matching_guard.evaluate_cross_store_dispersion(_tracker_mod, records)
+        if matching_guard is not None and records
+        else {}
+    )
+
+    records.sort(
+        key=lambda row: (
+            -float(row["_score"]),
+            float(row["item"].get("effective_price") or row["item"]["preco"]),
+        )
+    )
+
+    limit = max(1, int(top_n))
+    top_deals: list[dict[str, Any]] = []
+    for rank, row in enumerate(records[:limit], start=1):
+        entry = row["_entry"]
+        spec = row["spec"]
+        hist_ctx = row.get("_hist_ctx") or {}
+        cross_ctx = spec.get("cross_store_context") or {}
+        os_status = str(spec.get("os_status") or "unknown")
+        install_cost = (
+            float(entry["installation_cost_eur"])
+            if entry.get("installation_cost_eur") is not None
+            else (NO_OS_SURCHARGE_EUR if os_status == "none" else 0.0)
+        )
+        price_eur = float(entry["price"])
+        purchase_total = float(
+            entry["effective_price"]
+            if entry.get("effective_price") is not None
+            else round(price_eur + install_cost, 2)
+        )
+        raw_tier = (
+            str(entry.get("effective_tier") or entry.get("tier") or "SEM_TIER")
+            .upper()
+            .replace(" ", "_")
+        )
+        tier_mapped = (
+            raw_tier
+            if raw_tier in ("DIAMANTE", "OURO", "PRATA", "BRONZE", "SEM_TIER", "REJEITADO")
+            else "SEM_TIER"
+        )
+        val_score = round(float(row["_score"]), 2)
+        eligible = tier_mapped != "REJEITADO"
+        canonical_kwargs: dict[str, Any] = {
+            "url": str(entry.get("url") or ""),
+            "loja": str(entry.get("loja") or "Unknown"),
+            "titulo": str(entry.get("titulo") or "Portátil"),
+            "price": price_eur,
+            "installation_cost_eur": install_cost,
+            "purchase_total_eur": purchase_total,
+            "value_score": val_score,
+            "tier": tier_mapped,
+            "status": "ACEITE" if eligible else "REJEITADO",
+            "eligible": eligible,
+            "rejection_reason": None,
+            "should_notify_ntfy": bool(
+                eligible and tier_mapped == "DIAMANTE" and val_score >= 120.0
+            ),
+            "timestamp": entry.get("timestamp"),
+            "artificial_discount": bool(hist_ctx.get("artificial_discount", False)),
+            "promotion_authenticity": str(
+                hist_ctx.get("promotion_authenticity") or "UNVERIFIED_HISTORY"
+            ),
+            "cross_store_best_store": cross_ctx.get("best_store"),
+            "cross_store_best_price": (
+                float(cross_ctx["best_price"])
+                if cross_ctx.get("best_price") is not None
+                else None
+            ),
+            "cross_store_competitiveness": str(
+                cross_ctx.get("competitiveness") or "SINGLE_STORE"
+            ),
+        }
+        if HAS_CANONICAL_CONTRACTS and agent_contracts is not None:
+            dec = agent_contracts.DealDecision(**canonical_kwargs)
+            deal_dict = (
+                dec.model_dump()
+                if agent_contracts.HAS_PYDANTIC and hasattr(dec, "model_dump")
+                else asdict(dec)
+            )
+        else:
+            deal_dict = dict(canonical_kwargs)
+        deal_dict.update(
+            {
+                "rank": rank,
+                "os_status": os_status,
+                "tgp_w": spec.get("tgp_w"),
+                "ecra_brightness_nits": spec.get("ecra_brightness_nits"),
+                "volatility_pct": hist_ctx.get("volatility_pct"),
+                "cross_store_spread_eur": cross_ctx.get("spread_eur"),
+            }
+        )
+        top_deals.append(deal_dict)
+
+    return {
+        "mode": "audit-history",
+        "snapshot_date": latest_date or None,
+        "scope": "all_history" if all_history else "latest_run",
+        "total_evaluated": len(records),
+        "multi_store_groups": len(groups),
+        "artificial_discounts_detected": artificial_count,
+        "genuine_discounts_detected": genuine_count,
+        "top_deals": top_deals,
+    }
+
+
+def format_audit_table(report: dict[str, Any]) -> str:
+    """Formata o relatório de auditoria em tabela legível para terminal."""
+    lines = [
+        (
+            f"LapIntel V10 — Auditoria Real ({report.get('scope')}) | "
+            f"Snapshot: {report.get('snapshot_date') or 'N/A'} | "
+            f"Ofertas: {report.get('total_evaluated', 0)} | "
+            f"Grupos multi-loja: {report.get('multi_store_groups', 0)} | "
+            f"Falsos saldos: {report.get('artificial_discounts_detected', 0)} | "
+            f"Descontos genuínos: {report.get('genuine_discounts_detected', 0)}"
+        ),
+        "-" * 136,
+        (
+            f"{'#':<3} {'Loja':<14} {'Tier':<9} {'Value':>6} "
+            f"{'Preço':>8} {'Total':>8} {'SO':<8} "
+            f"{'Promo':<20} {'Concorrência':<23} {'Modelo'}"
+        ),
+        "-" * 136,
+    ]
+    for deal in report.get("top_deals") or []:
+        title = str(deal.get("titulo") or "")[:44]
+        best_store = deal.get("cross_store_best_store")
+        comp = str(deal.get("cross_store_competitiveness") or "SINGLE_STORE")
+        comp_col = f"{comp[:13]} ({best_store[:7]})" if best_store else comp
+        lines.append(
+            f"{str(deal.get('rank', '-')):<3} "
+            f"{str(deal.get('loja', ''))[:14]:<14} "
+            f"{str(deal.get('tier', ''))[:9]:<9} "
+            f"{float(deal.get('value_score') or 0.0):>6.2f} "
+            f"{float(deal.get('price') or 0.0):>7.0f}€ "
+            f"{float(deal.get('purchase_total_eur') or 0.0):>7.0f}€ "
+            f"{str(deal.get('os_status') or '?')[:8]:<8} "
+            f"{str(deal.get('promotion_authenticity') or '')[:20]:<20} "
+            f"{comp_col[:23]:<23} "
+            f"{title}"
+        )
+    return "\n".join(lines)
+
+
 async def run_live_agent(args: argparse.Namespace) -> None:
     """Executa uma sessão real do agente LapIntel V10 com Google Antigravity SDK."""
     config = build_v10_agent_config(
@@ -717,6 +982,25 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--dry-run",
         action="store_true",
         help="Executa a demonstração determinística offline sem chamadas de API.",
+    )
+    parser.add_argument(
+        "--audit-history",
+        nargs="?",
+        const=10,
+        type=int,
+        default=None,
+        metavar="N",
+        help="Audita o Top N de ofertas reais de data/history.json + price_history.json.",
+    )
+    parser.add_argument(
+        "--all-history",
+        action="store_true",
+        help="Inclui todo o histórico acumulado em --audit-history (em vez de apenas a última run).",
+    )
+    parser.add_argument(
+        "--table",
+        action="store_true",
+        help="Mostra tabela legível no terminal ao executar --audit-history.",
     )
     parser.add_argument(
         "--local",
@@ -764,6 +1048,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     """Ponto de entrada CLI do protótipo LapIntel V10."""
     args = parse_args(argv)
+    if args.audit_history is not None:
+        report = audit_real_history_top_deals(
+            top_n=max(1, args.audit_history),
+            all_history=args.all_history,
+        )
+        if args.table:
+            print(format_audit_table(report))
+        else:
+            print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0
     if args.dry_run or not HAS_ANTIGRAVITY_SDK:
         result = run_dry_run_demo()
         print(

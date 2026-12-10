@@ -148,6 +148,35 @@ class PromotionValueGuardTests(unittest.TestCase):
         self.assertIn("GIFT", {p["kind"] for p in promos})
         self.assertIn("FINANCING", {p["kind"] for p in promos})
 
+    def test_parse_promotion_text_skips_non_promotional_text_cleanly(self):
+        self.assertEqual(
+            guard.parse_promotion_text("Portátil Lenovo Legion 16GB RAM 1TB SSD Ecrã IPS FHD"),
+            [],
+        )
+        self.assertTrue(guard.parse_promotion_text("Grátis mochila de transporte", source="product") == [])
+        self.assertTrue(
+            any(p["kind"] == "GIFT" for p in guard.parse_promotion_text("Oferta: Norton 360", source="product"))
+        )
+        self.assertTrue(
+            any(p["kind"] == "FINANCING" for p in guard.parse_promotion_text("Paga sem juros", source="product"))
+        )
+
+    def test_product_context_stops_climbing_above_18k_chars(self):
+        from bs4 import BeautifulSoup
+
+        noise = "x" * 20000
+        html = (
+            f"<html><body><div class='wrapper'>"
+            f"<div class='product-box'><h1>ASUS TUF Gaming A16</h1><p>{'Promo ' * 40}</p></div>"
+            f"<div class='noise'>{noise}</div>"
+            f"</div></body></html>"
+        )
+        soup = BeautifulSoup(html, "html.parser")
+        ctx = guard._product_context(html, "ASUS TUF Gaming A16", soup=soup)
+        self.assertIn("ASUS TUF Gaming A16", ctx)
+        self.assertLessEqual(len(ctx), 18000)
+        self.assertNotIn("xxxxx", ctx)
+
 
 if __name__ == "__main__":
     unittest.main()
