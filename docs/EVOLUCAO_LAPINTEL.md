@@ -125,7 +125,7 @@ Entre setembro e outubro de 2026, a linha V9 beta refinou o rigor económico e t
 
 ---
 
-## V9.0.0 Estável & Nova Fase de Evolução (Novembro–Dezembro 2026 — Fases 1 a 4.4)
+## V9.0.0 Estável & Nova Fase de Evolução (Novembro–Dezembro 2026 — Fases 1 a 4.5)
 
 A partir da baseline `beta.12`, iniciou-se uma nova etapa focada em qualidade de dados, eliminação de falsas rejeições, inteligência económica de mercado, performance e preparação arquitetural para a V10.
 
@@ -152,6 +152,9 @@ A partir da baseline `beta.12`, iniciou-se uma nova etapa focada em qualidade de
       │
       ▼
  Fase 4.4 (Caminho 1): Disponibilidade Clickfiel (JSON-LD defensivo) & Refreshes Justos RP/Auchan (479 testes)
+      │
+      ▼
+ Fase 4.5 (Caminho 2): Ponte Real V9↔V10 (--audit-history) & Otimização de Promoções (482 testes)
 ```
 
 ### Fase 1 & Promoção a V9.0.0 Estável
@@ -192,6 +195,11 @@ A partir da baseline `beta.12`, iniciou-se uma nova etapa focada em qualidade de
   - *Validação ao vivo sobre ficha real da Clickfiel:* `HTTP 200`, `stock=True`, preço `1464.9 €`, `availability={'status': 'AVAILABLE', 'eligible': True, 'source': 'live_stock'}` (preservando intacto o controlo estrito de entrega ao domicílio da Darty).
 - **Repartição equilibrada (*round-robin*) dos 48 *price refreshes* (`tracker.py`):** `_select_balanced_price_refreshes()` distribui por rondas entre lojas as mesmas 48 vagas globais, garantindo vagas reais de renovação de disponibilidade (6h) para `Rádio Popular` e `Auchan` sem aumentar o teto de pedidos HTTP.
 
+### Fase 4.5 / Caminho 2 (Opção A) — Ponte Real V9 ↔ V10 (`--audit-history`) e Otimização de Promoções *(concluído localmente — 482 testes)*
+- **Auditoria real do mercado no protótipo V10 (`scripts/v10_agent_prototype.py`):** adição de `audit_real_history_top_deals()` e das flags `--audit-history [N]`, `--all-history` e `--table`. Audita o snapshot mais recente de `data/history.json` + `data/price_history.json` preservando o Value/Tier oficial do cérebro V9 e enriquecendo cada oferta com falsos saldos/volatilidade (Fase 3) e melhor concorrente cross-store (Fase 4.1) no contrato canónico `agent_contracts.DealDecision`.
+- **Otimização de leitura de promoções (`src/promotion_value_guard.py`):** interrupção imediata de `_product_context()` acima de `18.000` caracteres (evitando serializar `<body>`/`<html>` desnecessariamente) e pré-filtro `_PROMO_TEXT_HINTS` em `parse_promotion_text()` para saltar expressões regulares quando não há indicadores promocionais.
+- **Robustez temporal em testes (`tests/test_historical_guard.py`):** atualização do teste de idempotência de `merge_price_history` para usar data relativa ao dia atual em vez de data fixa sujeita a expirar a janela de 90 dias.
+
 ---
 
 ## V9 — O que já foi alcançado vs. o que falta
@@ -199,13 +207,12 @@ A partir da baseline `beta.12`, iniciou-se uma nova etapa focada em qualidade de
 A V9 já não é uma promessa futura: a **V9.0.0 Estável** está em operação contínua e madura, mas o projeto mantém total transparência sobre os limites reais do mercado:
 
 ### O que já foi alcançado na V9.0.0 Estável
-- **Motor económico e técnico completo:** fórmula unificada do Value, penalização real de +110 € sem SO, TGP e ecrã no cérebro (reforçados pela Fase 4.3), veto a teclados `ES` e usados, deteção de falsos saldos e comparador cross-store.
-- **Operação resiliente e auditável:** **479 testes unitários** em 61 ficheiros, auditoria automática do **System Guardian** no CI, 10 lojas acessíveis sem bloqueio (incluindo recuperação da Darty e desbloqueio local da disponibilidade de `Clickfiel`, `Rádio Popular` e `Auchan`), parsing DOM otimizado e alertas silenciosos de alta precisão (NTFY apenas Diamante ≥ 120).
+- **Motor económico e técnico completo:** fórmula unificada do Value, penalização real de +110 € sem SO, TGP e ecrã no cérebro (reforçados pela Fase 4.3), veto a teclados `ES` e usados, deteção de falsos saldos, comparador cross-store e auditoria local `--audit-history` no formato V10.
+- **Operação resiliente e auditável:** **482 testes unitários** em 61 ficheiros, auditoria automática do **System Guardian** no CI, 10 lojas acessíveis sem bloqueio (incluindo recuperação da Darty e desbloqueio local da disponibilidade de `Clickfiel`, `Rádio Popular` e `Auchan`), parsing DOM/promoções otimizado e alertas silenciosos de alta precisão (NTFY apenas Diamante ≥ 120).
 
 ### O que ainda falta resolver
-1. **As 5 lojas bloqueadas por Cloudflare/WAF no GitHub Actions:** **PCDiga, PcComponentes, CHIP7, Worten e You Get** continuam sem acesso direto estável no runner cloud. A política do projeto mantém-se firme: sem bypass de CAPTCHA nem anti-bot; a cobertura sustentável depende de feeds oficiais autorizados (como **Awin** para Worten/PcComponentes assim que exista `AWIN_DATAFEED_API_KEY`) ou de fontes públicas legítimas.
-2. **Ligação do agente V10 aos dados reais (`--audit-history`) e pré-filtro de promoções (Opção A):** expor um comando direto que audite o Top N real de `data/history.json` usando o contrato V10 completo e adicionar *early-exit* no scanner de promoções em `src/promotion_value_guard.py`.
-3. **Sincronização remota em GitHub Actions:** validar em execução live (`Run` pós stand-by) os ganhos locais acumulados das Fases 4.1 a 4.4.
+1. **Sincronização remota em GitHub Actions:** o bloco de código planeado para este ciclo está 100% concluído localmente; falta apenas sair do stand-by (`git push`) para validar em execução live (`Run`) os ganhos das Fases 4.1 a 4.5.
+2. **As 5 lojas bloqueadas por Cloudflare/WAF no GitHub Actions:** **PCDiga, PcComponentes, CHIP7, Worten e You Get** continuam sem acesso direto estável no runner cloud. A política do projeto mantém-se firme: sem bypass de CAPTCHA nem anti-bot; a cobertura sustentável depende de feeds oficiais autorizados (como **Awin** para Worten/PcComponentes assim que exista `AWIN_DATAFEED_API_KEY`) ou de fontes públicas legítimas.
 
 ---
 
@@ -237,7 +244,7 @@ V1 (1 ASUS TUF)
             → V8.8–V8.8.4 (Price Guard, Market Guard, Brain Guard & Verified Outlier)
               → V8.8.5–V8.8.9 (Promo 90d, iGPU Intelligence, src/ & 325 testes)
                 → V9 beta.1–beta.12 (15 lojas, TGP/ecrã, +110 € SO & compra do ASUS TUF A16)
-                  → V9.0.0 Estável + Fases 1–4.4 (6h/24h, System Guardian, Darty, falsos saldos, cross-store, DOM/SKU & Clickfiel/RP/Auchan)
+                  → V9.0.0 Estável + Fases 1–4.5 (6h/24h, System Guardian, Darty, falsos saldos, cross-store, DOM/SKU, Clickfiel/RP/Auchan & --audit-history)
                     → V10 (protótipo Google Antigravity SDK → motor autónomo, BD & dashboard)
 ```
 
@@ -258,7 +265,7 @@ V1 (1 ASUS TUF)
             • System Guardian (8 pilares no CI)
             • Recuperação da Darty e disponibilidade Clickfiel/RP/Auchan
             • Deteção de falsos saldos e volatilidade histórica
-            • Comparador cross-store, DOM reutilizado e enriquecimento SKU (479 testes)
+            • Comparador cross-store, DOM/promoções otimizados, enriquecimento SKU & --audit-history (482 testes)
    │
   [V10]     Motor autónomo multi-agente (Google Antigravity SDK),
             inferência híbrida Cloud/On-Device, base de dados dedicada e dashboard
@@ -268,4 +275,4 @@ V1 (1 ASUS TUF)
 
 ## Em uma frase
 
-O **LapIntel PT** começou por perguntar *"onde está mais barato este ASUS TUF?"*, evoluiu até descobrir, validar e apoiar uma compra real em Portugal com rigor económico e 479 testes de salvaguarda, e prepara agora a transição de um motor determinístico de referência (**V9.0.0 Estável**) para uma arquitetura autónoma multi-agente (**V10**).
+O **LapIntel PT** começou por perguntar *"onde está mais barato este ASUS TUF?"*, evoluiu até descobrir, validar e apoiar uma compra real em Portugal com rigor económico e 482 testes de salvaguarda, e prepara agora a transição de um motor determinístico de referência (**V9.0.0 Estável**) para uma arquitetura autónoma multi-agente (**V10**).
