@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from datetime import date, timedelta
 
 import history_integrity_guard
 from identity_utils import canonical_gtin
@@ -70,18 +71,20 @@ class HistoryIntegrityGuardTests(unittest.TestCase):
 
     def test_rebuilt_price_history_cannot_keep_removed_false_minimum(self):
         ean = "4711636091879"
+        day_prev = (date.today() - timedelta(days=2)).isoformat()
+        day_last = (date.today() - timedelta(days=1)).isoformat()
         history = {
             "offers": {
                 "https://example.com/good": [
                     {
-                        "timestamp": "2026-09-12T12:00:00Z",
+                        "timestamp": f"{day_prev}T12:00:00Z",
                         "loja": "Radio Popular",
                         "titulo": "ASUS VivoBook",
                         "price": 699.99,
                         "ean": ean,
                     },
                     {
-                        "timestamp": "2026-09-13T12:00:00Z",
+                        "timestamp": f"{day_last}T12:00:00Z",
                         "loja": "Radio Popular",
                         "titulo": "ASUS VivoBook",
                         "price": 699.99,
