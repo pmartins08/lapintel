@@ -58,45 +58,6 @@
       "right_url": "https://www.globaldata.pt/portatil-lenovo-loq-15ahp9-148-15.6-r7-7445hs-16gb-ddr5-512gb-rtx-3050-144hz/83DX00FKPG.html"
     },
     {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Tek4life",
-      "left_title": "Portátil Asus TUF Gaming A16 FX608JHI 16\" i7-14650HX 16GB/512GB RTX5050 Preto s/ Sistema Operativo",
-      "left_url": "https://www.tek4life.pt/products/portatil-asus-tuf-gaming-a16-fx608jhi-16-i7-14650hx-16gb-512gb-rtx5050-preto-s-sistema-operativo?variant=58456344822143",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "UPTECHBOX",
-      "right_title": "Portatil Gaming Asus TUF Gaming 16 - Intel Core i7-14650HX | RTX 5060 8GB | 16GB DDR5 | 512GB SSD | 16\"FHD(1920x1080) | S/SO",
-      "right_url": "https://www.uptechbox.com/collections/computadores-portateis/products/portatil-gaming-asus-tuf-gaming-16-intel-core-i7-14650hx-rtx-5060-8gb-16gb-ddr5-512gb-ssd-16fhd1920x1080-s-so"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Tek4life",
-      "left_title": "Portátil Asus TUF Gaming A16 FX608JHI 16\" i7-14650HX 16GB/512GB RTX5050 Preto s/ Sistema Operativo",
-      "left_url": "https://www.tek4life.pt/products/portatil-asus-tuf-gaming-a16-fx608jhi-16-i7-14650hx-16gb-512gb-rtx5050-preto-s-sistema-operativo?variant=58456344822143",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "UPTECHBOX",
-      "right_title": "Portatil Gaming Asus TUF Gaming 16 - Intel Core i7-14650HX | RTX 5060 8GB | 16GB DDR5 | 512GB SSD | 16\"FHD(1920x1080) | S/SO",
-      "right_url": "https://www.uptechbox.com/collections/computadores-portateis-gaming/products/portatil-gaming-asus-tuf-gaming-16-intel-core-i7-14650hx-rtx-5060-8gb-16gb-ddr5-512gb-ssd-16fhd1920x1080-s-so"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Tek4life",
-      "left_title": "Portátil Asus TUF Gaming A16 FX608JHI 16\" i7-14650HX 16GB/512GB RTX5050 Preto s/ Sistema Operativo",
-      "left_url": "https://www.tek4life.pt/products/portatil-asus-tuf-gaming-a16-fx608jhi-16-i7-14650hx-16gb-512gb-rtx5050-preto-s-sistema-operativo?variant=58456344822143",
-      "level": "NAO_FUNDIR",
-      "reason": "configuração difere em cpu_modelo",
-      "right_store": "Auchan",
-      "right_title": "portátil gaming asus tuf gaming f16 (16\" i7-14650hx ram:16gb 512gb ssd nvidia rtx 5050)",
-      "right_url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-gaming-asus-tuf-gaming-f16-%2816-i7-14650hx-ram16gb-512gb-ssd-nvidia-rtx-5050%29/4077104.html"
-    },
-    {
       "fields": [
         "cpu_modelo"
       ],
@@ -169,12 +130,38 @@
       "identifier_type": null,
       "left_store": "UPTECHBOX",
       "left_title": "Portatil Gaming Asus TUF Gaming 16 - Intel Core i7-14650HX | RTX 5060 8GB | 16GB DDR5 | 512GB SSD | 16\"FHD(1920x1080) | S/SO",
+      "left_url": "https://www.uptechbox.com/collections/computadores-portateis/products/portatil-gaming-asus-tuf-gaming-16-intel-core-i7-14650hx-rtx-5060-8gb-16gb-ddr5-512gb-ssd-16fhd1920x1080-s-so",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Tek4life",
+      "right_title": "Portátil Asus TUF Gaming A16 FX608JHI 16\" i7-14650HX 16GB/512GB RTX5050 Preto s/ Sistema Operativo",
+      "right_url": "https://www.tek4life.pt/products/portatil-asus-tuf-gaming-a16-fx608jhi-16-i7-14650hx-16gb-512gb-rtx5050-preto-s-sistema-operativo?variant=58456344822143"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "UPTECHBOX",
+      "left_title": "Portatil Gaming Asus TUF Gaming 16 - Intel Core i7-14650HX | RTX 5060 8GB | 16GB DDR5 | 512GB SSD | 16\"FHD(1920x1080) | S/SO",
       "left_url": "https://www.uptechbox.com/collections/computadores-portateis-gaming/products/portatil-gaming-asus-tuf-gaming-16-intel-core-i7-14650hx-rtx-5060-8gb-16gb-ddr5-512gb-ssd-16fhd1920x1080-s-so",
       "level": "NAO_FUNDIR",
       "reason": "configuração difere em cpu_modelo",
       "right_store": "Auchan",
       "right_title": "portátil gaming asus tuf gaming f16 (16\" i7-14650hx ram:16gb 512gb ssd nvidia rtx 5050)",
       "right_url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-gaming-asus-tuf-gaming-f16-%2816-i7-14650hx-ram16gb-512gb-ssd-nvidia-rtx-5050%29/4077104.html"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "UPTECHBOX",
+      "left_title": "Portatil Gaming Asus TUF Gaming 16 - Intel Core i7-14650HX | RTX 5060 8GB | 16GB DDR5 | 512GB SSD | 16\"FHD(1920x1080) | S/SO",
+      "left_url": "https://www.uptechbox.com/collections/computadores-portateis-gaming/products/portatil-gaming-asus-tuf-gaming-16-intel-core-i7-14650hx-rtx-5060-8gb-16gb-ddr5-512gb-ssd-16fhd1920x1080-s-so",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Tek4life",
+      "right_title": "Portátil Asus TUF Gaming A16 FX608JHI 16\" i7-14650HX 16GB/512GB RTX5050 Preto s/ Sistema Operativo",
+      "right_url": "https://www.tek4life.pt/products/portatil-asus-tuf-gaming-a16-fx608jhi-16-i7-14650hx-16gb-512gb-rtx5050-preto-s-sistema-operativo?variant=58456344822143"
     },
     {
       "fields": [],
@@ -344,6 +331,19 @@
       "right_store": "Darty",
       "right_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PAOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 32GB | 512GB SSD",
       "right_url": "https://darty.pt/products/asus-zb-a14-o-ux3407-x-x1-26-32-512"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Auchan",
+      "left_title": "portátil gaming asus tuf gaming f16 (16\" i7-14650hx ram:16gb 512gb ssd nvidia rtx 5050)",
+      "left_url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-gaming-asus-tuf-gaming-f16-%2816-i7-14650hx-ram16gb-512gb-ssd-nvidia-rtx-5050%29/4077104.html",
+      "level": "NAO_FUNDIR",
+      "reason": "configuração difere em cpu_modelo",
+      "right_store": "Tek4life",
+      "right_title": "Portátil Asus TUF Gaming A16 FX608JHI 16\" i7-14650HX 16GB/512GB RTX5050 Preto s/ Sistema Operativo",
+      "right_url": "https://www.tek4life.pt/products/portatil-asus-tuf-gaming-a16-fx608jhi-16-i7-14650hx-16gb-512gb-rtx5050-preto-s-sistema-operativo?variant=58456344822143"
     }
   ],
   "cross_store_groups": [
@@ -594,7 +594,7 @@
           "tier": "PRATA",
           "titulo": "Computador Portátil Lenovo IdeaPad Slim 3 15ABR8-205 | 15,6'' | AMD Ryzen™ 7 5825U | 16GB | 512GB SSD",
           "url": "https://darty.pt/products/computador-portatil-lenovo-ideapad-slim-3-15abr8-205-15-6-amd-ryzen-7-5825u-16gb-512gb-ssd-0199276807205",
-          "value_score": 99.3
+          "value_score": 97.8
         },
         {
           "loja": "FNAC",
@@ -602,7 +602,7 @@
           "tier": "PRATA",
           "titulo": "Computador Portátil Lenovo IdeaPad Slim 3 15ABR8-205 | 15,6'' | AMD Ryzen™ 7 5825U | 16GB | 512GB SSD",
           "url": "https://www.fnac.pt/LENOVO-IPS3-15ABR8-R7-16-512-SC-Computador-Portatil-Computador-Portatil/a14737473",
-          "value_score": 99.6
+          "value_score": 98.1
         }
       ],
       "spread_eur": 0.0,
@@ -897,7 +897,7 @@
     }
   ],
   "exact_pairs": 32,
-  "generated_at": "2026-12-17T22:00:28.802685Z",
+  "generated_at": "2026-12-18T04:55:13.166763Z",
   "identities": [
     {
       "best_price": 899.99,
@@ -962,20 +962,6 @@
       "identity": "ean:0199276276148",
       "offers": [
         {
-          "cpu": "r7 7445hs",
-          "ean": "0199276276148",
-          "gpu": "rtx 3050",
-          "mpn": "83DX00FKPG",
-          "price": 1099.0,
-          "ram_gb": 16,
-          "refresh_hz": 144,
-          "resolution": "fhd",
-          "storage_tb": 0.5,
-          "store": "Globaldata",
-          "title": "Portátil Lenovo LOQ 15AHP9-148 15.6\" R7 7445HS 16GB DDR5 512GB RTX 3050 144Hz",
-          "url": "https://www.globaldata.pt/portatil-lenovo-loq-15ahp9-148-15.6-r7-7445hs-16gb-ddr5-512gb-rtx-3050-144hz/83DX00FKPG.html"
-        },
-        {
           "cpu": null,
           "ean": "0199276276148",
           "gpu": "rtx 3050",
@@ -988,6 +974,20 @@
           "store": "Tek4life",
           "title": "Portátil Lenovo LOQ Gaming 15AHP9-148 15.6\" R7 16GB/512GB RTX 3050 Cinzento s/ Sistema Operativo",
           "url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15ahp9-148-15-6-r7-16gb-512gb-rtx-3050-cinzento-s-sistema-operativo?variant=58060629934463"
+        },
+        {
+          "cpu": "r7 7445hs",
+          "ean": "0199276276148",
+          "gpu": "rtx 3050",
+          "mpn": "83DX00FKPG",
+          "price": 1099.0,
+          "ram_gb": 16,
+          "refresh_hz": 144,
+          "resolution": "fhd",
+          "storage_tb": 0.5,
+          "store": "Globaldata",
+          "title": "Portátil Lenovo LOQ 15AHP9-148 15.6\" R7 7445HS 16GB DDR5 512GB RTX 3050 144Hz",
+          "url": "https://www.globaldata.pt/portatil-lenovo-loq-15ahp9-148-15.6-r7-7445hs-16gb-ddr5-512gb-rtx-3050-144hz/83DX00FKPG.html"
         }
       ],
       "peer_median_price": 1074.45,
@@ -1092,20 +1092,6 @@
           "ean": "0199276826244",
           "gpu": "rtx 5060",
           "mpn": "83JE01KTPG",
-          "price": 1394.9,
-          "ram_gb": 16,
-          "refresh_hz": 144,
-          "resolution": "fhd",
-          "storage_tb": 0.5,
-          "store": "Tek4life",
-          "title": "Portátil Lenovo LOQ Gaming 15IRX10-244 15.6\" i7 16GB/512GB RTX 5060 Cinzento s/ Sistema Operativo",
-          "url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15irx10-244-15-6-i7-16gb-512gb-rtx-5060-cinzento-s-sistema-operativo?variant=58195194511743"
-        },
-        {
-          "cpu": "i7-13645hx",
-          "ean": "0199276826244",
-          "gpu": "rtx 5060",
-          "mpn": "83JE01KTPG",
           "price": 1399.9,
           "ram_gb": 16,
           "refresh_hz": 144,
@@ -1114,6 +1100,20 @@
           "store": "Novo Atalho",
           "title": "Portátil Lenovo LOQ Gaming 15IRX10-244 15.6\" i7 16GB SSD 512GB RTX 5060 Cinza",
           "url": "https://www.novoatalho.pt/port%C3%A1til-lenovo-loq-gaming-15irx10-244-156-i7-16gb-ssd-512gb-rtx-5060-cinza-0199276826244-83je01ktpg"
+        },
+        {
+          "cpu": "i7-13645hx",
+          "ean": "0199276826244",
+          "gpu": "rtx 5060",
+          "mpn": "83JE01KTPG",
+          "price": 1394.9,
+          "ram_gb": 16,
+          "refresh_hz": 144,
+          "resolution": "fhd",
+          "storage_tb": 0.5,
+          "store": "Tek4life",
+          "title": "Portátil Lenovo LOQ Gaming 15IRX10-244 15.6\" i7 16GB/512GB RTX 5060 Cinzento s/ Sistema Operativo",
+          "url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15irx10-244-15-6-i7-16gb-512gb-rtx-5060-cinzento-s-sistema-operativo?variant=58195194511743"
         }
       ],
       "peer_median_price": 1397.4,
@@ -1555,7 +1555,7 @@
       ]
     },
     {
-      "identity": "cfg:acer aspire spin 14 asp14-51n-59za (14\", intel ultra 5, 16gb, 512gb)|acer|aspire|core ultra 5 115u|desconhecida|ram:16|ssd:0.5|res:fhd+|hz:120",
+      "identity": "cfg:aspire spin 14 asp14-51n-59za (14\", intel ultra 5, 16gb, 512gb)|acer|aspire|core ultra 5 115u|desconhecida|ram:16|ssd:0.5|res:fhd+|hz:120",
       "offers": [
         {
           "cpu": "core ultra 5 115u",
@@ -1568,7 +1568,7 @@
           "resolution": "fhd+",
           "storage_tb": 0.5,
           "store": "MEO",
-          "title": "Acer ASPIRE SPIN 14 ASP14-51N-59ZA (14\", Intel Ultra 5, 16GB, 512GB)",
+          "title": "ASPIRE SPIN 14 ASP14-51N-59ZA (14\", Intel Ultra 5, 16GB, 512GB)",
           "url": "https://loja.meo.pt/comprar/pcs/acer/aspire-spin-14-asp14-51n"
         }
       ],
@@ -1724,28 +1724,6 @@
           "store": "Auchan",
           "title": "portátil gaming asus tuf gaming f16 (16\" i7-14650hx ram:16gb 512gb ssd nvidia rtx 5050)",
           "url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-gaming-asus-tuf-gaming-f16-%2816-i7-14650hx-ram16gb-512gb-ssd-nvidia-rtx-5050%29/4077104.html"
-        }
-      ],
-      "stores": [
-        "Auchan"
-      ]
-    },
-    {
-      "identity": "cfg:portatil hp omnibook 3 15-fn0008np (15.6\" ryzen ai 5 ram:16gb 1tb)|hp|omnibook|ryzen ai 5 330|radeon 820m|ram:16|ssd:1.0|res:?|hz:?",
-      "offers": [
-        {
-          "cpu": "ryzen ai 5 330",
-          "ean": null,
-          "gpu": "radeon 820m",
-          "mpn": null,
-          "price": 799.99,
-          "ram_gb": 16,
-          "refresh_hz": null,
-          "resolution": null,
-          "storage_tb": 1.0,
-          "store": "Auchan",
-          "title": "portátil hp omnibook 3 15-fn0008np (15.6\" ryzen ai 5 ram:16gb 1tb)",
-          "url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-hp-omnibook-3-15-fn0008np-%2815.6-ryzen-ai-5-ram16gb-1tb%29/4014265.html"
         }
       ],
       "stores": [
@@ -3260,6 +3238,28 @@
       ],
       "stores": [
         "Radio Popular"
+      ]
+    },
+    {
+      "identity": "ean:4711636530781",
+      "offers": [
+        {
+          "cpu": "core 7 350",
+          "ean": "4711636530781",
+          "gpu": "desconhecida",
+          "mpn": "90NB17I1-M00HT0",
+          "price": 799.0,
+          "ram_gb": 16,
+          "refresh_hz": null,
+          "resolution": "fhd",
+          "storage_tb": 0.5,
+          "store": "Globaldata",
+          "title": "Portátil ASUS VivoBook 15 F1504MA-C73BLHDAS01 15.6\" Core 7 350 16GB 512GB UMA Graphics (sem carregador)",
+          "url": "https://www.globaldata.pt/portatil-asus-vivobook-15-f1504ma-c73blhdas01-15.6-core-7-350-16gb-512gb-uma-graphics-sem-carregador/90NB17I1-M00HT0.html"
+        }
+      ],
+      "stores": [
+        "Globaldata"
       ]
     },
     {
