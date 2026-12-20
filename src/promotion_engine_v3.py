@@ -70,6 +70,8 @@ def _canonical_url(value: object) -> str:
     parsed = urlsplit(str(value or ""))
     host = parsed.netloc.lower().removeprefix("www.")
     path = parsed.path.rstrip("/") or "/"
+    if "/collections/" in path and "/products/" in path:
+        path = re.sub(r"/collections/[^/]+/products/", "/products/", path, count=1)
     return f"{host}{path}".lower()
 
 
@@ -267,6 +269,9 @@ def _merge_promoted_rows(items: list[dict], rows: list[dict], route: dict, verif
         target = by_url.get(marker)
         if target is None:
             target = dict(row)
+            raw_url = str(target.get("url") or "")
+            if "/collections/" in raw_url and "/products/" in raw_url:
+                target["url"] = re.sub(r"/collections/[^/]+/products/", "/products/", raw_url, count=1)
             items.append(target)
             by_url[marker] = target
             added += 1

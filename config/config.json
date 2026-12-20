@@ -10,16 +10,17 @@
     "alerta_min_tier": "DIAMANTE",
     "alerta_queda_preco_eur": 5.0,
     "heartbeat_ntfy": false,
-    "max_candidates_per_store": 100,
+    "max_candidates_per_store": 150,
     "max_category_pages": 4,
     "max_sitemap_urls_per_store": 120,
     "sitemap_supplement_below": 24,
     "sitemap_probe_limit": 6,
-    "max_evaluated_per_run": 300,
+    "max_evaluated_per_run": 650,
     "min_new_candidates_per_store": 5,
-    "max_detail_fetches_per_run": 140,
-    "max_requests_per_run": 420,
-    "max_requests_per_store": 65,
+    "max_detail_fetches_per_run": 280,
+    "max_requests_per_run": 800,
+    "max_requests_per_store": 95,
+    "detail_fetch_workers": 10,
     "bronze_value_min": 70.0,
     "prata_value_min": 90.0,
     "ouro_value_min": 110.0,
@@ -30,11 +31,11 @@
     "cross_store_alert_min_pct": 5.0,
     "market_disagreement_min_eur": 150.0,
     "market_disagreement_min_pct": 20.0,
-    "max_identity_refreshes_per_run": 16,
+    "max_identity_refreshes_per_run": 24,
     "exceptional_deal_bonus_max": 0.0,
     "price_confirmation_tolerance_eur": 5.0,
     "price_confirmation_tolerance_pct": 1.5,
-    "max_price_refreshes_per_run": 48,
+    "max_price_refreshes_per_run": 140,
     "price_confirmation_ttl_hours": 24,
     "promotion_candidate_priority_bonus": 6.0,
     "promotion_economic_priority_bonus_max": 18.0,
@@ -109,7 +110,7 @@
     {
       "loja": "Tek4life",
       "url": "https://www.tek4life.pt/collections/portateis-gaming",
-      "target_candidates": 90,
+      "target_candidates": 120,
       "timeout_ms": 7000,
       "max_category_pages": 3,
       "max_segment_routes": 2,
@@ -118,10 +119,13 @@
       "laptop_only": true,
       "product_path_hints": ["/products/portatil-", "/products/computador-portatil"],
       "public_catalog_json_url": "https://www.tek4life.pt/collections/portateis/products.json?limit=250",
+      "extra_catalog_json_urls": [
+        "https://www.tek4life.pt/collections/portateis-gaming/products.json?limit=250"
+      ],
       "catalog_json_first": true,
       "catalog_laptop_only": true,
       "catalog_json_max_pages": 3,
-      "catalog_json_candidate_limit": 150,
+      "catalog_json_candidate_limit": 250,
       "catalog_json_timeout_s": 6,
       "catalog_json_below": 30,
       "extra_discovery_urls": [{"label": "portateis", "url": "https://www.tek4life.pt/collections/portateis"}],
@@ -130,35 +134,45 @@
     {
       "loja": "Auchan",
       "url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/",
-      "target_candidates": 80,
+      "target_candidates": 110,
       "timeout_ms": 7000,
       "max_category_pages": 3,
+      "max_segment_routes": 5,
       "parent_climb": 5,
       "sitemap_enabled": false,
       "laptop_only": true,
       "product_path_hints": ["/computadores-portateis/"],
       "card_selectors": ["div.product-tile", "div.product", "li.product", "article"],
+      "extra_discovery_urls": [
+        {"label": "grid_p2", "url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/?start=24&sz=48"},
+        {"label": "grid_p3", "url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/?start=72&sz=48"}
+      ],
       "promotion_watch_urls": ["https://www.auchan.pt/pt/tecnologia/"]
     },
     {
       "loja": "Clickfiel",
-      "url": "https://www.clickfiel.pt/1/346/Portateis",
-      "target_candidates": 80,
+      "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis",
+      "target_candidates": 120,
       "timeout_ms": 7000,
-      "max_category_pages": 3,
+      "max_category_pages": 6,
+      "pagination_start": 2,
+      "pagination_template": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis?pagina={page}",
       "parent_climb": 5,
       "sitemap_enabled": false,
       "laptop_only": true,
-      "product_path_hints": ["/produtos/Portatil-", "/produtos/Computador-Portatil-"],
+      "product_path_hints": [
+        "/categorias/computadores/portateis/portateis/Portatil-",
+        "/categorias/computadores/portateis/portateis/Computador-Portatil-"
+      ],
       "card_selectors": ["div.product", "div.produto", "li.product", "article"],
       "promotion_watch_urls": ["https://www.clickfiel.pt/"]
     },
     {
       "loja": "MEO",
       "url": "https://loja.meo.pt/informatica/pcs",
-      "target_candidates": 60,
+      "target_candidates": 70,
       "timeout_ms": 7000,
-      "max_category_pages": 3,
+      "max_category_pages": 4,
       "pagination_start": 1,
       "pagination_template": "https://loja.meo.pt/informatica/pcs?page={page}",
       "parent_climb": 5,
@@ -171,20 +185,17 @@
     {
       "loja": "Novo Atalho",
       "url": "https://www.novoatalho.pt/portateis",
-      "target_candidates": 70,
+      "target_candidates": 90,
       "timeout_ms": 7000,
       "max_category_pages": 3,
       "parent_climb": 5,
       "sitemap_enabled": true,
       "max_sitemaps": 2,
-      "max_sitemap_urls": 60,
-      "sitemap_probe_limit": 4,
+      "max_sitemap_urls": 180,
+      "sitemap_probe_limit": 28,
       "laptop_only": true,
       "product_path_hints": ["/portatil-", "/port%C3%A1til-"],
       "card_selectors": ["article", "div.product", "li.product"],
-      "extra_discovery_urls": [
-        {"label": "portateis_gaming", "url": "https://www.novoatalho.pt/portateis-gaming"}
-      ],
       "promotion_watch_urls": ["https://www.novoatalho.pt/"]
     },
     {
@@ -236,11 +247,14 @@
     },
     {
       "loja": "Globaldata",
-      "max_segment_routes": 2,
+      "max_segment_routes": 3,
       "url": "https://www.globaldata.pt/computadores/computadores-portateis",
       "timeout_ms": 12000,
+      "max_category_pages": 6,
+      "pagination_start": 2,
+      "pagination_template": "https://www.globaldata.pt/computadores/computadores-portateis?page={page}",
       "parent_climb": 7,
-      "target_candidates": 120,
+      "target_candidates": 150,
       "promotion_watch_urls": ["https://www.globaldata.pt/"],
       "store_promotions": [
         {"kind": "COUPON", "title": "5€ newsletter para novo subscritor", "value_eur": 5.0, "requires_subscription": true, "qualification_confirmed": false, "eligibility": "conditional", "applicable": true, "source": "official_newsletter"}
@@ -249,7 +263,8 @@
       "product_path_hints": ["/produto/", "/product/", "/computadores-portateis/", "/portatil/"],
       "card_selectors": ["article", "div[class*='product']", "li[class*='product']"],
       "extra_discovery_urls": [
-        {"label": "portateis_gaming", "url": "https://www.globaldata.pt/computadores/computadores-portateis/portateis-gaming"}
+        {"label": "portateis_gaming", "url": "https://www.globaldata.pt/computadores/computadores-portateis/portateis-gaming"},
+        {"label": "portateis_gaming_p2", "url": "https://www.globaldata.pt/computadores/computadores-portateis/portateis-gaming?page=2"}
       ]
     },
     {
@@ -257,7 +272,7 @@
       "url": "https://www.radiopopular.pt/categoria/computadores-portateis",
       "timeout_ms": 12000,
       "parent_climb": 7,
-      "target_candidates": 100,
+      "target_candidates": 120,
       "promotion_watch_urls": ["https://www.radiopopular.pt/"],
       "sitemap_enabled": false,
       "product_path_hints": ["/produto/", "/product/", "/portatil/", "/laptop/"],
@@ -292,7 +307,7 @@
       "url": "https://darty.pt/collections/portateis",
       "timeout_ms": 12000,
       "parent_climb": 7,
-      "target_candidates": 100,
+      "target_candidates": 150,
       "promotion_watch_urls": ["https://darty.pt/", "https://darty.pt/pages/oportunidades", "https://darty.pt/collections/campanhas-promocoes", "https://darty.pt/pages/regresso-as-aulas"],
       "promotion_collection_json": true,
       "promotion_collection_json_limit": 250,
@@ -313,6 +328,9 @@
       "max_sitemaps": 8,
       "max_sitemap_urls": 200,
       "public_catalog_json_url": "https://darty.pt/collections/portateis/products.json?limit=250",
+      "extra_catalog_json_urls": [
+        "https://darty.pt/collections/portateis-gaming/products.json?limit=250"
+      ],
       "catalog_json_below": 20,
       "catalog_json_candidate_limit": 250,
       "catalog_json_first": true,
@@ -331,12 +349,15 @@
       "url": "https://www.uptechbox.com/collections/computadores-portateis",
       "timeout_ms": 10000,
       "parent_climb": 7,
-      "target_candidates": 80,
+      "target_candidates": 130,
       "promotion_watch_urls": ["https://www.uptechbox.com/"],
       "promotion_collection_json": true,
       "promotion_collection_json_limit": 250,
       "promotion_collection_max_routes": 4,
       "public_catalog_json_url": "https://www.uptechbox.com/collections/computadores-portateis/products.json?limit=250",
+      "extra_catalog_json_urls": [
+        "https://www.uptechbox.com/collections/computadores-portateis-gaming/products.json?limit=250"
+      ],
       "catalog_json_below": 40,
       "catalog_json_candidate_limit": 250,
       "catalog_json_first": true,
@@ -369,15 +390,18 @@
       "url": "https://www.fnac.pt/Portateis-Windows/n1334091",
       "timeout_ms": 12000,
       "parent_climb": 7,
-      "target_candidates": 100,
+      "target_candidates": 150,
       "promotion_watch_urls": ["https://www.fnac.pt/"],
-      "max_category_pages": 5,
+      "max_category_pages": 6,
+      "max_segment_routes": 4,
       "pagination_start": 2,
       "pagination_template": "https://www.fnac.pt/Portateis-Windows/n1334091?PageIndex={page}",
       "sitemap_enabled": false,
       "product_path_hints": ["/a/", "/a-", "/produto/", "/computador-portatil", "/portatil"],
       "extra_discovery_urls": [
-        {"label": "portateis_gaming", "url": "https://www.fnac.pt/Portateis-Gaming/n1334093"}
+        {"label": "portateis_gaming", "url": "https://www.fnac.pt/Portateis-Gaming/n1334093"},
+        {"label": "portateis_gaming_p2", "url": "https://www.fnac.pt/Portateis-Gaming/n1334093?PageIndex=2"},
+        {"label": "portateis_gaming_p3", "url": "https://www.fnac.pt/Portateis-Gaming/n1334093?PageIndex=3"}
       ],
       "campaign_urls": [
         {"label": "regresso_aulas_2026", "url": "https://www.fnac.pt/regresso-as-aulas", "priority": 115}

@@ -68,6 +68,7 @@ VISIBLE_PRICE_SELECTORS = (
     "[class*='finalPrice']",
     "[class*='special-price']",
     "[class*='sale-price']",
+    "div.price.new",
 )
 
 

@@ -9,7 +9,13 @@ from datetime import datetime, timezone
 from urllib.parse import urlparse
 
 FEED_LIST_TEMPLATE = "https://productdata.awin.com/datafeed/list/apikey/{api_key}"
-DEFAULT_ADVERTISERS = {"Darty": "120908", "PcComponentes": "20983", "Worten": "99897"}
+DEFAULT_ADVERTISERS = {
+    "Darty": "120908",
+    "PcComponentes": "20983",
+    "Worten": "99897",
+    "Globaldata": "28815",
+    "Auchan": "30759",
+}
 
 
 def _decode_csv_bytes(content: bytes) -> str:

@@ -400,6 +400,70 @@ class CatalogGuardTests(unittest.TestCase):
         previous["specs"]["price_checked_at"] = (datetime.now(timezone.utc) - timedelta(hours=25)).isoformat()
         self.assertTrue(module.needs_price_refresh(previous, item, {}))
 
+    def test_single_public_fetch_falls_back_to_second_profile_on_block(self):
+        module = self._module({"products": []})
+        module.profile_order = lambda store, method: ["safari17_0", "chrome131"]
+        attempts = []
+
+        class _StatusResp:
+            def __init__(self, code):
+                self.status_code = code
+
+        def get(url, **kwargs):
+            prof = kwargs["impersonate"]
+            attempts.append(prof)
+            return _StatusResp(403 if prof == "safari17_0" else 200)
+
+        module.requests = types.SimpleNamespace(get=get)
+        module.classify = lambda resp: ("http_403", True) if resp.status_code == 403 else ("http_success", False)
+        resp, prof, outcome = catalog_guard._single_public_fetch(
+            module, "https://darty.pt/collections/portateis/products.json", {}, "Darty", "catalog_json", 5.0
+        )
+        self.assertEqual(attempts, ["safari17_0", "chrome131"])
+        self.assertEqual(prof, "chrome131")
+        self.assertEqual(outcome, "http_success")
+        self.assertEqual(resp.status_code, 200)
+
+    def test_extra_catalog_json_urls_merge_unique_candidates(self):
+        payload_main = {
+            "products": [
+                {
+                    "id": 1,
+                    "title": "Portatil ASUS Vivobook 15",
+                    "handle": "portatil-asus-vivobook-15",
+                    "variants": [{"price": "799.00", "available": True}],
+                }
+            ]
+        }
+        payload_gaming = {
+            "products": [
+                {
+                    "id": 2,
+                    "title": "Portatil ASUS TUF Gaming A16",
+                    "handle": "portatil-asus-tuf-a16",
+                    "variants": [{"price": "1199.00", "available": True}],
+                }
+            ]
+        }
+        module = self._module(payload_main)
+        module.requests = types.SimpleNamespace(
+            get=lambda url, **kwargs: _Response(payload_gaming if "gaming" in url else payload_main)
+        )
+        catalog_guard.install(module)
+        rows, stat = module.scan_store(
+            self._cat(
+                loja="Tek4life",
+                url="https://www.tek4life.pt/collections/portateis",
+                public_catalog_json_url="https://www.tek4life.pt/collections/portateis/products.json?limit=250",
+                extra_catalog_json_urls=["https://www.tek4life.pt/collections/portateis-gaming/products.json?limit=250"],
+                catalog_json_below=1,
+            ),
+            {"weights": {}},
+            {},
+        )
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(stat["catalog_json_pages"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()

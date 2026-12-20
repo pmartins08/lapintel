@@ -70,10 +70,10 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           AWIN_DATAFEED_API_KEY: ${{ secrets.AWIN_DATAFEED_API_KEY }}
-          RUN_MAX_MINUTES: '10'
-          RUN_MAX_REQUESTS: '420'
-          RUN_MAX_REQUESTS_PER_STORE: '60'
-          RUN_MAX_DETAIL_FETCHES: '140'
+          RUN_MAX_MINUTES: '12'
+          RUN_MAX_REQUESTS: '800'
+          RUN_MAX_REQUESTS_PER_STORE: '95'
+          RUN_MAX_DETAIL_FETCHES: '280'
           LOG_LEVEL: INFO
           PYTHONUNBUFFERED: '1'
         run: python runner.py

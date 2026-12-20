@@ -34,7 +34,7 @@ class StoreExpansionTests(unittest.TestCase):
         for name in ("You Get", "Tek4life", "Auchan", "MEO", "Clickfiel", "Novo Atalho"):
             row = stores[name]
             self.assertTrue(row["laptop_only"])
-            self.assertLessEqual(row["max_category_pages"], 3)
+            self.assertLessEqual(row["max_category_pages"], 6)
             self.assertTrue(row["product_path_hints"])
         self.assertTrue(stores["Tek4life"]["catalog_laptop_only"])
 

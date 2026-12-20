@@ -97,6 +97,8 @@ class AwinFeedGuardTests(unittest.TestCase):
         self.assertEqual(awin_feed_guard._advertiser_id({"loja": "Darty"}), "120908")
         self.assertEqual(awin_feed_guard._advertiser_id({"loja": "PcComponentes"}), "20983")
         self.assertEqual(awin_feed_guard._advertiser_id({"loja": "Worten"}), "99897")
+        self.assertEqual(awin_feed_guard._advertiser_id({"loja": "Globaldata"}), "28815")
+        self.assertEqual(awin_feed_guard._advertiser_id({"loja": "Auchan"}), "30759")
         self.assertEqual(awin_feed_guard._advertiser_id({"loja": "CHIP7"}), "")
 
     def test_feed_list_selects_download_url_by_advertiser(self):

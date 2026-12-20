@@ -291,12 +291,12 @@ def profile_order(store: str, method: str) -> list[str]:
         probe_index = int(bucket(store).get("methods", {}).get(method, 0)) % len(ranked)
         return [ranked[probe_index][2]]
 
-    selected = [profile for score, _, profile in ranked if score[1] > 0][:2]
+    selected = [profile for score, _, profile in ranked if score[1] > 0][:3]
     if not selected:
         selected = [ranked[0][2]]
     fresh = [profile for score, _, profile in ranked if score[1] == 0 and profile not in selected]
-    if fresh and len(selected) < 3:
-        selected.append(fresh[0])
+    if fresh:
+        selected = selected[:2] + [fresh[0]]
     return list(dict.fromkeys(selected))[:3]
 
 
@@ -497,7 +497,7 @@ def adaptive_fetch(
 
 
 def _merge_candidate(target: dict[str, dict], item: dict, source: str) -> bool:
-    url = item.get("url")
+    url = scraper.canonical_product_url(item.get("url") or "")
     if not url:
         return False
     if url in target:
@@ -513,6 +513,7 @@ def _merge_candidate(target: dict[str, dict], item: dict, source: str) -> bool:
             existing["discovery_sources"].append(source)
         return False
     row = dict(item)
+    row["url"] = url
     row["discovery_sources"] = [source]
     target[url] = row
     return True
@@ -2173,7 +2174,8 @@ def main() -> dict:
         stats[store]["avaliados"] += 1
         stats[store]["cache_reutilizada"] += 1
 
-    with ThreadPoolExecutor(max_workers=6) as executor:
+    detail_workers = max(2, min(16, int(settings.get("detail_fetch_workers", 10))))
+    with ThreadPoolExecutor(max_workers=detail_workers) as executor:
         futures = {}
         for item in to_fetch:
             futures[executor.submit(enrich, item, config)] = ("new", None)

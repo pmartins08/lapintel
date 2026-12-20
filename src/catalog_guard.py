@@ -68,29 +68,35 @@ def _shopify_candidates(payload: object, cat: dict, tracker_module) -> list[dict
 
 
 def _single_public_fetch(tracker_module, url: str, config: dict, store: str, method: str, timeout_s: float):
-    profiles = tracker_module.profile_order(store, method)
-    if not profiles or not tracker_module.consume_request(store):
+    profiles = tracker_module.profile_order(store, method)[:2]
+    if not profiles:
         return None, None, "request_budget_exhausted"
-    profile = profiles[0]
-    try:
-        response = tracker_module.requests.get(
-            url,
-            timeout=timeout_s,
-            impersonate=profile,
-            headers=tracker_module.headers(profile),
-            allow_redirects=True,
-        )
-        outcome, _retryable = tracker_module.classify(response)
-        tracker_module.record_learning(
-            store,
-            profile,
-            "success" if outcome == "http_success" else "blocked" if outcome in tracker_module.BLOCK_OUTCOMES else outcome,
-            method,
-        )
-        return response, profile, outcome
-    except Exception:
-        tracker_module.record_learning(store, profile, "request_error", method)
-        return None, profile, "request_error"
+    last_response, last_profile, last_outcome = None, None, "request_budget_exhausted"
+    for profile in profiles:
+        if not tracker_module.consume_request(store):
+            break
+        try:
+            response = tracker_module.requests.get(
+                url,
+                timeout=timeout_s,
+                impersonate=profile,
+                headers=tracker_module.headers(profile),
+                allow_redirects=True,
+            )
+            outcome, _retryable = tracker_module.classify(response)
+            tracker_module.record_learning(
+                store,
+                profile,
+                "success" if outcome == "http_success" else "blocked" if outcome in tracker_module.BLOCK_OUTCOMES else outcome,
+                method,
+            )
+            last_response, last_profile, last_outcome = response, profile, outcome
+            if outcome == "http_success" or outcome not in tracker_module.BLOCK_OUTCOMES:
+                return response, profile, outcome
+        except Exception:
+            tracker_module.record_learning(store, profile, "request_error", method)
+            last_response, last_profile, last_outcome = None, profile, "request_error"
+    return last_response, last_profile, last_outcome
 
 
 def _usable_candidates(rows: list[dict], settings: dict) -> list[dict]:
@@ -191,47 +197,61 @@ def install(tracker_module) -> None:
     def read_catalog(cat, config, settings):
         store = str(cat["loja"])
         before = int(tracker_module.REQUESTS_BY_STORE.get(store, 0))
-        url = str(cat["public_catalog_json_url"])
-        parts = urlsplit(url)
-        query = dict(parse_qsl(parts.query, keep_blank_values=True))
-        page_size = max(1, min(250, int(query.get("limit", 250))))
-        max_pages = max(1, min(4, int(cat.get("catalog_json_max_pages", 1))))
-        row_limit = max(1, int(cat.get("catalog_json_candidate_limit", 250)))
+        urls = [str(cat["public_catalog_json_url"])]
+        for extra_url in cat.get("extra_catalog_json_urls", []) or []:
+            extra_str = str(extra_url or "").strip()
+            if extra_str and extra_str not in urls:
+                urls.append(extra_str)
         found, count, pages, outcome = {}, 0, 0, "not_attempted"
         exhausted = False
         seen_pages = set()
-        for page in range(1, max_pages + 1):
-            page_url = url if page == 1 else urlunsplit(parts._replace(
-                query=urlencode({**query, "page": str(page)})))
-            response, _profile, outcome = _single_public_fetch(
-                tracker_module, page_url, config, store, "catalog_json",
-                max(2.0, float(cat.get("catalog_json_timeout_s", 6.0))),
-            )
-            if response is None or outcome != "http_success":
-                break
-            try:
-                payload = response.json()
-                if not isinstance(payload, dict) or not isinstance(payload.get("products"), list):
-                    outcome = "invalid_catalog"
+        for url in urls:
+            parts = urlsplit(url)
+            query = dict(parse_qsl(parts.query, keep_blank_values=True))
+            page_size = max(1, min(250, int(query.get("limit", 250))))
+            max_pages = max(1, min(4, int(cat.get("catalog_json_max_pages", 1))))
+            row_limit = max(1, int(cat.get("catalog_json_candidate_limit", 250)))
+            for page in range(1, max_pages + 1):
+                if len(found) >= row_limit:
                     break
-                products = payload["products"]
-                fingerprint = tuple(str(p.get("id") or p.get("handle") or "") for p in products if isinstance(p, dict))
-                if fingerprint in seen_pages:
-                    outcome = "repeated_page"
+                page_url = url if page == 1 else urlunsplit(parts._replace(
+                    query=urlencode({**query, "page": str(page)})))
+                response, _profile, page_outcome = _single_public_fetch(
+                    tracker_module, page_url, config, store, "catalog_json",
+                    max(2.0, float(cat.get("catalog_json_timeout_s", 6.0))),
+                )
+                if url == urls[0] or outcome == "not_attempted" or page_outcome == "http_success":
+                    outcome = page_outcome
+                if response is None or page_outcome != "http_success":
                     break
-                seen_pages.add(fingerprint)
-                pages += 1
-                count += len(products)
-                for row in _usable_candidates(_shopify_candidates(payload, cat, tracker_module), settings):
-                    found.setdefault(row["url"], row)
-                    if len(found) >= row_limit:
+                try:
+                    payload = response.json()
+                    if not isinstance(payload, dict) or not isinstance(payload.get("products"), list):
+                        if url == urls[0] or outcome == "not_attempted":
+                            outcome = "invalid_catalog"
                         break
-                exhausted = len(products) < page_size
-                if exhausted or len(found) >= row_limit:
+                    products = payload["products"]
+                    fingerprint = tuple(str(p.get("id") or p.get("handle") or "") for p in products if isinstance(p, dict))
+                    if fingerprint in seen_pages:
+                        if url == urls[0] or outcome == "not_attempted":
+                            outcome = "repeated_page"
+                        break
+                    seen_pages.add(fingerprint)
+                    pages += 1
+                    count += len(products)
+                    for row in _usable_candidates(_shopify_candidates(payload, cat, tracker_module), settings):
+                        found.setdefault(row["url"], row)
+                        if len(found) >= row_limit:
+                            break
+                    page_exhausted = len(products) < page_size
+                    if url == urls[0]:
+                        exhausted = page_exhausted
+                    if page_exhausted or len(found) >= row_limit:
+                        break
+                except (ValueError, TypeError, KeyError, OverflowError):
+                    if outcome == "not_attempted":
+                        outcome = "invalid_catalog"
                     break
-            except (ValueError, TypeError, KeyError, OverflowError):
-                outcome = "invalid_catalog"
-                break
         if outcome == "http_success" and not found:
             outcome = "no_usable_products"
         spent = max(0, int(tracker_module.REQUESTS_BY_STORE.get(store, 0)) - before)

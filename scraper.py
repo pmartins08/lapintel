@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, urlunparse
 
 from bs4 import BeautifulSoup
 
@@ -1131,12 +1131,85 @@ def candidate_from_card(card: BeautifulSoup, base_url: str, cat: dict) -> dict |
     }
 
 
+def canonical_product_url(url: str) -> str:
+    """Canonicaliza URLs de coleção Shopify (`/collections/x/products/slug` -> `/products/slug`)."""
+    raw = str(url or "").strip()
+    if not raw:
+        return raw
+    parsed = urlparse(raw)
+    if "/collections/" in parsed.path and "/products/" in parsed.path:
+        cleaned_path = re.sub(r"/collections/[^/]+/products/", "/products/", parsed.path, count=1)
+        return urlunparse(parsed._replace(path=cleaned_path))
+    return raw
+
+
 def _add_candidate(out: list[dict], seen: set[str], item: dict, limit: int) -> None:
-    url = item.get("url")
+    url = canonical_product_url(item.get("url") or "")
     if not url or url in seen or len(out) >= limit:
         return
+    if item.get("url") != url:
+        item = dict(item, url=url)
     seen.add(url)
     out.append(item)
+
+
+def _ssr_next_candidates(html: str, cat: dict, limit: int) -> list[dict]:
+    """Extrator conservador para payloads SSR Next.js (`self.__next_f.push`).
+
+    Executado apenas como fallback quando JSON-LD, cartões e âncoras devolvem 0 itens.
+    """
+    if "self.__next_f.push" not in html or ('"url_key"' not in html and '\\"url_key\\"' not in html):
+        return []
+    # Descodifica apenas um nível de aspas JSON do flight stream, preservando `\"` no título
+    unescaped = html.replace('\\\\\\"', '\x00').replace('\\"', '"').replace('\x00', '\\"')
+    hints = cat.get("product_path_hints", [])
+    pattern = re.compile(
+        r'\{"title":"((?:\\.|[^"\\]){8,260})"'
+        r'(?:,"partnumber":"([^"]{0,64})")?'
+        r'(?:,"sku":"([^"]{0,64})")?'
+        r'(?:,"id":"[^"]*")?'
+        r'(?:,"ean":"([^"]{0,24})")?'
+        r'.{0,2200}?"stock_status":"([^"]+)"'
+        r'.{0,300}?"url_key":"(/[^"]+)"'
+        r'.{0,80}?"price":([0-9]+(?:\.[0-9]+)?)',
+        re.S,
+    )
+    out: list[dict] = []
+    seen: set[str] = set()
+    for match in pattern.finditer(unescaped):
+        if len(out) >= limit:
+            break
+        raw_title, partnumber, sku, ean, stock_status, url_key, price_raw = match.groups()
+        title = raw_title.replace('\\"', '"').replace("\\\\", "\\").strip()
+        if not eligible(title) or any(marker in norm(title) for marker in EXCLUDE):
+            continue
+        full_url = urljoin(cat["url"], url_key)
+        if not same_host(full_url, cat["url"]) or not product_path_ok(full_url, hints):
+            continue
+        price = parse_price_value(price_raw)
+        if price is None or not price_is_plausible_for_title(title, float(price)):
+            continue
+        st_upper = stock_status.upper()
+        stock_val: bool | None = (
+            True if st_upper == "IN_STOCK"
+            else False if "OUT" in st_upper
+            else None
+        )
+        item: dict = {
+            "loja": cat["loja"],
+            "titulo": title,
+            "preco": float(price),
+            "url": full_url,
+            "stock": stock_val,
+        }
+        if ean and ean.isdigit():
+            item["ean"] = ean
+        if partnumber:
+            item["mpn"] = partnumber.strip()
+        if sku:
+            item["sku"] = sku.strip()
+        _add_candidate(out, seen, item, limit)
+    return out
 
 
 def discover_category(html: str, cat: dict, limit: int) -> list[dict]:
@@ -1215,4 +1288,6 @@ def discover_category(html: str, cat: dict, limit: int) -> list[dict]:
                     limit,
                 )
                 break
+    if not out:
+        out.extend(_ssr_next_candidates(html, cat, limit))
     return out[:limit]

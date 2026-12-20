@@ -38,8 +38,17 @@ _RECOVERY = {
             "Lenovo LOQ RTX 5070 24GB",
             "portatil RTX 5060 32GB",
         ],
-        "search_index_engines": ["brave"],
+        "search_index_engines": ["brave", "duckduckgo"],
         "search_index_max_queries": 4,
+        "search_index_trigger_below": 6,
+    },
+    "You Get": {
+        "version": "youget-search-index-v1",
+        "sitemap_enabled": False,
+        "search_index_enabled": True,
+        "search_index_queries": ["portatil RTX 5070", "portatil RTX 5060"],
+        "search_index_engines": ["duckduckgo", "brave"],
+        "search_index_max_queries": 2,
         "search_index_trigger_below": 6,
     },
     "CHIP7": {
