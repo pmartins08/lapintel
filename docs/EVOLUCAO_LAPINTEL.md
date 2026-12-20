@@ -200,6 +200,16 @@ A partir da baseline `beta.12`, iniciou-se uma nova etapa focada em qualidade de
 - **Otimização de leitura de promoções (`src/promotion_value_guard.py`):** interrupção imediata de `_product_context()` acima de `18.000` caracteres (evitando serializar `<body>`/`<html>` desnecessariamente) e pré-filtro `_PROMO_TEXT_HINTS` em `parse_promotion_text()` para saltar expressões regulares quando não há indicadores promocionais.
 - **Robustez temporal em testes (`tests/test_historical_guard.py`):** atualização do teste de idempotência de `merge_price_history` para usar data relativa ao dia atual em vez de data fixa sujeita a expirar a janela de 90 dias.
 
+### Fase 4.6 — Recuperação de Lojas, Deduplicação Shopify, SSR Next.js e Novo Recorde (< 15 min)
+- **Recuperação real da `Clickfiel` (`config/config.json` + `src/price_guard.py`):** URL atualizado para `/categorias/computadores/portateis/portateis` com paginação `?pagina={page}` (6 páginas, excluindo `/portateis-recondicionados`) e seletor `div.price.new` que eleva a confiança de preço na ficha para `HIGH` (`['jsonld', 'visible']`).
+- **Canonicalização Shopify (`scraper.py`, `tracker.py`, `src/promotion_engine_v3.py`):** URLs `/collections/<x>/products/<slug>` passam a ser canonicalizados para `/products/<slug>`, eliminando duplicados da `UPTECHBOX` no Top 5 e libertando vagas de detalhe.
+- **Resiliência HTTP e coleções gaming (`tracker.py`, `src/catalog_guard.py`, `src/sitemap_strategy_epoch_guard.py`, `src/awin_feed_guard.py`):** `profile_order()` mantém 3 perfis testados quando não há perfis novos; `catalog_guard._single_public_fetch()` tenta o 2.º perfil em bloqueio; suporte a `extra_catalog_json_urls` (`Tek4life`, `UPTECHBOX`, `Darty`); fallback `duckduckgo` ativado em `PcComponentes` e `You Get`; IDs Awin preparados atualizados com `Globaldata (28815)` e `Auchan (30759)`.
+- **Fallback SSR Next.js (`scraper.py`):** extrator conservador para `self.__next_f.push` (`PCDiga`), ativado apenas quando JSON-LD, cartões e âncoras devolvem `0` itens, recuperando título completo, `ean`, `mpn`, `price` e `stock`.
+- **Expansão de paginação e capacidade (`< 15 min`):** rotas expandidas em `Auchan`, `Globaldata`, `FNAC` e `MEO`, `detail_fetch_workers: 10`, `max_evaluated_per_run: 650`, `max_detail_fetches_per_run: 280`, `max_requests_per_run: 800`, `max_price_refreshes_per_run: 140`, `RUN_MAX_MINUTES: 12` (preservando os 8 Pilares do **System Guardian** intactos).
+- **Novo recorde comprovado:**
+  - **GitHub Actions Run `#572` (`ubuntu-latest`, `2026-12-20`):** `completed / success` em **`12m 56s` (`776 s` workflow / `737,5 s` tracker)**, **`383` avaliados** (recorde anterior: `300`, **`+27,7%`**), **`160` aceites** no resumo da run (`158` entradas únicas persistidas em `data/history.json`; recorde anterior: `138` com duplicados), **`10/10` lojas acessíveis na cloud ativas em simultâneo** (`FNAC 30`, `Globaldata 30`, `Novo Atalho 18`, `Auchan 17`, `Tek4life 15`, `Clickfiel 14`, `MEO 12`, `Radio Popular 10`, `UPTECHBOX 9`, `Darty 5`), `17` grupos multi-loja, `16` falsos saldos detetados e `12` descontos genuínos.
+  - **Full-run local isolada (IP residencial PT, sem NTFY):** **`483` descobertos, `381` avaliados, `173` aceites em `738,43 s` (`12m 18s`)**, com **`13/15` lojas ativas** (incluindo `PcComponentes 13`, `You Get 9` e `PCDiga 3` via SSR Next.js).
+
 ---
 
 ## V9 — O que já foi alcançado vs. o que falta
@@ -208,11 +218,10 @@ A V9 já não é uma promessa futura: a **V9.0.0 Estável** está em operação 
 
 ### O que já foi alcançado na V9.0.0 Estável
 - **Motor económico e técnico completo:** fórmula unificada do Value, penalização real de +110 € sem SO, TGP e ecrã no cérebro (reforçados pela Fase 4.3), veto a teclados `ES` e usados, deteção de falsos saldos, comparador cross-store e auditoria local `--audit-history` no formato V10.
-- **Operação resiliente e auditável:** **482 testes unitários** em 61 ficheiros, auditoria automática do **System Guardian** no CI, 10 lojas acessíveis sem bloqueio (incluindo recuperação da Darty e desbloqueio local da disponibilidade de `Clickfiel`, `Rádio Popular` e `Auchan`), parsing DOM/promoções otimizado e alertas silenciosos de alta precisão (NTFY apenas Diamante ≥ 120).
+- **Operação resiliente e auditável:** **490 testes unitários** em 62 ficheiros, auditoria automática do **System Guardian** no CI, **10/10 lojas acessíveis na cloud ativas em simultâneo** na Run `#572` (incluindo `Clickfiel` recuperada, `Darty`, `Rádio Popular`, `Auchan`, `Novo Atalho`, `UPTECHBOX` deduplicada) e **`13/15` em IP residencial** (`PcComponentes`, `You Get` e `PCDiga` SSR), com recorde de **`383` avaliados / `160` aceites em `< 15 min` (`12m 56s`)** e alertas silenciosos de alta precisão (NTFY apenas Diamante ≥ 120).
 
 ### O que ainda falta resolver
-1. **Sincronização remota em GitHub Actions:** o bloco de código planeado para este ciclo está 100% concluído localmente; falta apenas sair do stand-by (`git push`) para validar em execução live (`Run`) os ganhos das Fases 4.1 a 4.5.
-2. **As 5 lojas bloqueadas por Cloudflare/WAF no GitHub Actions:** **PCDiga, PcComponentes, CHIP7, Worten e You Get** continuam sem acesso direto estável no runner cloud. A política do projeto mantém-se firme: sem bypass de CAPTCHA nem anti-bot; a cobertura sustentável depende de feeds oficiais autorizados (como **Awin** para Worten/PcComponentes assim que exista `AWIN_DATAFEED_API_KEY`) ou de fontes públicas legítimas.
+1. **As 5 lojas bloqueadas por Cloudflare/WAF no GitHub Actions:** **PCDiga, PcComponentes, CHIP7, Worten e You Get** continuam bloqueadas no IP Azure da cloud (enquanto em IP residencial PT já estão ativas `PcComponentes`, `You Get` e `PCDiga`). A política mantém-se firme: sem bypass de CAPTCHA nem anti-bot; a cobertura sustentável na cloud depende de feeds oficiais autorizados (como **Awin** assim que exista `AWIN_DATAFEED_API_KEY`).
 
 ---
 
@@ -244,7 +253,7 @@ V1 (1 ASUS TUF)
             → V8.8–V8.8.4 (Price Guard, Market Guard, Brain Guard & Verified Outlier)
               → V8.8.5–V8.8.9 (Promo 90d, iGPU Intelligence, src/ & 325 testes)
                 → V9 beta.1–beta.12 (15 lojas, TGP/ecrã, +110 € SO & compra do ASUS TUF A16)
-                  → V9.0.0 Estável + Fases 1–4.5 (6h/24h, System Guardian, Darty, falsos saldos, cross-store, DOM/SKU, Clickfiel/RP/Auchan & --audit-history)
+                  → V9.0.0 Estável + Fases 1–4.6 (System Guardian, falsos saldos, cross-store, Clickfiel/SSR/dedup & recorde Run #572: 383 eval / 160 acc em 12m 56s)
                     → V10 (protótipo Google Antigravity SDK → motor autónomo, BD & dashboard)
 ```
 
@@ -265,7 +274,8 @@ V1 (1 ASUS TUF)
             • System Guardian (8 pilares no CI)
             • Recuperação da Darty e disponibilidade Clickfiel/RP/Auchan
             • Deteção de falsos saldos e volatilidade histórica
-            • Comparador cross-store, DOM/promoções otimizados, enriquecimento SKU & --audit-history (482 testes)
+            • Comparador cross-store, DOM/promoções otimizados, enriquecimento SKU & --audit-history
+            • Fase 4.6: Clickfiel recuperada, deduplicação Shopify, SSR Next.js & recorde Run #572 (383 eval / 160 acc / 12m 56s, 490 testes)
    │
   [V10]     Motor autónomo multi-agente (Google Antigravity SDK),
             inferência híbrida Cloud/On-Device, base de dados dedicada e dashboard
@@ -275,4 +285,4 @@ V1 (1 ASUS TUF)
 
 ## Em uma frase
 
-O **LapIntel PT** começou por perguntar *"onde está mais barato este ASUS TUF?"*, evoluiu até descobrir, validar e apoiar uma compra real em Portugal com rigor económico e 482 testes de salvaguarda, e prepara agora a transição de um motor determinístico de referência (**V9.0.0 Estável**) para uma arquitetura autónoma multi-agente (**V10**).
+O **LapIntel PT** começou por perguntar *"onde está mais barato este ASUS TUF?"*, evoluiu até descobrir, validar e apoiar uma compra real em Portugal com rigor económico e 490 testes de salvaguarda, atingiu o recorde de **383 portáteis avaliados e 160 aceites em menos de 13 minutos** na Run `#572`, e prepara agora a transição de um motor determinístico de referência (**V9.0.0 Estável**) para uma arquitetura autónoma multi-agente (**V10**).

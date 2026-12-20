@@ -1,27 +1,25 @@
 # Acesso às lojas
 
-## Estado verificado
+## Estado verificado (Run `#572` — `2026-12-20`)
 
-Base: `9.0.0-beta.12` / preparação para versão final estável `9.0.0`.
-Lojas ativas com recolha live e cache operacional:
-- `FNAC`, `Globaldata`, `MEO`, `UPTECHBOX`, `Tek4life`, `Auchan`, `Clickfiel`, `Radio Popular` e `Darty`.
+Base: `9.0.0` estável + Fase 4.6 (`3bec9a2`).
+Lojas ativas com ofertas aceites em produção no **GitHub Actions (`ubuntu-latest`)** (**`10/10` lojas acessíveis a partir de IP Azure**, recorde **`383` avaliados / `160` aceites** no resumo da run em **`737,5 s` tracker / `12m 56s` workflow**):
+- `FNAC` (`30` aceites), `Globaldata` (`30`), `Novo Atalho` (`18`), `Auchan` (`17`), `Tek4life` (`15`), `Clickfiel` (`14` — recuperada do `0`!), `MEO` (`12`), `Radio Popular` (`10`), `UPTECHBOX` (`9` — já deduplicada), `Darty` (`5`).
 
-Lojas bloqueadas por WAF/Cloudflare no GitHub Actions:
-- `PCDiga`, `PcComponentes`, `CHIP7`, `Worten` e `You Get` (esta última com 100% de bloqueio Cloudflare na categoria e paginação).
+Lojas com bloqueio WAF/Cloudflare ao IP de datacenter do **GitHub Actions**:
+- `PCDiga`, `PcComponentes`, `CHIP7`, `Worten` e `You Get`.
+- **Contraste empírico em IP residencial PT (full-run local isolada, mesmo código `3bec9a2`):** **`13/15` lojas com ofertas aceites** (`483` descobertos, `381` avaliados, `173` aceites em `738,43 s`), incluindo `PcComponentes` (`13`), `You Get` (`9`) e `PCDiga` (`3` via fallback SSR Next.js `self.__next_f.push`).
 
-O suporte a feeds de afiliados Awin permanece implementado e preparado para ativação automática assim que a variável de ambiente `AWIN_DATAFEED_API_KEY` for fornecida.
+O suporte a feeds de afiliados Awin permanece implementado e opt-in (`AWIN_DATAFEED_API_KEY`), com IDs preparados para `Darty (120908)`, `PcComponentes (20983)`, `Worten (99897)`, `Globaldata (28815)` e `Auchan (30759)`.
 
-### Resolução de gargalos de disponibilidade e cache (9.0.0)
+### Recuperação de lojas e capacidade (Fase 4.6)
 
-1. **TTL de Disponibilidade (6h) vs. Cache de Hardware (24h)**:
-   - Em lojas onde os cartões de listagem não trazem texto explícito de stock (`Auchan`, `Clickfiel`, `Radio Popular`) e em `Darty`, a expiração de 6h do registo de disponibilidade em `access_learning.json` causava a rejeição por `availability_not_eligible` de ofertas servidas da cache de hardware.
-   - O `availability_guard.py` passou a forçar revalidação live quando a disponibilidade de 6h expira para estas lojas, sem consumir slots desnecessários em lojas que já trazem stock explícito no cartão (`FNAC`, `Globaldata`).
-2. **Quota de Refreshes de Preço**:
-   - `max_price_refreshes_per_run` aumentado de 12 para 48 em `config/config.json`, permitindo refrescar até 48 ofertas voláteis em cada run e desbloqueando ofertas que exigiam confirmação de preço live em `Tek4life` e `UPTECHBOX`.
-3. **Reabertura Gradual de Fichas sem `os_status`**:
-   - `needs_identity_refresh` reabre gradualmente entradas da cache anteriores a `9.0.0-beta.12` que ainda não tenham `os_status` verificado, usando a quota existente de refreshes de identidade (`12`/run).
-4. **Enriquecimento Oficial de Fabricante**:
-   - Ativado o enriquecimento oficial via `Lenovo PSREF` e `HP Support` (`manufacturer_enrichment_enabled: true`, máx. 8/run, máx. 4/marca) para preencher metadados técnicos de hardware com base em identificadores exatos (EAN/MPN).
+1. **Recuperação da `Clickfiel`**: URL atualizado para `/categorias/computadores/portateis/portateis` com paginação `?pagina={page}` (6 páginas, excluindo `/portateis-recondicionados`), novos `product_path_hints`, e seletor `div.price.new` em `src/price_guard.py` (elevando a confiança de preço na ficha para `HIGH`).
+2. **Deduplicação Shopify (`UPTECHBOX` / `Tek4life` / `Darty`)**: `scraper.canonical_product_url()` converte `/collections/<x>/products/<slug>` em `/products/<slug>` na descoberta, merge e `promotion_engine_v3.py`, eliminando duplicados do Top 5 e poupando vagas de detalhe.
+3. **Resiliência de perfis HTTP**: `tracker.profile_order()` devolve até 3 perfis já testados quando não existem perfis novos; `catalog_guard._single_public_fetch()` tenta o 2.º perfil em caso de `BLOCK_OUTCOMES` ou erro de rede; adicionados `extra_catalog_json_urls` para coleções gaming (`Tek4life`, `UPTECHBOX`, `Darty`).
+4. **Fallback SSR Next.js (`scraper.py`)**: extração conservadora de `self.__next_f.push` (`PCDiga`), ativada apenas quando JSON-LD, cartões e âncoras devolvem `0` itens, recuperando título completo, `ean`, `mpn`, `price` e `stock`.
+5. **Paginação e tetos operacionais (`< 15 min`)**: `max_evaluated_per_run: 650`, `max_detail_fetches_per_run: 280`, `max_requests_per_run: 800`, `max_requests_per_store: 95`, `max_price_refreshes_per_run: 140`, `max_identity_refreshes_per_run: 24`, `detail_fetch_workers: 10`, `RUN_MAX_MINUTES: 12`, mantendo intactos todos os 8 Pilares do System Guardian.
+6. **Fallback `search_index`**: `PcComponentes` passa a usar `["brave", "duckduckgo"]` e `You Get` recebe fallback `["duckduckgo", "brave"]` (sempre `INDEX_ONLY`, nunca entra sem validação live forte).
 
 ## Darty
 
