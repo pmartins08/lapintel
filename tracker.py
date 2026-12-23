@@ -1984,6 +1984,74 @@ def maybe_alert_cross_store(history: dict, group: dict, settings: dict) -> bool:
 # ---------------------------------------------------------------------------
 
 
+_LOW_RAM_TOKEN_RE = re.compile(r"\b(?:4|8)\s*gb\b")
+_HIGH_RAM_TOKEN_RE = re.compile(r"\b(?:12|16|24|32|48|64|96|128)\s*gb\b")
+_GPU_VRAM_BEFORE_RE = re.compile(r"(?:rtx|gtx|rx\s*\d|radeon|geforce|gpu|vram|gddr)")
+_GPU_VRAM_AFTER_RE = re.compile(r"(?:gddr|vram)")
+
+
+def _title_explicitly_low_ram(title: str) -> bool:
+    """Devolve True apenas quando o título confirma inequivocamente <= 8 GB de RAM."""
+    value = scraper.norm(title)
+    if not value or _HIGH_RAM_TOKEN_RE.search(value):
+        return False
+    for match in _LOW_RAM_TOKEN_RE.finditer(value):
+        before = value[max(0, match.start() - 24) : match.start()]
+        after = value[match.end() : match.end() + 12]
+        if _GPU_VRAM_BEFORE_RE.search(before) or _GPU_VRAM_AFTER_RE.search(after):
+            continue
+        return True
+    return False
+
+
+def _allocate_detail_slots(
+    uncached_new: list[dict],
+    price_candidates: list[tuple],
+    identity_candidates: list[tuple],
+    *,
+    max_price_refreshes: int,
+    max_identity_refreshes: int,
+    reserved_price_slots: int,
+    remaining_slots_fn,
+    reserve_slot_fn,
+    balance_price_fn,
+) -> tuple[list[dict], list[tuple[dict, dict]], list[tuple[dict, dict]]]:
+    """Reserva quota mínima para price refreshes sem desperdiçar folga restante."""
+    price_reserve = min(len(price_candidates), max(0, max_price_refreshes), max(0, reserved_price_slots))
+    new_detail_cap = max(0, int(remaining_slots_fn()) - price_reserve)
+
+    to_fetch: list[dict] = []
+    uncached_overflow: list[dict] = []
+    for item in uncached_new:
+        if len(to_fetch) < new_detail_cap and reserve_slot_fn():
+            to_fetch.append(item)
+        else:
+            uncached_overflow.append(item)
+
+    price_refresh_urls = set()
+    price_fetch: list[tuple[dict, dict]] = []
+    for _, original, cached_item, _ in balance_price_fn(price_candidates, max_price_refreshes):
+        if len(price_fetch) >= max_price_refreshes or not reserve_slot_fn():
+            break
+        price_refresh_urls.add(original["url"])
+        price_fetch.append((original, cached_item))
+
+    for item in uncached_overflow:
+        if not reserve_slot_fn():
+            break
+        to_fetch.append(item)
+
+    identity_fetch: list[tuple[dict, dict]] = []
+    for _, original, cached_item, _ in identity_candidates:
+        if original["url"] in price_refresh_urls:
+            continue
+        if len(identity_fetch) >= max_identity_refreshes or not reserve_slot_fn():
+            break
+        identity_fetch.append((original, cached_item))
+
+    return to_fetch, price_fetch, identity_fetch
+
+
 def _select_balanced_price_refreshes(candidates: list[tuple], limit: int) -> list[tuple]:
     """Reparte as vagas de price refresh por loja em round-robin sem perder prioridade interna."""
     if limit <= 0 or not candidates:
@@ -2093,11 +2161,10 @@ def main() -> dict:
     )
 
     evaluated: list[dict] = []
-    to_fetch: list[dict] = []
+    uncached_new: list[dict] = []
     cached_pending: list[tuple[dict, dict, dict]] = []
 
-    # Primeiro reservamos detalhe para produtos genuinamente novos. Identidade cached
-    # usa apenas a folga restante, para nunca roubar cobertura aos produtos novos.
+    # Separa primeiro em cache, pré-rejeições inequívocas de 8 GB RAM e novos.
     for item in selected:
         store = item["loja"]
         if item.get("specs"):
@@ -2127,10 +2194,20 @@ def main() -> dict:
                 cached_pending.append((item, cached_item, previous_meta))
                 continue
 
-        if reserve_detail_slot():
-            to_fetch.append(item)
+        if _title_explicitly_low_ram(item.get("titulo", "")):
+            low_ram_specs = scraper.specs(item.get("titulo", ""))
+            if low_ram_specs.get("ram_gb") is not None and int(low_ram_specs["ram_gb"]) <= 8:
+                low_ram_item = dict(item)
+                low_ram_item["specs"] = low_ram_specs
+                low_ram_item["detail_source"] = "title_low_ram_skip"
+                evaluated.append(low_ram_item)
+                stats[store]["avaliados"] += 1
+                continue
+
+        uncached_new.append(item)
 
     max_price_refreshes = max(0, int(settings.get("max_price_refreshes_per_run", 12)))
+    reserved_price_slots = max(0, int(settings.get("price_refresh_reserved_slots", 120)))
     price_refresh_candidates = sorted(
         [
             (candidate_priority(original, weights, settings), original, cached_item, previous_meta)
@@ -2139,32 +2216,30 @@ def main() -> dict:
         ],
         key=lambda row: -row[0],
     )
-    price_refresh_urls = set()
-    price_fetch: list[tuple[dict, dict]] = []
-    for _, original, cached_item, _ in _select_balanced_price_refreshes(
-        price_refresh_candidates, max_price_refreshes
-    ):
-        if len(price_fetch) >= max_price_refreshes or not reserve_detail_slot():
-            break
-        price_refresh_urls.add(original["url"])
-        price_fetch.append((original, cached_item))
 
     max_identity_refreshes = max(0, int(settings.get("max_identity_refreshes_per_run", 12)))
     refresh_candidates = sorted(
         [
             (candidate_priority(original, weights, settings), original, cached_item, previous_meta)
             for original, cached_item, previous_meta in cached_pending
-            if original["url"] not in price_refresh_urls and needs_identity_refresh(previous_meta)
+            if needs_identity_refresh(previous_meta)
         ],
         key=lambda row: -row[0],
     )
-    refresh_urls = set()
-    identity_fetch: list[tuple[dict, dict]] = []
-    for _, original, cached_item, _ in refresh_candidates:
-        if len(identity_fetch) >= max_identity_refreshes or not reserve_detail_slot():
-            break
-        refresh_urls.add(original["url"])
-        identity_fetch.append((original, cached_item))
+
+    to_fetch, price_fetch, identity_fetch = _allocate_detail_slots(
+        uncached_new,
+        price_refresh_candidates,
+        refresh_candidates,
+        max_price_refreshes=max_price_refreshes,
+        max_identity_refreshes=max_identity_refreshes,
+        reserved_price_slots=reserved_price_slots,
+        remaining_slots_fn=lambda: max(0, MAX_DETAIL_FETCHES - DETAIL_FETCHES_USED),
+        reserve_slot_fn=reserve_detail_slot,
+        balance_price_fn=_select_balanced_price_refreshes,
+    )
+    price_refresh_urls = {original["url"] for original, _ in price_fetch}
+    refresh_urls = {original["url"] for original, _ in identity_fetch}
 
     for original, cached_item, _ in cached_pending:
         if original["url"] in refresh_urls or original["url"] in price_refresh_urls:
@@ -2174,13 +2249,14 @@ def main() -> dict:
         stats[store]["avaliados"] += 1
         stats[store]["cache_reutilizada"] += 1
 
-    detail_workers = max(2, min(16, int(settings.get("detail_fetch_workers", 10))))
+    detail_workers = max(2, min(16, int(settings.get("detail_fetch_workers", 8))))
     with ThreadPoolExecutor(max_workers=detail_workers) as executor:
         futures = {}
-        for item in to_fetch:
-            futures[executor.submit(enrich, item, config)] = ("new", None)
+        # Submete price_fetch primeiro para que timeouts em novos não esgotem RUN_DEADLINE antes das confirmações de preço.
         for item, cached_item in price_fetch:
             futures[executor.submit(enrich, item, config)] = ("price", cached_item)
+        for item in to_fetch:
+            futures[executor.submit(enrich, item, config)] = ("new", None)
         for item, cached_item in identity_fetch:
             futures[executor.submit(enrich, item, config)] = ("identity", cached_item)
 

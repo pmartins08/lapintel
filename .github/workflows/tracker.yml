@@ -73,7 +73,7 @@ jobs:
           RUN_MAX_MINUTES: '12'
           RUN_MAX_REQUESTS: '800'
           RUN_MAX_REQUESTS_PER_STORE: '95'
-          RUN_MAX_DETAIL_FETCHES: '280'
+          RUN_MAX_DETAIL_FETCHES: '360'
           LOG_LEVEL: INFO
           PYTHONUNBUFFERED: '1'
         run: python runner.py
