@@ -6,7 +6,6 @@ import json
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from statistics import median
-from typing import Any
 
 from identity_utils import canonical_gtin
 

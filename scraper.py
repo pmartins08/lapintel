@@ -273,9 +273,12 @@ _GROUPED_COMMA = re.compile(r"^\d{1,3}(?:,\d{3})+$")
 
 
 def norm(value: object) -> str:
+    raw = str(value or "")
+    for mark in ("\u2122", "\u00ae", "\u2120"):
+        raw = raw.replace(mark, " ")
     text = "".join(
         char
-        for char in unicodedata.normalize("NFKD", str(value or ""))
+        for char in unicodedata.normalize("NFKD", raw)
         if not unicodedata.combining(char)
     )
     return re.sub(r"\s+", " ", text).lower().strip()
@@ -478,6 +481,23 @@ def pairs(soup: BeautifulSoup) -> list[tuple]:
                         0.92,
                     )
                 )
+
+    for li in soup.find_all("li"):
+        strong = li.find(["strong", "b"], recursive=False)
+        if strong is None:
+            continue
+        label = strong.get_text(" ", strip=True)
+        if not label.endswith(":"):
+            continue
+        key = _key(label)
+        if not key:
+            continue
+        full_text = li.get_text(" ", strip=True)
+        if not full_text.startswith(label):
+            continue
+        value = full_text[len(label):].strip(" :\u00a0")
+        if value and len(value) <= 300:
+            out.append((key, label.rstrip(":").strip(), value, "li_strong", 0.94))
     return out
 
 
@@ -673,7 +693,7 @@ def apply_pair(out: dict, key: str, value: str, source: str) -> None:
             if text in exact_pt or bool(re.search(r"\b(?:pt|pt-pt)\b", text))
             else out["teclado_pt"]
         )
-    out["evidencias"][key] = value
+    out["evidencias"][key] = str(value).strip()[:240]
     out["fontes"][key] = source
 
 
@@ -968,7 +988,7 @@ def _availability(value: object) -> bool | None:
     return None
 
 
-def jsonld_products(soup: BeautifulSoup) -> list[dict]:
+def jsonld_products(soup: BeautifulSoup, *, fallback_url: str | None = None) -> list[dict]:
     out: list[dict] = []
     seen: set[tuple[str, str, float | None]] = set()
     for node in soup.find_all("script", type="application/ld+json"):
@@ -1012,6 +1032,9 @@ def jsonld_products(soup: BeautifulSoup) -> list[dict]:
                         name = offer.get("name")
                     if price is not None:
                         break
+
+                if not item_url and fallback_url and is_product:
+                    item_url = fallback_url
 
                 if name and item_url:
                     record = {

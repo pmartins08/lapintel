@@ -234,9 +234,6 @@
       "promotion_watch_urls": ["https://www.pccomponentes.pt/"],
       "product_path_hints": ["/portateis/", "/produto/", "/product/", "/asus-", "/lenovo-", "/hp-", "/acer-", "/gigabyte-", "/portatil-"],
       "sitemap_enabled": false,
-      "campaign_urls": [
-        {"label": "regresso_aulas_2026", "url": "https://www.pccomponentes.pt/campanhas/regresso-as-aulas", "expires_at": "2026-09-13", "priority": 120}
-      ],
       "extra_discovery_urls": [
         {"label": "english_category", "url": "https://www.pccomponentes.pt/categories/computadores-portateis"},
         {"label": "landing_portateis", "url": "https://www.pccomponentes.pt/landings/portateis-e-desktops"},
@@ -294,8 +291,7 @@
             "applicable": true,
             "source": "official_campaign"
           }
-        },
-        {"label": "regresso_aulas_2026", "url": "https://www.radiopopular.pt/microsite/regresso-as-aulas-2026", "priority": 115}
+        }
       ],
       "extra_discovery_urls": [
         {"label": "tradicionais", "url": "https://www.radiopopular.pt/categoria/portateis-tradicionais-1"},
@@ -309,7 +305,7 @@
       "timeout_ms": 12000,
       "parent_climb": 7,
       "target_candidates": 150,
-      "promotion_watch_urls": ["https://darty.pt/", "https://darty.pt/pages/oportunidades", "https://darty.pt/collections/campanhas-promocoes", "https://darty.pt/pages/regresso-as-aulas"],
+      "promotion_watch_urls": ["https://darty.pt/", "https://darty.pt/pages/oportunidades", "https://darty.pt/collections/campanhas-promocoes"],
       "promotion_collection_json": true,
       "promotion_collection_json_limit": 250,
       "promotion_collection_max_routes": 6,
@@ -403,9 +399,6 @@
         {"label": "portateis_gaming", "url": "https://www.fnac.pt/Portateis-Gaming/n1334093"},
         {"label": "portateis_gaming_p2", "url": "https://www.fnac.pt/Portateis-Gaming/n1334093?PageIndex=2"},
         {"label": "portateis_gaming_p3", "url": "https://www.fnac.pt/Portateis-Gaming/n1334093?PageIndex=3"}
-      ],
-      "campaign_urls": [
-        {"label": "regresso_aulas_2026", "url": "https://www.fnac.pt/regresso-as-aulas", "priority": 115}
       ]
     },
     {
@@ -415,14 +408,8 @@
       "parent_climb": 7,
       "target_candidates": 80,
       "promotion_watch_urls": ["https://www.worten.pt/"],
-      "store_promotions": [
-        {"kind": "BUNDLE_DISCOUNT", "title": "Até 250€ em packs de portáteis", "value_eur": 250.0, "eligibility": "conditional", "applicable": false, "source": "official_campaign", "valid_from": "2026-08-18", "valid_until": "2026-09-21"}
-      ],
       "product_path_hints": ["/produtos/", "/produto/", "/computadores-portateis/", "/a/", "/portatil", "/laptop"],
       "card_selectors": ["article", "div[class*='product']", "li[class*='product']"],
-      "campaign_urls": [
-        {"label": "regresso_aulas_2026", "url": "https://www.worten.pt/campanha/tudo-para-o-regresso-as-aulas", "active_from": "2026-08-18", "expires_at": "2026-09-21", "priority": 120}
-      ],
       "sitemap_probe_limit": 3,
       "max_sitemaps": 12,
       "sitemap_index_scan_limit": 160,

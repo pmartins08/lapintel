@@ -6,9 +6,8 @@ Compatível com Pydantic quando instalado, com fallback transparente para datacl
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
-import json
 from typing import Any, Literal
 
 try:

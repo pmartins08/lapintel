@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from collections import defaultdict
-
 from gpu_guard import TierAwareValue
 from purchase_policy import installation_cost, total_cost
 

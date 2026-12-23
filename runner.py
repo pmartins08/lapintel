@@ -42,7 +42,6 @@ from state_refresh_guard import install as install_state_refresh_guard
 from tier_policy_guard import install as install_tier_policy_guard
 from technical_context_guard import install as install_technical_context_guard
 from store_expansion_guard import install as install_store_expansion_guard
-from version import VERSION
 from version_guard import install as install_version_guard
 
 

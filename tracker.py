@@ -29,8 +29,12 @@ except ImportError:
     from src.fast_html import visible_title_and_text
 
 
-VERSION = "8.8.1"
-COMPATIBLE_STATE_VERSIONS = {"8.5", "8.6", "8.6.1", "8.7", "8.7.1", "8.8", "8.8.1"}
+try:
+    from version import COMPATIBLE_STATE_VERSIONS as _COMPATIBLE_STATE_VERSIONS, VERSION
+    COMPATIBLE_STATE_VERSIONS = set(_COMPATIBLE_STATE_VERSIONS)
+except ImportError:
+    VERSION = "9.0.0"
+    COMPATIBLE_STATE_VERSIONS = {"8.5", "8.6", "8.6.1", "8.7", "8.7.1", "8.8", "8.8.1", "9.0.0"}
 BASE = Path(__file__).resolve().parent
 CONFIG_PATH = BASE / "config" / "config.json"
 HISTORY_PATH = BASE / "data" / "history.json"
@@ -91,6 +95,26 @@ def new_bucket() -> dict:
     }
 
 
+def _prune_auto_learning_keys(data: dict) -> dict:
+    """Remove chaves dinâmicas órfãs `auto_<hash>` de access_learning."""
+    stores = data.get("stores") if isinstance(data, dict) else None
+    if not isinstance(stores, dict):
+        return data
+    prefixes = ("category_variant:auto_", "segment:auto_")
+    keep = {"category_variant:auto_promo", "segment:auto_promo"}
+    for store_data in stores.values():
+        if not isinstance(store_data, dict):
+            continue
+        for section in ("methods", "contexts", "discovery"):
+            bucket_map = store_data.get(section)
+            if not isinstance(bucket_map, dict):
+                continue
+            for key in list(bucket_map.keys()):
+                if key not in keep and any(str(key).startswith(prefix) for prefix in prefixes):
+                    bucket_map.pop(key, None)
+    return data
+
+
 def load_learning() -> dict:
     data = load_json(LEARNING_PATH)
     if data.get("schema_version") != 2:
@@ -108,7 +132,7 @@ def load_learning() -> dict:
         store.setdefault("contexts", {})
         store.setdefault("discovery", {})
         store.setdefault("last_updated", None)
-    return data
+    return _prune_auto_learning_keys(data)
 
 
 def bucket(store: str) -> dict:
@@ -258,7 +282,15 @@ def _method_totals(store: str, method: str) -> tuple[int, int, int]:
     return attempts, successes, blocks
 
 
+def _residential_access_enabled() -> bool:
+    return os.getenv("LAPINTEL_RESIDENTIAL_ACCESS", "").strip().lower() in {"1", "true", "yes"}
+
+
 def access_mode(store: str, method: str) -> str:
+    # Em modo residencial, não deixamos bloqueios 403 herdados da Azure travarem
+    # descoberta/enriquecimento em modo probe.
+    if _residential_access_enabled() and method in {"category", "sitemap", "product"}:
+        return "normal"
     # Um método novo deve ter uma oportunidade real de exploração mesmo quando
     # métodos antigos da mesma loja foram bloqueados.
     attempts, successes, blocks = _method_totals(store, method)
@@ -731,6 +763,10 @@ def discover_sitemap_urls(
 
 def jsonld_primary_product(soup: BeautifulSoup, page_url: str = "", title_hint: str = "") -> dict:
     products = scraper.jsonld_products(soup)
+    if not products and page_url:
+        canon = soup.find("link", rel="canonical")
+        fallback = (canon.get("href") if canon and canon.get("href") else page_url)
+        products = scraper.jsonld_products(soup, fallback_url=str(fallback))
     if not products:
         return {}
 
@@ -1031,7 +1067,12 @@ def scan_store(cat: dict, config: dict, settings: dict) -> tuple[list[dict], dic
             break
         before_requests = REQUESTS_BY_STORE.get(store, 0)
         before_candidates = len(candidates)
-        access_method = f"category_variant:{route['label']}"
+        label = str(route.get("label") or "")
+        access_method = (
+            "category_variant:auto_promo"
+            if label.startswith("auto_")
+            else f"category_variant:{label}"
+        )
         segment_response, _, segment_access = adaptive_fetch(
             route["url"], config, 7, store=store, method=access_method
         )
@@ -1046,8 +1087,14 @@ def scan_store(cat: dict, config: dict, settings: dict) -> tuple[list[dict], dic
                 "Segmento | %s | %s | +%d | candidatos=%d | acesso=%s | yield_hist=%.2f",
                 store, route["label"], gained, len(candidates), segment_access, route["yield_score"],
             )
+        method_key = str(route.get("method_key") or "")
+        discovery_key = (
+            "segment:auto_promo"
+            if method_key.startswith("segment:auto_")
+            else method_key
+        )
         _record_discovery_stat(
-            stat, store, route["method_key"], before_requests, before_candidates, len(candidates)
+            stat, store, discovery_key, before_requests, before_candidates, len(candidates)
         )
 
     # Paginação real ou templates públicos, com deduplicação entre categoria e segmentos.
@@ -1768,6 +1815,20 @@ def load_history() -> dict:
 
 
 
+def _sanitize_persisted_specs(spec: dict | None) -> dict:
+    """Devolve cópia limpa de specs para persistência sem mutar o runtime."""
+    if not isinstance(spec, dict):
+        return {}
+    cleaned = {key: value for key, value in spec.items() if not str(key).startswith("_")}
+    evidence = cleaned.get("evidencias")
+    if isinstance(evidence, dict):
+        cleaned["evidencias"] = {
+            k: (v.strip()[:240] if isinstance(v, str) else v)
+            for k, v in evidence.items()
+        }
+    return cleaned
+
+
 def compact_history(history: dict, entries_per_url: int = 3, keep_runs: int = 8) -> dict:
     """Mantém estado compatível V8.5+ sem perder cache recente, alertas e runs úteis."""
     out = _history_base()
@@ -1782,6 +1843,8 @@ def compact_history(history: dict, entries_per_url: int = 3, keep_runs: int = 8)
             url = entry.get("url")
             if not url or entry.get("tracker_version") not in COMPATIBLE_STATE_VERSIONS:
                 continue
+            if isinstance(entry.get("specs"), dict):
+                entry = dict(entry, specs=_sanitize_persisted_specs(entry["specs"]))
             grouped[str(url)].append(entry)
 
     for url, entries in grouped.items():
@@ -1840,7 +1903,7 @@ def record_offer(
             "score_ranking": assessment["score_ranking"],
             "value_score": assessment["value_score"],
             "tier": tier,
-            "specs": spec,
+            "specs": _sanitize_persisted_specs(spec),
             "url": url,
             "configuration_key": configuration_signature(item, spec),
             "sku": item.get("sku"),
@@ -2380,6 +2443,7 @@ def main() -> dict:
     history["tracker_version"] = VERSION
     LEARNING["schema_version"] = 2
     LEARNING["updated_at"] = now_iso()
+    _prune_auto_learning_keys(LEARNING)
     save_json(HISTORY_PATH, history)
     save_json(LEARNING_PATH, LEARNING)
 
@@ -2531,7 +2595,7 @@ def merge_access_learning(current: dict, run_state: dict) -> dict:
     if not isinstance(merged, dict):
         merged = {}
     merged["schema_version"] = 2
-    return merged
+    return _prune_auto_learning_keys(merged)
 
 
 def merge_state_files(

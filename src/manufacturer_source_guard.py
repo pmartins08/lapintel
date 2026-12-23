@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+import threading
 from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
@@ -207,9 +208,11 @@ def install(tracker_module) -> None:
     base_enrich = tracker_module.enrich
     attempts = 0
     attempts_by_brand = defaultdict(int)
+    last_run_started: float | None = None
+    fallback_lock = threading.RLock()
 
     def enrich(item: dict, config: dict):
-        nonlocal attempts
+        nonlocal attempts, last_run_started
         result, status = base_enrich(item, config)
         if status.get("error"):
             return result, status
@@ -224,8 +227,6 @@ def install(tracker_module) -> None:
 
         max_total = int(settings.get("manufacturer_enrichment_max_per_run", 6))
         max_brand = int(settings.get("manufacturer_enrichment_max_per_brand", 3))
-        if attempts >= max_total or attempts_by_brand[brand] >= max_brand:
-            return result, status
 
         # Só consumimos quota quando existe identidade suficiente para uma
         # pesquisa exata. Não fazemos pesquisa fuzzy por nome comercial.
@@ -234,8 +235,17 @@ def install(tracker_module) -> None:
         if brand == "hp" and not hp.search_url(result):
             return result, status
 
-        attempts += 1
-        attempts_by_brand[brand] += 1
+        lock = getattr(tracker_module, "LOCK", None) or fallback_lock
+        with lock:
+            run_started = getattr(tracker_module, "RUN_STARTED", 0.0)
+            if run_started and run_started != last_run_started:
+                attempts = 0
+                attempts_by_brand.clear()
+                last_run_started = run_started
+            if attempts >= max_total or attempts_by_brand[brand] >= max_brand:
+                return result, status
+            attempts += 1
+            attempts_by_brand[brand] += 1
         if brand == "lenovo":
             response, source_name, official_status = _lenovo_document(
                 tracker_module, result, config

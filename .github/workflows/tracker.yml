@@ -12,6 +12,16 @@ on:
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
+    inputs:
+      runner_mode:
+        description: 'Runner preferido (auto faz fallback automático para cloud se o PC estiver offline)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - self-hosted
+          - cloud
 
 permissions:
   contents: write
@@ -21,9 +31,78 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  scrape:
+  choose-runner:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      runner: ${{ steps.select.outputs.runner }}
+      residential: ${{ steps.select.outputs.residential }}
+    steps:
+      - name: Escolher runner disponível (com fallback automático para cloud)
+        id: select
+        env:
+          RUNNER_MODE: ${{ inputs.runner_mode || 'auto' }}
+          RUNNER_CHECK_TOKEN: ${{ secrets.RUNNER_CHECK_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          mode = (os.getenv("RUNNER_MODE") or "auto").strip().lower()
+          token = (os.getenv("RUNNER_CHECK_TOKEN") or "").strip()
+          repo = (os.getenv("GITHUB_REPOSITORY") or "").strip()
+          out_path = os.environ["GITHUB_OUTPUT"]
+
+          def emit(runner: str, residential: str, reason: str) -> None:
+              print(f"Runner selecionado: {runner} (residential={residential}) | motivo={reason}")
+              with open(out_path, "a", encoding="utf-8") as fh:
+                  fh.write(f"runner={runner}\n")
+                  fh.write(f"residential={residential}\n")
+
+          if mode == "cloud":
+              emit("ubuntu-latest", "0", "manual_cloud")
+          elif mode == "self-hosted":
+              emit("self-hosted", "1", "manual_self_hosted")
+          elif not token or not repo:
+              emit("ubuntu-latest", "0", "no_runner_check_token_fallback")
+          else:
+              url = f"https://api.github.com/repos/{repo}/actions/runners"
+              req = urllib.request.Request(
+                  url,
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                      "User-Agent": "lapintel-runner-selector",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=10) as resp:
+                      payload = json.loads(resp.read().decode("utf-8"))
+                  runners = payload.get("runners") or []
+                  ready = [
+                      r for r in runners
+                      if str(r.get("status") or "").lower() == "online"
+                      and not bool(r.get("busy"))
+                  ]
+                  if ready:
+                      names = ", ".join(str(r.get("name") or "?") for r in ready)
+                      emit("self-hosted", "1", f"self_hosted_online({names})")
+                  else:
+                      emit("ubuntu-latest", "0", f"self_hosted_unavailable(total={len(runners)})")
+              except Exception as exc:
+                  emit("ubuntu-latest", "0", f"api_check_fallback({type(exc).__name__})")
+          PY
+
+  scrape:
+    needs: choose-runner
+    runs-on: ${{ needs.choose-runner.outputs.runner }}
     timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
     env:
       PYTHONPATH: src
     steps:
@@ -64,12 +143,13 @@ jobs:
             --price-history data/price_history.json
 
       - name: Guardar estado de alertas antes da run
-        run: cp data/history.json /tmp/history-before-run.json
+        run: cp data/history.json "${RUNNER_TEMP}/history-before-run.json"
 
       - name: Executar rastreador
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           AWIN_DATAFEED_API_KEY: ${{ secrets.AWIN_DATAFEED_API_KEY }}
+          LAPINTEL_RESIDENTIAL_ACCESS: ${{ needs.choose-runner.outputs.residential }}
           RUN_MAX_MINUTES: '12'
           RUN_MAX_REQUESTS: '800'
           RUN_MAX_REQUESTS_PER_STORE: '95'
@@ -86,9 +166,11 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          import os
           from pathlib import Path
 
-          before = json.loads(Path('/tmp/history-before-run.json').read_text(encoding='utf-8'))
+          tmp = Path(os.environ["RUNNER_TEMP"])
+          before = json.loads((tmp / 'history-before-run.json').read_text(encoding='utf-8'))
           after = json.loads(Path('data/history.json').read_text(encoding='utf-8'))
           before_alerts = before.get('alert_state', {}) if isinstance(before.get('alert_state'), dict) else {}
           after_alerts = after.get('alert_state', {}) if isinstance(after.get('alert_state'), dict) else {}
@@ -128,8 +210,8 @@ jobs:
         if: success()
         run: |
           set -e
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
 
           TRACKED_STATE="data/history.json data/access_learning.json data/price_history.json data/matching_state.json data/state_epoch.json"
           if [ -z "$(git status --porcelain -- $TRACKED_STATE)" ]; then
@@ -137,11 +219,11 @@ jobs:
             exit 0
           fi
 
-          cp data/history.json /tmp/history-run.json
-          cp data/access_learning.json /tmp/access-learning-run.json
-          cp data/price_history.json /tmp/price-history-run.json
-          [ -f data/matching_state.json ] && cp data/matching_state.json /tmp/matching-state-run.json
-          [ -f data/state_epoch.json ] && cp data/state_epoch.json /tmp/state-epoch-run.json
+          cp data/history.json "${RUNNER_TEMP}/history-run.json"
+          cp data/access_learning.json "${RUNNER_TEMP}/access-learning-run.json"
+          cp data/price_history.json "${RUNNER_TEMP}/price-history-run.json"
+          [ -f data/matching_state.json ] && cp data/matching_state.json "${RUNNER_TEMP}/matching-state-run.json"
+          [ -f data/state_epoch.json ] && cp data/state_epoch.json "${RUNNER_TEMP}/state-epoch-run.json"
 
           for attempt in 1 2 3; do
             git fetch origin main
@@ -150,40 +232,41 @@ jobs:
 
             python runner.py merge-state \
               --history-current data/history.json \
-              --history-run /tmp/history-run.json \
+              --history-run "${RUNNER_TEMP}/history-run.json" \
               --learning-current data/access_learning.json \
-              --learning-run /tmp/access-learning-run.json
+              --learning-run "${RUNNER_TEMP}/access-learning-run.json"
 
             RUN_EPOCH="$(python - <<'PY'
           import json
+          import os
           from pathlib import Path
-          path = Path('/tmp/state-epoch-run.json')
-          print(json.loads(path.read_text()).get('state_epoch', '') if path.exists() else '')
+          path = Path(os.environ["RUNNER_TEMP"]) / 'state-epoch-run.json'
+          print(json.loads(path.read_text(encoding='utf-8')).get('state_epoch', '') if path.exists() else '')
           PY
           )"
             CURRENT_EPOCH="$(python - <<'PY'
           import json
           from pathlib import Path
           path = Path('data/state_epoch.json')
-          print(json.loads(path.read_text()).get('state_epoch', '') if path.exists() else '')
+          print(json.loads(path.read_text(encoding='utf-8')).get('state_epoch', '') if path.exists() else '')
           PY
           )"
 
             if [ -n "$RUN_EPOCH" ] && [ "$RUN_EPOCH" != "$CURRENT_EPOCH" ]; then
               echo "Novo epoch ${RUN_EPOCH}: histórico de preços legado não será reintroduzido."
-              cp /tmp/price-history-run.json data/price_history.json
+              cp "${RUNNER_TEMP}/price-history-run.json" data/price_history.json
             else
               python src/historical_guard.py \
                 --current data/price_history.json \
-                --run /tmp/price-history-run.json
+                --run "${RUNNER_TEMP}/price-history-run.json"
             fi
 
             python src/history_integrity_guard.py \
               --history data/history.json \
               --price-history data/price_history.json
 
-            [ -f /tmp/matching-state-run.json ] && cp /tmp/matching-state-run.json data/matching_state.json
-            [ -f /tmp/state-epoch-run.json ] && cp /tmp/state-epoch-run.json data/state_epoch.json
+            [ -f "${RUNNER_TEMP}/matching-state-run.json" ] && cp "${RUNNER_TEMP}/matching-state-run.json" data/matching_state.json
+            [ -f "${RUNNER_TEMP}/state-epoch-run.json" ] && cp "${RUNNER_TEMP}/state-epoch-run.json" data/state_epoch.json
 
             git add data/history.json data/access_learning.json data/price_history.json data/matching_state.json data/state_epoch.json
             if git diff --cached --quiet; then

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import os
 
 from search_index_guard import install as install_search_index_guard
 from search_index_identity_guard import install as install_search_index_identity_guard
@@ -81,6 +82,66 @@ _RECOVERY = {
 }
 
 
+_RESIDENTIAL_RECOVERY = {
+    "CHIP7": {
+        "version": "chip7-residential-sitemap-v1",
+        "sitemap_enabled": True,
+        "max_sitemaps": 2,
+        "max_sitemap_urls": 120,
+        "sitemap_probe_limit": 24,
+        "replace_extra_routes": [],
+        "product_path_hints": ["/computadores/portateis/"],
+        "search_index_enabled": True,
+        "search_index_queries": ["portatil RTX 5070", "portatil RTX 5060"],
+        "search_index_engines": ["brave", "duckduckgo"],
+        "search_index_max_queries": 2,
+        "search_index_trigger_below": 6,
+    },
+    "PCDiga": {
+        "version": "pcdiga-residential-sitemap-v1",
+        "sitemap_enabled": True,
+        "max_sitemaps": 6,
+        "max_sitemap_urls": 160,
+        "sitemap_probe_limit": 24,
+        "replace_extra_routes": [],
+        "search_index_enabled": True,
+        "search_index_queries": ["portatil RTX 5070", "portatil RTX 5060 32GB"],
+        "search_index_engines": ["brave", "duckduckgo"],
+        "search_index_max_queries": 2,
+        "search_index_trigger_below": 6,
+    },
+    "Worten": {
+        # O sitemap da Worten tem 500 ficheiros / ~12,5M SKUs de marketplace.
+        # Em IP residencial usamos search_index + validação live JSON-LD das fichas.
+        "version": "worten-residential-search-v1",
+        "sitemap_enabled": False,
+        "replace_extra_routes": [],
+        "search_index_enabled": True,
+        "search_index_queries": [
+            "portatil RTX 5070",
+            "portatil RTX 5060",
+            "portatil RTX 4060 16GB",
+            "portatil RTX 5050 16GB",
+        ],
+        "search_index_engines": ["brave", "duckduckgo"],
+        "search_index_max_queries": 4,
+        "search_index_trigger_below": 12,
+    },
+}
+
+
+def _residential_mode() -> bool:
+    return os.getenv("LAPINTEL_RESIDENTIAL_ACCESS", "").strip().lower() in {"1", "true", "yes"}
+
+
+def _active_policy_map() -> dict:
+    if not _residential_mode():
+        return _RECOVERY
+    merged = dict(_RECOVERY)
+    merged.update(_RESIDENTIAL_RECOVERY)
+    return merged
+
+
 def _copy_routes(routes: list) -> list:
     return [dict(route) if isinstance(route, dict) else route for route in routes]
 
@@ -88,7 +149,7 @@ def _copy_routes(routes: list) -> list:
 def _recovery_cat(cat: dict) -> dict:
     """Aplica apenas política pública de acesso, sem alterar o cérebro."""
     store = str(cat.get("loja") or "")
-    policy = _RECOVERY.get(store)
+    policy = _active_policy_map().get(store)
     if not policy:
         return cat
 
@@ -101,15 +162,27 @@ def _recovery_cat(cat: dict) -> dict:
     if "sitemap_enabled" in policy:
         out["sitemap_enabled"] = bool(policy["sitemap_enabled"])
     if "sitemap_probe_limit" in policy:
-        out["sitemap_probe_limit"] = max(
-            int(out.get("sitemap_probe_limit", 0) or 0),
-            int(policy.get("sitemap_probe_limit", 0) or 0),
+        out["sitemap_probe_limit"] = (
+            int(policy["sitemap_probe_limit"])
+            if _residential_mode() and store in _RESIDENTIAL_RECOVERY
+            else max(
+                int(out.get("sitemap_probe_limit", 0) or 0),
+                int(policy.get("sitemap_probe_limit", 0) or 0),
+            )
         )
     if "max_sitemaps" in policy:
-        out["max_sitemaps"] = max(
-            int(out.get("max_sitemaps", 0) or 0),
-            int(policy.get("max_sitemaps", 0) or 0),
+        out["max_sitemaps"] = (
+            int(policy["max_sitemaps"])
+            if _residential_mode() and store in _RESIDENTIAL_RECOVERY
+            else max(
+                int(out.get("max_sitemaps", 0) or 0),
+                int(policy.get("max_sitemaps", 0) or 0),
+            )
         )
+    if "max_sitemap_urls" in policy:
+        out["max_sitemap_urls"] = int(policy["max_sitemap_urls"])
+    if "product_path_hints" in policy:
+        out["product_path_hints"] = list(policy["product_path_hints"])
 
     for key in (
         "search_index_enabled",

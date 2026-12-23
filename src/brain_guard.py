@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from version import VERSION
-
 
 def ram_longevity_target(ram_gb: int | float | None, expandable: bool) -> float | None:
     """Política de longevidade para capacidades intermédias de RAM.
