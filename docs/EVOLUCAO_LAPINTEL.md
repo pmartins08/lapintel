@@ -216,6 +216,15 @@ A partir da baseline `beta.12`, iniciou-se uma nova etapa focada em qualidade de
 - **Capacidade afinada:** `max_detail_fetches_per_run: 360`, `max_price_refreshes_per_run: 180`, `price_refresh_reserved_slots: 120`, `detail_fetch_workers: 8`, `RUN_MAX_DETAIL_FETCHES: 360` e **`494` testes unitários** (`tests/test_detail_slot_allocation.py`).
 - **Novo recorde absoluto em produção — GitHub Actions Run `#584` (`2026-12-23`):** **`completed / success` em `656,23 s` tracker (`11m 32s` workflow — `40 s` mais rápida que a `#583`)**, **`442` avaliados** (`451` no recorde de *warm cache* de `2026-12-21`), **`210` aceites** (`+52,2%` vs. `138` antigos; `+23,5%` vs. `170` da `#583`), **`305/360` detalhes**, **`180/180` price refreshes** (`Darty 34`, `Tek4life 29`, `FNAC 27`, `Globaldata 25`, `UPTECHBOX 25`, `Auchan 19`, `Clickfiel 16`, `Novo Atalho 16`, `MEO 10`, `Radio Popular 9`), **`27` grupos multi-loja**, **`27` falsos saldos detetados** e **`30` descontos genuínos**.
 
+### Fase 4.8 — Limpeza Code Review, Correções PCDiga/GPU (`RTX™`), Modo Residencial e Workflow Híbrido (`a928e10`)
+- **Limpeza cirúrgica e thread-safety:** agregação/poda automática de chaves dinâmicas órfãs `auto_*` em `data/access_learning.json` (`1.206,0 KB` → **`828,0 KB`**, `-31,3%`, `auto_keys_left: 0`); sanitização de chaves privadas (`_purchase_item`) e truncagem de `evidencias` (`240` chars) antes de persistir em `data/history.json`; lock + reset por run em `src/manufacturer_source_guard.py`; `selectolax==1.0.2` adicionado a `requirements.txt`; remoção das campanhas expiradas de *Regresso às Aulas 2026* em `config/config.json` (mantendo `50_por_250_set_2026` exigida por testes); limpeza de `8` imports mortos e alinhamento de `tracker.py` com `version.py`.
+- **Correções transversais descobertas ao vivo na `PCDiga`:** `scraper.pairs()` passou a ler `<li><strong>Label:</strong> Value</li>`; `tracker.jsonld_primary_product()` passou a usar `<link rel="canonical">` quando o JSON-LD `@type: Product` omite `url`; e `scraper.norm()` passou a remover `™`, `®` e `℠` antes de `NFKD` (antes, `RTX™ 5060` virava `rtxtm 5060` e falhava a deteção de GPU).
+- **Modo residencial adaptativo (`LAPINTEL_RESIDENTIAL_ACCESS=1`) e workflow híbrido (`.github/workflows/tracker.yml`):** ativação do sitemap oficial em `CHIP7` e `PCDiga` + `4` queries `search_index` na `Worten` sem alterar o modo cloud; `access_mode()` em modo `normal` sob IP residencial; job `choose-runner` com fallback automático para `ubuntu-latest` (`shell: bash`, `${RUNNER_TEMP}`, `git config` local) e **`501/501` testes unitários** (`tests/test_residential_access_and_cleanup.py`).
+- **Resultados verificados:**
+  - **Benchmark local isolado (IP residencial PT, sem NTFY):** **novo recorde histórico absoluto** — **`556` descobertos · `427` avaliados · `220` aceites em `744,52 s` (`12m 24s` < `15 min`)**, **`14/15` lojas com candidatos (`15/15` sem bloqueio)**, `CHIP7` desbloqueada (`11/11/2`), `PCDiga` expandida (`21/16/5`), `PcComponentes` (`72` cand.) e `You Get` (`16` cand.) à espera de reserva de *detail slots* e `Worten` com `0` URLs via `search_index` nesta tentativa.
+  - **GitHub Actions Run `#586` (`ubuntu-latest`, fallback automático):** **`completed / success` em `10m 10s` workflow (`541,54 s` tracker — `-17,5%` mais rápida que a `#584`)**, **`394` descobertos / `394` avaliados / `205` aceites (`7` OURO)** em `9/15` lojas (`UPTECHBOX 39`, `Darty 34`, `Tek4life 30`, `FNAC 27`, `Auchan 23`, `Globaldata 18`, `Clickfiel 16`, `MEO 10`, `Radio Popular 8`), `selectolax==1.0.2` validado em Linux Python 3.11 e `data/history.json` reduzido para `25.465,9 KB`.
+- **Caminhos futuros `0 €` para regresso 100% à cloud:** Oracle Cloud Always Free (VM Linux gratuita com o mesmo `self-hosted` runner), datafeeds oficiais gratuitos (TradeTracker PT `0 €` / Awin líquido `0 €`) e outras clouds free-tier testadas via `scripts/store_access_probe.py`.
+
 ---
 
 ## V9 — O que já foi alcançado vs. o que falta
@@ -224,7 +233,7 @@ A V9 já não é uma promessa futura: a **V9.0.0 Estável** está em operação 
 
 ### O que já foi alcançado na V9.0.0 Estável
 - **Motor económico e técnico completo:** fórmula unificada do Value, penalização real de +110 € sem SO, TGP e ecrã no cérebro (reforçados pela Fase 4.3), veto a teclados `ES` e usados, deteção de falsos saldos, comparador cross-store e auditoria local `--audit-history` no formato V10.
-- **Operação resiliente e auditável:** **494 testes unitários** em 63 ficheiros, auditoria automática do **System Guardian** no CI, **10/10 lojas acessíveis na cloud ativas em simultâneo** na Run `#584` (incluindo `Clickfiel` recuperada, `Darty`, `Rádio Popular`, `Auchan`, `Novo Atalho`, `UPTECHBOX` deduplicada) e **`13/15` em IP residencial** (`PcComponentes`, `You Get` e `PCDiga` SSR), com recorde de **`442` avaliados (`451` máx. *warm cache*) / `210` aceites em `< 12 min` (`11m 32s`)** e alertas silenciosos de alta precisão (NTFY apenas Diamante ≥ 120).
+- **Operação resiliente e auditável:** **501 testes unitários** em 64 ficheiros, auditoria automática do **System Guardian** no CI, workflow híbrido com fallback automático (`choose-runner` → `ubuntu-latest`), **Run `#586`** em **`10m 10s` (`394` eval / `205` acc)** com `access_learning.json` reduzido em `-31,3%`, e **benchmark local residencial recorde de `556` descobertos / `427` avaliados / `220` aceites em `12m 24s` (`14/15` lojas com candidatos)**, com alertas silenciosos de alta precisão (NTFY apenas Diamante ≥ 120).
 
 ### O que ainda falta resolver
 1. **As 5 lojas bloqueadas por Cloudflare/WAF no GitHub Actions:** **PCDiga, PcComponentes, CHIP7, Worten e You Get** continuam bloqueadas no IP Azure da cloud (enquanto em IP residencial PT já estão ativas `PcComponentes`, `You Get` e `PCDiga`). A política mantém-se firme: sem bypass de CAPTCHA nem anti-bot; a cobertura sustentável na cloud depende de feeds oficiais autorizados (como **Awin** assim que exista `AWIN_DATAFEED_API_KEY`).
@@ -259,7 +268,7 @@ V1 (1 ASUS TUF)
             → V8.8–V8.8.4 (Price Guard, Market Guard, Brain Guard & Verified Outlier)
               → V8.8.5–V8.8.9 (Promo 90d, iGPU Intelligence, src/ & 325 testes)
                 → V9 beta.1–beta.12 (15 lojas, TGP/ecrã, +110 € SO & compra do ASUS TUF A16)
-                  → V9.0.0 Estável + Fases 1–4.7 (System Guardian, Clickfiel/SSR/dedup, pré-filtro 8GB & reserva price_refresh → Run #584: 442 eval / 210 acc em 11m 32s)
+                  → V9.0.0 Estável + Fases 1–4.8 (System Guardian, limpeza Code Review, RTX™/PCDiga, fallback híbrido → Run #586: 541s / 205 acc; local residencial: 556 desc / 220 acc / 14/15 lojas)
                     → V10 (protótipo Google Antigravity SDK → motor autónomo, BD & dashboard)
 ```
 
@@ -291,4 +300,4 @@ V1 (1 ASUS TUF)
 
 ## Em uma frase
 
-O **LapIntel PT** começou por perguntar *"onde está mais barato este ASUS TUF?"*, evoluiu até descobrir, validar e apoiar uma compra real em Portugal com rigor económico e 494 testes de salvaguarda, atingiu o recorde de **442 portáteis avaliados (451 máx. histórico) e 210 aceites em `11m 32s`** na Run `#584`, e prepara agora a transição de um motor determinístico de referência (**V9.0.0 Estável**) para uma arquitetura autónoma multi-agente (**V10**).
+O **LapIntel PT** começou por perguntar *"onde está mais barato este ASUS TUF?"*, evoluiu até descobrir, validar e apoiar uma compra real em Portugal com rigor económico e 501 testes de salvaguarda, atingiu o recorde local residencial de **556 descobertos e 220 aceites em `12m 24s` (`14/15` lojas com candidatos)** e **205 aceites em `10m 10s` na cloud (Run `#586`, fallback automático + `selectolax`)**, e prepara agora a transição para a operação híbrida estável (**V9.0.0**) e futura arquitetura autónoma multi-agente (**V10**).

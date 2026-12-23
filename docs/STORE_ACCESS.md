@@ -1,6 +1,27 @@
 # Acesso às lojas
 
-## Estado verificado (Run `#584` — `2026-12-23`)
+## Estado verificado (Fase 4.8 — `2026-12-23`)
+
+Base: `9.0.0` estável + Fase 4.8 (`a928e10` → Run `#586` em fallback automático `ubuntu-latest`).
+
+### Produção GitHub Actions (`ubuntu-latest`, Run `#586` — `2026-12-23`)
+- **Workflow híbrido validado (`choose-runner` → fallback automático `ubuntu-latest`):** `completed / success` em **`10m 10s` workflow (`541,54 s` tracker — `-17,5%` mais rápida que a `#584`)**, **`selectolax==1.0.2`** instalado em Linux Python 3.11 e **`501/501` testes** verdes.
+- **`394` descobertos · `394` avaliados · `205` aceites (`100%` avaliados; `7` OURO)** em `9/15` lojas na janela (`UPTECHBOX 39`, `Darty 34`, `Tek4life 30`, `FNAC 27`, `Auchan 23`, `Globaldata 18`, `Clickfiel 16`, `MEO 10`, `Radio Popular 8`; `Novo Atalho` com oscilação transitória na Azure após ter feito `16` aceites na `#584`).
+- **Limpeza de estado comprovada:** `data/access_learning.json` caiu de **`1.206,0 KB` → `828,0 KB` (`-31,3%`, `auto_keys_left: 0`)**; `data/history.json` baixou de **`26.238,2 KB` → `25.465,9 KB`** logo na primeira run.
+
+### Modo Residencial (`LAPINTEL_RESIDENTIAL_ACCESS=1`, benchmark local isolado)
+- **Novo recorde histórico absoluto:** **`556` descobertos · `427` avaliados · `220` aceites em `744,52 s` (`12m 24s` < `15 min`)**, `validate_decision_run.py` com exit `0`, **`14/15` lojas com candidatos (`15/15` sem bloqueio WAF)**.
+- **`CHIP7` desbloqueada** via sitemap oficial (`11` cand. / `11` eval. / `2` aceites, matching cross-store real); **`PCDiga` expandida** para `21` cand. / `16` eval. / `5` aceites após correção de `<li><strong>` em `scraper.pairs()`, fallback `<link rel="canonical">` em `tracker.jsonld_primary_product()` e remoção de `™`/`®`/`℠` em `scraper.norm()`.
+- **`PcComponentes` (`72` cand.) e `You Get` (`16` cand.):** descobertas em IP residencial, mas os primeiros `22`/`5` itens avaliados foram `ram_8gb` e o teto de `360` detail fetches esgotou antes dos restantes. **`Worten`:** `search_index` devolveu `0` URLs nesta tentativa (candidata a afinação fina futura).
+
+### Arquitetura Híbrida e Caminhos Futuros `0 €` para Regresso à Cloud
+- **Agora:** `.github/workflows/tracker.yml` suporta `runner_mode` (`auto` / `self-hosted` / `cloud`) com job `choose-runner` (`ubuntu-latest`, `3 s`). Se existir um runner `self-hosted` online e livre (verificado via `RUNNER_CHECK_TOKEN`, opcional e só de leitura), corre em modo residencial (`LAPINTEL_RESIDENTIAL_ACCESS=1`); caso contrário, cai automaticamente e sem erro para `ubuntu-latest`.
+- **Futuro a `0 €/mês` (100% cloud):**
+  1. **Oracle Cloud Always Free** (VM Linux gratuita 24/7 com o mesmo `self-hosted` runner, testada com `scripts/store_access_probe.py`);
+  2. **Datafeeds oficiais gratuitos** (**TradeTracker PT** `0 €` para `You Get`, **Awin** custo líquido `0 €` para `PcComponentes`, `Worten`, `Globaldata` e `Auchan`);
+  3. **Outras clouds free-tier** (Fly.io / Render / Koyeb) validadas previamente via `store_access_probe.py`, mantendo sempre o fallback `ubuntu-latest`.
+
+## Estado anterior (Run `#584` — `2026-12-23`)
 
 Base: `9.0.0` estável + Fase 4.7 (`1da13c2`).
 Lojas ativas com ofertas aceites em produção no **GitHub Actions (`ubuntu-latest`)** (**`10/10` lojas acessíveis a partir de IP Azure**, novo recorde **`442` avaliados / `210` aceites** no resumo da run em **`656,23 s` tracker / `11m 32s` workflow**; recorde de avaliados em *warm cache*: **`451`** em `2026-12-21`):
