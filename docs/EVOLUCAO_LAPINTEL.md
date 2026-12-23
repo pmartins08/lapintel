@@ -210,6 +210,12 @@ A partir da baseline `beta.12`, iniciou-se uma nova etapa focada em qualidade de
   - **GitHub Actions Run `#572` (`ubuntu-latest`, `2026-12-20`):** `completed / success` em **`12m 56s` (`776 s` workflow / `737,5 s` tracker)**, **`383` avaliados** (recorde anterior: `300`, **`+27,7%`**), **`160` aceites** no resumo da run (`158` entradas únicas persistidas em `data/history.json`; recorde anterior: `138` com duplicados), **`10/10` lojas acessíveis na cloud ativas em simultâneo** (`FNAC 30`, `Globaldata 30`, `Novo Atalho 18`, `Auchan 17`, `Tek4life 15`, `Clickfiel 14`, `MEO 12`, `Radio Popular 10`, `UPTECHBOX 9`, `Darty 5`), `17` grupos multi-loja, `16` falsos saldos detetados e `12` descontos genuínos.
   - **Full-run local isolada (IP residencial PT, sem NTFY):** **`483` descobertos, `381` avaliados, `173` aceites em `738,43 s` (`12m 18s`)**, com **`13/15` lojas ativas** (incluindo `PcComponentes 13`, `You Get 9` e `PCDiga 3` via SSR Next.js).
 
+### Fase 4.7 — Polimento Fino V9: Pré-Filtro Conservador `8GB` e Reserva de `price_refreshes` (`1da13c2`)
+- **Salto seguro de ficha em `<= 8 GB RAM` explícito no título (`tracker._title_explicitly_low_ram`):** evita desperdiçar pedidos HTTP de detalhe em portáteis que já declaram `4GB`/`8GB` de RAM no título (protegido contra falsos positivos de VRAM em GPUs dedicadas como `RTX 5060 8GB`), mantendo a avaliação e rejeição `ram_8gb` intactas.
+- **Reserva garantida e fila prioritária para `price_refreshes` (`tracker._allocate_detail_slots`):** reserva até `120` slots para confirmação de preço live e submete `price_fetch` antes de `to_fetch`, eliminando bloqueios por prazo/timeouts em fichas novas.
+- **Capacidade afinada:** `max_detail_fetches_per_run: 360`, `max_price_refreshes_per_run: 180`, `price_refresh_reserved_slots: 120`, `detail_fetch_workers: 8`, `RUN_MAX_DETAIL_FETCHES: 360` e **`494` testes unitários** (`tests/test_detail_slot_allocation.py`).
+- **Novo recorde absoluto em produção — GitHub Actions Run `#584` (`2026-12-23`):** **`completed / success` em `656,23 s` tracker (`11m 32s` workflow — `40 s` mais rápida que a `#583`)**, **`442` avaliados** (`451` no recorde de *warm cache* de `2026-12-21`), **`210` aceites** (`+52,2%` vs. `138` antigos; `+23,5%` vs. `170` da `#583`), **`305/360` detalhes**, **`180/180` price refreshes** (`Darty 34`, `Tek4life 29`, `FNAC 27`, `Globaldata 25`, `UPTECHBOX 25`, `Auchan 19`, `Clickfiel 16`, `Novo Atalho 16`, `MEO 10`, `Radio Popular 9`), **`27` grupos multi-loja**, **`27` falsos saldos detetados** e **`30` descontos genuínos**.
+
 ---
 
 ## V9 — O que já foi alcançado vs. o que falta
@@ -218,7 +224,7 @@ A V9 já não é uma promessa futura: a **V9.0.0 Estável** está em operação 
 
 ### O que já foi alcançado na V9.0.0 Estável
 - **Motor económico e técnico completo:** fórmula unificada do Value, penalização real de +110 € sem SO, TGP e ecrã no cérebro (reforçados pela Fase 4.3), veto a teclados `ES` e usados, deteção de falsos saldos, comparador cross-store e auditoria local `--audit-history` no formato V10.
-- **Operação resiliente e auditável:** **490 testes unitários** em 62 ficheiros, auditoria automática do **System Guardian** no CI, **10/10 lojas acessíveis na cloud ativas em simultâneo** na Run `#572` (incluindo `Clickfiel` recuperada, `Darty`, `Rádio Popular`, `Auchan`, `Novo Atalho`, `UPTECHBOX` deduplicada) e **`13/15` em IP residencial** (`PcComponentes`, `You Get` e `PCDiga` SSR), com recorde de **`383` avaliados / `160` aceites em `< 15 min` (`12m 56s`)** e alertas silenciosos de alta precisão (NTFY apenas Diamante ≥ 120).
+- **Operação resiliente e auditável:** **494 testes unitários** em 63 ficheiros, auditoria automática do **System Guardian** no CI, **10/10 lojas acessíveis na cloud ativas em simultâneo** na Run `#584` (incluindo `Clickfiel` recuperada, `Darty`, `Rádio Popular`, `Auchan`, `Novo Atalho`, `UPTECHBOX` deduplicada) e **`13/15` em IP residencial** (`PcComponentes`, `You Get` e `PCDiga` SSR), com recorde de **`442` avaliados (`451` máx. *warm cache*) / `210` aceites em `< 12 min` (`11m 32s`)** e alertas silenciosos de alta precisão (NTFY apenas Diamante ≥ 120).
 
 ### O que ainda falta resolver
 1. **As 5 lojas bloqueadas por Cloudflare/WAF no GitHub Actions:** **PCDiga, PcComponentes, CHIP7, Worten e You Get** continuam bloqueadas no IP Azure da cloud (enquanto em IP residencial PT já estão ativas `PcComponentes`, `You Get` e `PCDiga`). A política mantém-se firme: sem bypass de CAPTCHA nem anti-bot; a cobertura sustentável na cloud depende de feeds oficiais autorizados (como **Awin** assim que exista `AWIN_DATAFEED_API_KEY`).
@@ -253,7 +259,7 @@ V1 (1 ASUS TUF)
             → V8.8–V8.8.4 (Price Guard, Market Guard, Brain Guard & Verified Outlier)
               → V8.8.5–V8.8.9 (Promo 90d, iGPU Intelligence, src/ & 325 testes)
                 → V9 beta.1–beta.12 (15 lojas, TGP/ecrã, +110 € SO & compra do ASUS TUF A16)
-                  → V9.0.0 Estável + Fases 1–4.6 (System Guardian, falsos saldos, cross-store, Clickfiel/SSR/dedup & recorde Run #572: 383 eval / 160 acc em 12m 56s)
+                  → V9.0.0 Estável + Fases 1–4.7 (System Guardian, Clickfiel/SSR/dedup, pré-filtro 8GB & reserva price_refresh → Run #584: 442 eval / 210 acc em 11m 32s)
                     → V10 (protótipo Google Antigravity SDK → motor autónomo, BD & dashboard)
 ```
 
@@ -275,7 +281,7 @@ V1 (1 ASUS TUF)
             • Recuperação da Darty e disponibilidade Clickfiel/RP/Auchan
             • Deteção de falsos saldos e volatilidade histórica
             • Comparador cross-store, DOM/promoções otimizados, enriquecimento SKU & --audit-history
-            • Fase 4.6: Clickfiel recuperada, deduplicação Shopify, SSR Next.js & recorde Run #572 (383 eval / 160 acc / 12m 56s, 490 testes)
+            • Fase 4.6–4.7: Clickfiel recuperada, deduplicação Shopify, SSR Next.js, pré-filtro 8GB & reserva price_refresh → Run #584 (442 eval / 210 acc / 11m 32s, 494 testes)
    │
   [V10]     Motor autónomo multi-agente (Google Antigravity SDK),
             inferência híbrida Cloud/On-Device, base de dados dedicada e dashboard
@@ -285,4 +291,4 @@ V1 (1 ASUS TUF)
 
 ## Em uma frase
 
-O **LapIntel PT** começou por perguntar *"onde está mais barato este ASUS TUF?"*, evoluiu até descobrir, validar e apoiar uma compra real em Portugal com rigor económico e 490 testes de salvaguarda, atingiu o recorde de **383 portáteis avaliados e 160 aceites em menos de 13 minutos** na Run `#572`, e prepara agora a transição de um motor determinístico de referência (**V9.0.0 Estável**) para uma arquitetura autónoma multi-agente (**V10**).
+O **LapIntel PT** começou por perguntar *"onde está mais barato este ASUS TUF?"*, evoluiu até descobrir, validar e apoiar uma compra real em Portugal com rigor económico e 494 testes de salvaguarda, atingiu o recorde de **442 portáteis avaliados (451 máx. histórico) e 210 aceites em `11m 32s`** na Run `#584`, e prepara agora a transição de um motor determinístico de referência (**V9.0.0 Estável**) para uma arquitetura autónoma multi-agente (**V10**).

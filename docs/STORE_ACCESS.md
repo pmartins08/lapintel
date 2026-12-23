@@ -1,10 +1,16 @@
 # Acesso às lojas
 
-## Estado verificado (Run `#572` — `2026-12-20`)
+## Estado verificado (Run `#584` — `2026-12-23`)
 
-Base: `9.0.0` estável + Fase 4.6 (`3bec9a2`).
-Lojas ativas com ofertas aceites em produção no **GitHub Actions (`ubuntu-latest`)** (**`10/10` lojas acessíveis a partir de IP Azure**, recorde **`383` avaliados / `160` aceites** no resumo da run em **`737,5 s` tracker / `12m 56s` workflow**):
-- `FNAC` (`30` aceites), `Globaldata` (`30`), `Novo Atalho` (`18`), `Auchan` (`17`), `Tek4life` (`15`), `Clickfiel` (`14` — recuperada do `0`!), `MEO` (`12`), `Radio Popular` (`10`), `UPTECHBOX` (`9` — já deduplicada), `Darty` (`5`).
+Base: `9.0.0` estável + Fase 4.7 (`1da13c2`).
+Lojas ativas com ofertas aceites em produção no **GitHub Actions (`ubuntu-latest`)** (**`10/10` lojas acessíveis a partir de IP Azure**, novo recorde **`442` avaliados / `210` aceites** no resumo da run em **`656,23 s` tracker / `11m 32s` workflow**; recorde de avaliados em *warm cache*: **`451`** em `2026-12-21`):
+- `Darty` (`34` aceites), `Tek4life` (`29`), `FNAC` (`27`), `Globaldata` (`25`), `UPTECHBOX` (`25` — já deduplicada), `Auchan` (`19`), `Clickfiel` (`16`), `Novo Atalho` (`16`), `MEO` (`10`), `Radio Popular` (`9`).
+
+### Polimento fino de capacidade e priorização (Fase 4.7)
+
+- **Pré-filtro conservador de `8GB RAM` explícito no título (`tracker._title_explicitly_low_ram`):** evita gastar pedidos HTTP de ficha em portáteis que já declaram inequivocamente `<= 8 GB` de RAM no título (sem nunca confundir VRAM de GPU dedicada, ex.: `RTX 5060 8GB`).
+- **Reserva garantida e execução prioritária de `price_refreshes` (`tracker._allocate_detail_slots`):** reserva até `120` slots para confirmação de preço live e submete `price_fetch` antes de `to_fetch`, evitando que timeouts em fichas novas bloqueiem as confirmações de preço (`price_refreshes` subiu de `89` para **`180/180`**; `live_price_confirmation_required` caiu de `14 → 2` na `Novo Atalho` e de `19 → 11` na `UPTECHBOX`).
+- **Capacidade afinada:** `max_detail_fetches_per_run: 360`, `max_price_refreshes_per_run: 180`, `price_refresh_reserved_slots: 120`, `detail_fetch_workers: 8`, `RUN_MAX_DETAIL_FETCHES: 360`, `RUN_MAX_MINUTES: 12` (mantendo `494` testes unitários e os 8 Pilares do System Guardian 100% íntegros).
 
 Lojas com bloqueio WAF/Cloudflare ao IP de datacenter do **GitHub Actions**:
 - `PCDiga`, `PcComponentes`, `CHIP7`, `Worten` e `You Get`.
