@@ -1528,6 +1528,8 @@ def apply_exact_market_price_evidence(records: list[dict], settings: dict) -> di
     groups: dict[str, list[dict]] = defaultdict(list)
     for record in records:
         item = record.get("item") or {}
+        if item.get("detail_source") in {"price_refresh_failed", "identity_refresh_failed"}:
+            continue
         key = _exact_market_key(item)
         if key and item.get("preco") is not None:
             groups[key].append(record)

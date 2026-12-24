@@ -101,6 +101,26 @@ assert spec["ram_gb"] == 16, spec["ram_gb"]
                 t.join()
         self.assertEqual(errors, [])
 
+    def test_failed_refresh_fallback_excluded_from_market_price_evidence(self):
+        records = [
+            {
+                "item": {"loja": "StoreA", "ean": "4711636569217", "preco": 1200.0, "detail_source": "live"},
+                "spec": {},
+            },
+            {
+                "item": {"loja": "StoreB", "ean": "4711636569217", "preco": 1200.0, "detail_source": "price_refresh_failed"},
+                "spec": {"market_price_confirmed": 1200.0},
+            },
+            {
+                "item": {"loja": "StoreC", "ean": "4711636569217", "preco": 1200.0, "detail_source": "identity_refresh_failed"},
+                "spec": {},
+            },
+        ]
+        result = tracker.apply_exact_market_price_evidence(records, {})
+        self.assertEqual(result["confirmed_groups"], 0)
+        for rec in records:
+            self.assertNotIn("market_price_confirmed", rec["spec"])
+
 
 if __name__ == "__main__":
     unittest.main()
