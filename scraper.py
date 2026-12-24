@@ -699,8 +699,10 @@ def apply_pair(out: dict, key: str, value: str, source: str) -> None:
 
 def extract(title: str, soup: BeautifulSoup) -> dict:
     out = specs(title)
+    fallback = dict(out)
+    extracted_pairs = pairs(soup)
     by: dict[str, list[tuple]] = {}
-    for item in pairs(soup):
+    for item in extracted_pairs:
         by.setdefault(item[0], []).append(item)
 
     for key in [
@@ -736,7 +738,6 @@ def extract(title: str, soup: BeautifulSoup) -> dict:
                 out["ssd_expansivel"] = True
 
     page_text = soup.get_text(" ", strip=True)
-    fallback = specs(title)
     for field in [
         "gpu_modelo",
         "gpu_tipo",
@@ -774,7 +775,7 @@ def extract(title: str, soup: BeautifulSoup) -> dict:
             out["teclado_pt"] = "nao_pt"
             out["fontes"]["teclado_pt"] = "contexto_texto"
     from purchase_policy import enrich_purchase_specs
-    enrich_purchase_specs(out, title, pairs(soup), norm)
+    enrich_purchase_specs(out, title, extracted_pairs, norm)
     return out
 
 
@@ -790,7 +791,7 @@ def quality(spec: dict) -> tuple[float, str]:
     if spec.get("ram_gb"):
         score_value += (
             0.20
-            if spec.get("fontes", {}).get("ram") in {"table", "dl", "label_value"}
+            if spec.get("fontes", {}).get("ram") in {"table", "dl", "label_value", "li_strong"}
             else 0.14
         )
     for field, weight in [
@@ -828,8 +829,9 @@ def value_score(ranking: float, price_value: float, settings: dict) -> float:
 
 def score(spec: dict, price_value: float, weights: dict, settings: dict) -> dict:
     # Layout do teclado é apenas informativo; preservar a evidência do parser.
-    if spec.get("ram_gb") == 8:
-        return {"status": "REJEITADO", "alertas": ["8GB RAM confirmado - insuficiente."]}
+    if spec.get("ram_gb") is not None and spec["ram_gb"] <= 8:
+        ram_msg = "8GB RAM confirmado - insuficiente." if spec["ram_gb"] == 8 else "<=8GB RAM confirmado - insuficiente."
+        return {"status": "REJEITADO", "alertas": [ram_msg]}
     if spec.get("peso_kg") and spec["peso_kg"] > 2.8:
         return {"status": "REJEITADO", "alertas": ["Excede limite de peso (>2.8kg)."]}
 

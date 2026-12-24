@@ -136,7 +136,8 @@ def load_learning() -> dict:
 
 
 def bucket(store: str) -> dict:
-    return LEARNING.setdefault("stores", {}).setdefault(store, new_bucket())
+    with LOCK:
+        return LEARNING.setdefault("stores", {}).setdefault(store, new_bucket())
 
 
 def context(store: str, method: str, profile: str) -> dict:
@@ -209,7 +210,8 @@ def record_discovery_yield(store: str, method: str, requests_spent: int, new_can
 
 
 def discovery_score(store: str, method: str) -> float:
-    stats = bucket(store).get("discovery", {}).get(method, {})
+    with LOCK:
+        stats = dict(bucket(store).get("discovery", {}).get(method, {}))
     attempts = int(stats.get("attempts", 0))
     if attempts <= 0:
         return 1.0  # exploração inicial
@@ -257,9 +259,10 @@ def _rate(stats: dict) -> tuple[float, int]:
 
 
 def profile_score(store: str, method: str, profile: str) -> tuple[float, int]:
-    b = bucket(store)
-    local = b.get("contexts", {}).get(method, {}).get(profile, {})
-    global_stats = b.get("profiles", {}).get(profile, {})
+    with LOCK:
+        b = bucket(store)
+        local = dict(b.get("contexts", {}).get(method, {}).get(profile, {}))
+        global_stats = dict(b.get("profiles", {}).get(profile, {}))
     local_score, local_attempts = _rate(local)
     global_score, global_attempts = _rate(global_stats)
 
@@ -275,10 +278,12 @@ def profile_score(store: str, method: str, profile: str) -> tuple[float, int]:
 
 def _method_totals(store: str, method: str) -> tuple[int, int, int]:
     attempts = successes = blocks = 0
-    for stats in bucket(store).get("contexts", {}).get(method, {}).values():
-        attempts += int(stats.get("attempts", 0))
-        successes += int(stats.get("successes", 0))
-        blocks += int(stats.get("blocks", 0))
+    with LOCK:
+        ctx_values = list(bucket(store).get("contexts", {}).get(method, {}).values())
+        for stats in ctx_values:
+            attempts += int(stats.get("attempts", 0))
+            successes += int(stats.get("successes", 0))
+            blocks += int(stats.get("blocks", 0))
     return attempts, successes, blocks
 
 
@@ -297,10 +302,11 @@ def access_mode(store: str, method: str) -> str:
     if attempts == 0:
         return "normal"
 
-    b = bucket(store)
-    total_attempts = int(b.get("attempts", 0))
-    total_successes = int(b.get("successes", 0))
-    total_blocks = int(b.get("blocks", 0))
+    with LOCK:
+        b = bucket(store)
+        total_attempts = int(b.get("attempts", 0))
+        total_successes = int(b.get("successes", 0))
+        total_blocks = int(b.get("blocks", 0))
     if (
         total_attempts >= 30
         and total_successes == 0
@@ -320,7 +326,8 @@ def profile_order(store: str, method: str) -> list[str]:
         key=lambda item: (-item[0][0], -item[0][1], item[1]),
     )
     if access_mode(store, method) == "probe":
-        probe_index = int(bucket(store).get("methods", {}).get(method, 0)) % len(ranked)
+        with LOCK:
+            probe_index = int(bucket(store).get("methods", {}).get(method, 0)) % len(ranked)
         return [ranked[probe_index][2]]
 
     selected = [profile for score, _, profile in ranked if score[1] > 0][:3]
@@ -433,8 +440,8 @@ def classify(response) -> tuple[str, bool]:
                 )
                 if any(marker in title or marker in visible for marker in markers) or "cf-chl-" in title:
                     return "challenge", True
-            except Exception:
-                pass
+            except Exception as exc:
+                LOGGER.debug("Falha ao classificar challenge HTML: %s", exc)
     return (f"http_{code}", False) if code >= 400 else ("http_success", False)
 
 
@@ -1159,7 +1166,11 @@ def scan_store(cat: dict, config: dict, settings: dict) -> tuple[list[dict], dic
                 }
                 futures.append(executor.submit(enrich, seed, config))
             for future in as_completed(futures):
-                item, error = future.result()
+                try:
+                    item, error = future.result()
+                except Exception as exc:
+                    LOGGER.warning("Falha inesperada no sitemap worker | %s | %s", store, exc)
+                    continue
                 if (
                     not error.get("error")
                     and item.get("preco") is not None
@@ -1289,7 +1300,7 @@ def _title_tokens(title: str) -> set[str]:
     stop = {
         "portatil", "computador", "laptop", "gaming", "intel", "amd", "nvidia",
         "geforce", "radeon", "graphics", "windows", "sem", "ssd", "ddr4", "ddr5",
-        "oled", "ips", "core", "ultra", "ryzen", "asus", "lenovo", "hp", "inc",
+        "oled", "ips", "core", "ultra", "ryzen", "asus", "lenovo", "hp", "acer", "gigabyte", "inc",
         "preto", "cinzento", "silver", "black", "grey", "gray", "polegadas",
     }
     out = set()
@@ -1517,6 +1528,8 @@ def apply_exact_market_price_evidence(records: list[dict], settings: dict) -> di
     groups: dict[str, list[dict]] = defaultdict(list)
     for record in records:
         item = record.get("item") or {}
+        if item.get("detail_source") in {"price_refresh_failed", "identity_refresh_failed"}:
+            continue
         key = _exact_market_key(item)
         if key and item.get("preco") is not None:
             groups[key].append(record)
@@ -2216,7 +2229,8 @@ def main() -> dict:
         unique.setdefault((item["loja"], item["url"]), item)
     selected = select_with_cache(list(unique.values()), spec_cache, max_evaluated, weights, settings)
     LOGGER.info(
-        "Pré-ranking V8.8.1 | descobertos=%d | selecionados=%d | limite=%d | detalhe_max=%d",
+        "Pré-ranking V%s | descobertos=%d | selecionados=%d | limite=%d | detalhe_max=%d",
+        VERSION,
         len(unique),
         len(selected),
         max_evaluated,
@@ -2248,7 +2262,7 @@ def main() -> dict:
             )
             if not variant_conflict:
                 cached_item = dict(item)
-                cached_item["specs"] = cached
+                cached_item["specs"] = dict(cached)
                 cached_item["detail_source"] = "history_cache"
                 cached_item["specs"].update(reusable_price_evidence(previous_meta, item, settings))
                 for field in ("ean", "mpn", "sku", "identity_checked_at"):
@@ -2325,7 +2339,18 @@ def main() -> dict:
 
         for future in as_completed(futures):
             mode, cached_fallback = futures[future]
-            item, error = future.result()
+            try:
+                item, error = future.result()
+            except Exception as exc:
+                LOGGER.warning("Falha inesperada no detail worker | mode=%s | %s", mode, exc)
+                if mode in {"identity", "price"} and cached_fallback is not None:
+                    fallback = dict(cached_fallback)
+                    fallback["detail_source"] = "price_refresh_failed" if mode == "price" else "identity_refresh_failed"
+                    evaluated.append(fallback)
+                    store = fallback["loja"]
+                    stats[store]["avaliados"] += 1
+                    stats[store]["cache_reutilizada"] += 1
+                continue
             if error.get("error"):
                 if mode in {"identity", "price"} and cached_fallback is not None:
                     # Falha de rede/acesso nao conta como identidade verificada; pode
@@ -2448,8 +2473,9 @@ def main() -> dict:
     save_json(LEARNING_PATH, LEARNING)
 
     LOGGER.info(
-        "V8.8.1 | Lojas=%d | Descobertos=%d | Avaliados=%d | Aceites=%d | Pedidos=%d | "
+        "V%s | Lojas=%d | Descobertos=%d | Avaliados=%d | Aceites=%d | Pedidos=%d | "
         "Detalhes=%d | Cache=%d | Tempo=%.1fs | Heartbeat=%s | D=%d O=%d P=%d B=%d",
+        VERSION,
         len(stats),
         run["total_candidates"],
         run["total_evaluated"],
