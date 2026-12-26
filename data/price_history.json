@@ -3,33 +3,22 @@
     "ean:00193905404513": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 499.99,
-          "last": 499.99,
-          "max": 499.99,
-          "min": 499.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 499.99
-        },
         "2026-12-26": {
           "avg": 499.99,
           "last": 499.99,
           "max": 499.99,
           "min": 499.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 999.98
+          "sum": 1499.97
         }
       },
       "ean": "193905404513",
-      "first_seen": "2026-12-25T22:49:55.190561Z",
+      "first_seen": "2026-12-26T05:31:41.177941Z",
       "gtin14": "00193905404513",
-      "last_seen": "2026-12-26T12:54:59.432158Z",
+      "last_seen": "2026-12-26T21:45:22.556572Z",
       "mpn": null,
       "title": "PORTÁTIL RECOND HP RE-850G604 I5/8/256GB",
       "url": null
@@ -92,33 +81,22 @@
           ],
           "sum": 829.99
         },
-        "2026-12-25": {
-          "avg": 899.99,
-          "last": 899.99,
-          "max": 899.99,
-          "min": 899.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 899.99
-        },
         "2026-12-26": {
           "avg": 899.99,
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 1799.98
+          "sum": 2699.97
         }
       },
       "ean": "196803654271",
       "first_seen": "2026-10-18T20:32:58.647712Z",
       "gtin14": "00196803654271",
-      "last_seen": "2026-12-26T12:54:59.355461Z",
+      "last_seen": "2026-12-26T21:45:22.570775Z",
       "mpn": "82YU00JYPG",
       "title": "Portátil Lenovo V15 G4 AMN — AMD Ryzen 5 7520U | 16GB LPDDR5 | 512GB SSD | 15.6\"FHD | Windows 11 Pro (82YU00JYPG)",
       "url": null
@@ -227,33 +205,22 @@
           ],
           "sum": 1499.97
         },
-        "2026-12-25": {
-          "avg": 499.99,
-          "last": 499.99,
-          "max": 499.99,
-          "min": 499.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 499.99
-        },
         "2026-12-26": {
           "avg": 499.99,
           "last": 499.99,
           "max": 499.99,
           "min": 499.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 999.98
+          "sum": 1499.97
         }
       },
       "ean": "197530408144",
       "first_seen": "2026-10-03T15:09:05.600883Z",
       "gtin14": "00197530408144",
-      "last_seen": "2026-12-26T12:54:59.283039Z",
+      "last_seen": "2026-12-26T21:45:22.539840Z",
       "mpn": null,
       "title": "Portátil Lenovo V15 G4",
       "url": null
@@ -876,17 +843,17 @@
           "last": 1400.0,
           "max": 1400.0,
           "min": 1400.0,
-          "samples": 1,
+          "samples": 2,
           "stores": [
             "Radio Popular"
           ],
-          "sum": 1400.0
+          "sum": 2800.0
         }
       },
       "ean": "0198158238953",
       "first_seen": "2026-12-26T12:54:59.484898Z",
       "gtin14": "00198158238953",
-      "last_seen": "2026-12-26T12:54:59.484898Z",
+      "last_seen": "2026-12-26T21:45:22.510378Z",
       "mpn": null,
       "title": "TABLET LENOVO TAB ONE 64GB +CAPA (60Hz, 64 GB, Mediatek Helio G85)",
       "url": null
@@ -945,30 +912,29 @@
           "last": 1599.99,
           "max": 1599.99,
           "min": 1599.99,
-          "samples": 2,
+          "samples": 1,
           "stores": [
-            "Darty",
             "FNAC"
           ],
-          "sum": 3199.98
+          "sum": 1599.99
         },
         "2026-12-26": {
           "avg": 1599.99,
           "last": 1599.99,
           "max": 1599.99,
           "min": 1599.99,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Darty",
             "FNAC"
           ],
-          "sum": 6399.96
+          "sum": 7999.95
         }
       },
       "ean": "0198701053002",
       "first_seen": "2026-12-25T22:49:55.052802Z",
       "gtin14": "00198701053002",
-      "last_seen": "2026-12-26T12:54:59.414804Z",
+      "last_seen": "2026-12-26T21:45:22.547768Z",
       "mpn": null,
       "title": "Computador Portátil HP OmniBook X 14-fe0002np | 14\" | Snapdragon® X Elite X1E-78-100 | 32GB | 1TB SSD",
       "url": null
@@ -1296,33 +1262,22 @@
     "ean:00199271650080": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 529.9,
-          "last": 529.9,
-          "max": 529.9,
-          "min": 529.9,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 529.9
-        },
         "2026-12-26": {
           "avg": 529.9,
           "last": 529.9,
           "max": 529.9,
           "min": 529.9,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 1059.8
+          "sum": 1589.7
         }
       },
       "ean": "0199271650080",
-      "first_seen": "2026-12-25T22:49:55.044138Z",
+      "first_seen": "2026-12-26T05:31:41.146401Z",
       "gtin14": "00199271650080",
-      "last_seen": "2026-12-26T12:54:59.283380Z",
+      "last_seen": "2026-12-26T21:45:22.545218Z",
       "mpn": null,
       "title": "Portátil Lenovo V15 G5 Intel i3 100U 83HFA05QPG",
       "url": null
@@ -1353,33 +1308,22 @@
     "ean:00199272005919": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 1099.0,
-          "last": 1099.0,
-          "max": 1099.0,
-          "min": 1099.0,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 1099.0
-        },
         "2026-12-26": {
           "avg": 1099.0,
           "last": 1099.0,
           "max": 1099.0,
           "min": 1099.0,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 2198.0
+          "sum": 3297.0
         }
       },
       "ean": "199272005919",
-      "first_seen": "2026-12-25T22:49:55.152807Z",
+      "first_seen": "2026-12-26T05:31:41.023733Z",
       "gtin14": "00199272005919",
-      "last_seen": "2026-12-26T12:54:59.391645Z",
+      "last_seen": "2026-12-26T21:45:22.578343Z",
       "mpn": null,
       "title": "Portátil Lenovo V15 G5 IRL",
       "url": null
@@ -1601,33 +1545,22 @@
     "ean:00199273487837": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 499.99,
-          "last": 499.99,
-          "max": 499.99,
-          "min": 499.99,
-          "samples": 1,
-          "stores": [
-            "Radio Popular"
-          ],
-          "sum": 499.99
-        },
         "2026-12-26": {
           "avg": 499.99,
           "last": 499.99,
           "max": 499.99,
           "min": 499.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Radio Popular"
           ],
-          "sum": 999.98
+          "sum": 1499.97
         }
       },
       "ean": "0199273487837",
-      "first_seen": "2026-12-25T22:49:55.074397Z",
+      "first_seen": "2026-12-26T05:31:41.066910Z",
       "gtin14": "00199273487837",
-      "last_seen": "2026-12-26T12:54:59.324079Z",
+      "last_seen": "2026-12-26T21:45:22.493617Z",
       "mpn": null,
       "title": "TABLET LENOVO IDEA TAB PRO GEN2 PEN (3.5k; 800nits; 144Hz, 256 GB, Qualcomm® Snapdragon® 8s Gen 4 (SM8735P))",
       "url": null
@@ -1837,33 +1770,22 @@
           ],
           "sum": 649.99
         },
-        "2026-12-25": {
-          "avg": 649.99,
-          "last": 649.99,
-          "max": 649.99,
-          "min": 649.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 649.99
-        },
         "2026-12-26": {
           "avg": 649.99,
           "last": 649.99,
           "max": 649.99,
           "min": 649.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 1299.98
+          "sum": 1949.97
         }
       },
       "ean": "199274824402",
       "first_seen": "2026-09-15T12:25:36.790735Z",
       "gtin14": "00199274824402",
-      "last_seen": "2026-12-26T12:54:59.370288Z",
+      "last_seen": "2026-12-26T21:45:22.518276Z",
       "mpn": null,
       "title": "PORTÁTIL LENOVO IDEAPAD SLIM 3 15AMN8-402 (15.6\" R5/16/512GB)",
       "url": null
@@ -2085,37 +2007,25 @@
           ],
           "sum": 899.9
         },
-        "2026-12-25": {
-          "avg": 884.95,
-          "last": 869.9,
-          "max": 899.99,
-          "min": 869.9,
-          "samples": 2,
-          "stores": [
-            "Tek4life",
-            "UPTECHBOX"
-          ],
-          "sum": 1769.89
-        },
         "2026-12-26": {
           "avg": 884.95,
-          "last": 869.9,
+          "last": 899.99,
           "max": 899.99,
           "min": 869.9,
-          "samples": 4,
+          "samples": 6,
           "stores": [
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 3539.78
+          "sum": 5309.67
         }
       },
-      "ean": "0199275055645",
+      "ean": "199275055645",
       "first_seen": "2026-09-28T18:22:41.835982Z",
       "gtin14": "00199275055645",
-      "last_seen": "2026-12-26T12:54:59.271988Z",
+      "last_seen": "2026-12-26T21:45:22.476931Z",
       "mpn": "83UR007PPG",
-      "title": "Portátil Lenovo IdeaPad Slim 3 15IPH11-645 15.3\" i7-Ultra 16GB/1TB Cinzento s/ Sistema Operativo",
+      "title": "Portátil Lenovo IdeaPad Slim 3i 15IPH11 — Core Ultra 7 355 | Copilot+ PC | 16GB DDR5 | 1TB SSD | 15.3\" WUXGA | S/SO",
       "url": null
     },
     "ean:00199275205040": {
@@ -2190,69 +2100,57 @@
       "confidence": "EXATO",
       "days": {
         "2026-12-25": {
-          "avg": 879.96,
+          "avg": 849.99,
           "last": 699.99,
           "max": 999.99,
           "min": 699.99,
-          "samples": 3,
+          "samples": 2,
           "stores": [
             "Darty",
-            "FNAC",
-            "Tek4life"
+            "FNAC"
           ],
-          "sum": 2639.88
+          "sum": 1699.98
         },
         "2026-12-26": {
-          "avg": 819.95,
-          "last": 699.99,
+          "avg": 843.94,
+          "last": 939.9,
           "max": 939.9,
           "min": 699.99,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "FNAC",
             "Tek4life"
           ],
-          "sum": 3279.78
+          "sum": 4219.68
         }
       },
       "ean": "0199275205064",
       "first_seen": "2026-12-25T05:31:54.779153Z",
       "gtin14": "00199275205064",
-      "last_seen": "2026-12-26T12:54:59.418380Z",
+      "last_seen": "2026-12-26T21:45:22.460368Z",
       "mpn": "83N3006UPG",
-      "title": "Computador Portátil Lenovo IdeaPad Slim 3 15Q8X10-064 | 15,3'' | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB SSD",
+      "title": "Portátil Lenovo IdeaPad Slim 3 15Q8X10 15.3\" Snapdragon X X1-26-100 16GB/512GB Windows 11 Home Cinzento",
       "url": null
     },
     "ean:00199275223440": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 1599.0,
-          "last": 1599.0,
-          "max": 1599.0,
-          "min": 1599.0,
-          "samples": 1,
-          "stores": [
-            "Globaldata"
-          ],
-          "sum": 1599.0
-        },
         "2026-12-26": {
           "avg": 1599.0,
           "last": 1599.0,
           "max": 1599.0,
           "min": 1599.0,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Globaldata"
           ],
-          "sum": 3198.0
+          "sum": 4797.0
         }
       },
       "ean": "0199275223440",
-      "first_seen": "2026-12-25T22:49:55.054070Z",
+      "first_seen": "2026-12-26T05:31:41.041509Z",
       "gtin14": "00199275223440",
-      "last_seen": "2026-12-26T12:54:59.292983Z",
+      "last_seen": "2026-12-26T21:45:22.465208Z",
       "mpn": "21YC000PPG",
       "title": "Portátil Lenovo Thinkpad E16 Gen4 16\" Ultra 7 355 16GB DDR5 512GB Intel Graphics W11 Pro",
       "url": null
@@ -2350,34 +2248,33 @@
           "sum": 7799.94
         },
         "2026-12-25": {
-          "avg": 1299.94,
-          "last": 1299.99,
-          "max": 1299.99,
+          "avg": 1299.9,
+          "last": 1299.9,
+          "max": 1299.9,
           "min": 1299.9,
-          "samples": 2,
+          "samples": 1,
           "stores": [
-            "Novo Atalho",
-            "UPTECHBOX"
+            "Novo Atalho"
           ],
-          "sum": 2599.89
+          "sum": 1299.9
         },
         "2026-12-26": {
-          "avg": 1299.94,
+          "avg": 1299.95,
           "last": 1299.99,
           "max": 1299.99,
           "min": 1299.9,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Novo Atalho",
             "UPTECHBOX"
           ],
-          "sum": 5199.78
+          "sum": 6499.77
         }
       },
       "ean": "199275234675",
       "first_seen": "2026-09-10T18:20:34.741441Z",
       "gtin14": "00199275234675",
-      "last_seen": "2026-12-26T12:54:59.440979Z",
+      "last_seen": "2026-12-26T21:45:22.580698Z",
       "mpn": "83VA001UPG",
       "title": "Portátil Gaming Lenovo LOQ Essential 15ARP11 — Ryzen 7 170 + RTX 5060 8GB GDDR7 | 16GB DDR5 | 1TB SSD | 144Hz | Sem OS",
       "url": null
@@ -2534,36 +2431,34 @@
           "last": 899.99,
           "max": 999.99,
           "min": 899.99,
-          "samples": 4,
+          "samples": 2,
           "stores": [
             "Auchan",
             "Radio Popular"
           ],
-          "sum": 3799.96
+          "sum": 1899.98
         },
         "2026-12-25": {
-          "avg": 1065.78,
-          "last": 999.99,
-          "max": 1254.9,
+          "avg": 1016.63,
+          "last": 1049.9,
+          "max": 1049.9,
           "min": 999.99,
-          "samples": 6,
+          "samples": 3,
           "stores": [
             "Auchan",
-            "Clickfiel",
-            "Darty",
             "FNAC",
-            "Novo Atalho",
-            "Tek4life"
+            "Novo Atalho"
           ],
-          "sum": 6394.67
+          "sum": 3049.88
         },
         "2026-12-26": {
-          "avg": 1062.67,
-          "last": 1049.9,
+          "avg": 1058.38,
+          "last": 999.99,
           "max": 1254.9,
           "min": 899.99,
-          "samples": 11,
+          "samples": 16,
           "stores": [
+            "Auchan",
             "Clickfiel",
             "Darty",
             "FNAC",
@@ -2571,15 +2466,15 @@
             "Radio Popular",
             "Tek4life"
           ],
-          "sum": 11689.35
+          "sum": 16934.12
         }
       },
-      "ean": "0199275236563",
+      "ean": "199275236563",
       "first_seen": "2026-09-28T18:22:41.849821Z",
       "gtin14": "00199275236563",
-      "last_seen": "2026-12-26T12:54:59.435419Z",
+      "last_seen": "2026-12-26T21:45:22.562616Z",
       "mpn": "83UJ001EPG",
-      "title": "Portátil Lenovo IdeaPad 5a 14AHP11-563 14\" Touch R5 16GB SSD 512GB AMD Radeon Graphics W11 Home Cinza (NoCharger) + Pen",
+      "title": "PORTÁTIL CONVERTÍVEL LENOVO 14AHP11-563 ( 14\" WUXGA AMD RYZEN 5/16/512GB)",
       "url": null
     },
     "ean:00199275239168": {
@@ -2746,33 +2641,22 @@
     "ean:00199275301001": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 1599.99,
-          "last": 1599.99,
-          "max": 1599.99,
-          "min": 1599.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 1599.99
-        },
         "2026-12-26": {
           "avg": 1599.99,
           "last": 1599.99,
           "max": 1599.99,
           "min": 1599.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 3199.98
+          "sum": 4799.97
         }
       },
       "ean": "199275301001",
       "first_seen": "2026-09-15T06:25:35.535297Z",
       "gtin14": "00199275301001",
-      "last_seen": "2026-12-26T12:54:59.427487Z",
+      "last_seen": "2026-12-26T21:45:22.556176Z",
       "mpn": null,
       "title": "Portátil Gaming Lenovo LOQ 15IRX10 — Core i7-13650HX + RTX 5070 | 16GB LPDDR5X | 144Hz G-SYNC",
       "url": null
@@ -2846,33 +2730,22 @@
           ],
           "sum": 1199.0
         },
-        "2026-12-25": {
-          "avg": 1299.99,
-          "last": 1299.99,
-          "max": 1299.99,
-          "min": 1299.99,
-          "samples": 1,
-          "stores": [
-            "Darty"
-          ],
-          "sum": 1299.99
-        },
         "2026-12-26": {
           "avg": 1299.99,
           "last": 1299.99,
           "max": 1299.99,
           "min": 1299.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Darty"
           ],
-          "sum": 2599.98
+          "sum": 3899.97
         }
       },
       "ean": "0199275316661",
       "first_seen": "2026-09-10T19:38:16.558124Z",
       "gtin14": "00199275316661",
-      "last_seen": "2026-12-26T12:54:59.445523Z",
+      "last_seen": "2026-12-26T21:45:22.583478Z",
       "mpn": "83VA0028PG",
       "title": "Computador Portátil Gaming Lenovo LOQ Essential 15ARP11 | 15,6\" | GeForce RTX 5050 | AMD Ryzen™ 7 170 | 16GB | 512GB SSD",
       "url": null
@@ -3208,34 +3081,33 @@
           "sum": 1289.9
         },
         "2026-12-25": {
-          "avg": 1399.49,
-          "last": 1399.99,
-          "max": 1399.99,
+          "avg": 1399.0,
+          "last": 1399.0,
+          "max": 1399.0,
           "min": 1399.0,
-          "samples": 2,
+          "samples": 1,
           "stores": [
-            "Globaldata",
-            "UPTECHBOX"
+            "Globaldata"
           ],
-          "sum": 2798.99
+          "sum": 1399.0
         },
         "2026-12-26": {
-          "avg": 1399.49,
+          "avg": 1399.59,
           "last": 1399.99,
           "max": 1399.99,
           "min": 1399.0,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Globaldata",
             "UPTECHBOX"
           ],
-          "sum": 5597.98
+          "sum": 6997.97
         }
       },
       "ean": "199275936708",
       "first_seen": "2026-09-15T00:27:59.638229Z",
       "gtin14": "00199275936708",
-      "last_seen": "2026-12-26T12:54:59.402817Z",
+      "last_seen": "2026-12-26T21:45:22.578715Z",
       "mpn": "83RL000UPG",
       "title": "Portatil Lenovo IdeaPad Slim 5 15Q8Y11",
       "url": null
@@ -3310,36 +3182,35 @@
           "sum": 1159.9
         },
         "2026-12-25": {
-          "avg": 1179.45,
+          "avg": 1199.0,
           "last": 1199.0,
           "max": 1199.0,
-          "min": 1159.9,
-          "samples": 2,
+          "min": 1199.0,
+          "samples": 1,
           "stores": [
-            "Globaldata",
-            "Tek4life"
+            "Globaldata"
           ],
-          "sum": 2358.9
+          "sum": 1199.0
         },
         "2026-12-26": {
-          "avg": 1179.45,
-          "last": 1199.0,
+          "avg": 1175.54,
+          "last": 1159.9,
           "max": 1199.0,
           "min": 1159.9,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Globaldata",
             "Tek4life"
           ],
-          "sum": 4717.8
+          "sum": 5877.7
         }
       },
       "ean": "0199275936715",
       "first_seen": "2026-09-13T15:48:14.214844Z",
       "gtin14": "00199275936715",
-      "last_seen": "2026-12-26T12:54:59.279820Z",
+      "last_seen": "2026-12-26T21:45:22.481092Z",
       "mpn": "83RL000VPG",
-      "title": "Portátil Lenovo IdeaPad Slim 5x 15Q8Y11-715 15,3” Snapdragon X2P-42-100 16GB DDR5 1TB WQXGA OLED 165Hz W11 (Sem Carregador)",
+      "title": "Portátil Lenovo IdeaPad Slim 5 15Q8Y11-715 15.3\" Snapdragon X2 Plus 16GB/1TB Windows 11 Cinzento",
       "url": null
     },
     "ean:00199276180803": {
@@ -3366,12 +3237,23 @@
             "Auchan"
           ],
           "sum": 799.99
+        },
+        "2026-12-26": {
+          "avg": 799.99,
+          "last": 799.99,
+          "max": 799.99,
+          "min": 799.99,
+          "samples": 1,
+          "stores": [
+            "Auchan"
+          ],
+          "sum": 799.99
         }
       },
       "ean": "199276180803",
       "first_seen": "2026-12-23T23:09:05.151682Z",
       "gtin14": "00199276180803",
-      "last_seen": "2026-12-24T05:45:33.495091Z",
+      "last_seen": "2026-12-26T21:45:22.561355Z",
       "mpn": null,
       "title": "PORTATIL LENOVO 15AMN8-803 15.6\" R5/8/512GB",
       "url": null
@@ -3384,17 +3266,17 @@
           "last": 299.99,
           "max": 299.99,
           "min": 299.99,
-          "samples": 1,
+          "samples": 2,
           "stores": [
             "Radio Popular"
           ],
-          "sum": 299.99
+          "sum": 599.98
         }
       },
       "ean": "0199276247940",
       "first_seen": "2026-12-26T12:54:59.452059Z",
       "gtin14": "00199276247940",
-      "last_seen": "2026-12-26T12:54:59.452059Z",
+      "last_seen": "2026-12-26T21:45:22.484254Z",
       "mpn": null,
       "title": "TABLET LENOVO IDEATAB 11 128GB PACK (2.5k; 274ppi; 90Hz; 500nits, 128 GB, MediaTek Dimensity 6300 (Octa-Core; 2 x A76 @ 2.4 GHz + 6 x A55 @ 2.0 GHz), 14 Horas)",
       "url": null
@@ -3437,26 +3319,22 @@
           "sum": 1049.9
         },
         "2026-12-25": {
-          "avg": 1080.56,
-          "last": 999.99,
-          "max": 1154.9,
-          "min": 999.99,
-          "samples": 5,
+          "avg": 1099.0,
+          "last": 1099.0,
+          "max": 1099.0,
+          "min": 1099.0,
+          "samples": 1,
           "stores": [
-            "Clickfiel",
-            "Globaldata",
-            "Novo Atalho",
-            "Tek4life",
-            "UPTECHBOX"
+            "Novo Atalho"
           ],
-          "sum": 5402.79
+          "sum": 1099.0
         },
         "2026-12-26": {
-          "avg": 1080.56,
-          "last": 999.99,
+          "avg": 1079.24,
+          "last": 1099.0,
           "max": 1154.9,
           "min": 999.99,
-          "samples": 10,
+          "samples": 14,
           "stores": [
             "Clickfiel",
             "Globaldata",
@@ -3464,15 +3342,15 @@
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 10805.58
+          "sum": 15109.37
         }
       },
-      "ean": "199276276148",
+      "ean": "0199276276148",
       "first_seen": "2026-09-10T18:20:34.741700Z",
       "gtin14": "00199276276148",
-      "last_seen": "2026-12-26T12:54:59.420102Z",
+      "last_seen": "2026-12-26T21:45:22.557552Z",
       "mpn": "83DX00FKPG",
-      "title": "Portátil Gaming Lenovo LOQ 15AHP9 — Ryzen 7 7445HS + RTX 3050 6GB | 16GB DDR5 | 512GB SSD | 15.6\" 144Hz G-SYNC | Sem OS",
+      "title": "Portátil Lenovo LOQ 15AHP9-148 15.6\" R7 7445HS 16GB DDR5 512GB RTX 3050 144Hz",
       "url": null
     },
     "ean:00199276762832": {
@@ -3483,28 +3361,28 @@
           "last": 499.99,
           "max": 499.99,
           "min": 499.99,
-          "samples": 2,
+          "samples": 1,
           "stores": [
             "Radio Popular"
           ],
-          "sum": 999.98
+          "sum": 499.99
         },
         "2026-12-26": {
           "avg": 549.99,
           "last": 549.99,
           "max": 549.99,
           "min": 549.99,
-          "samples": 1,
+          "samples": 2,
           "stores": [
             "Radio Popular"
           ],
-          "sum": 549.99
+          "sum": 1099.98
         }
       },
       "ean": "0199276762832",
-      "first_seen": "2026-09-28T00:27:21.352506Z",
+      "first_seen": "2026-09-28T06:24:52.720837Z",
       "gtin14": "00199276762832",
-      "last_seen": "2026-12-26T12:54:59.315811Z",
+      "last_seen": "2026-12-26T21:45:22.496033Z",
       "mpn": null,
       "title": "TABLET LENOVO IDEA TAB PRO GEN2 PK (3.5k; LTPS; IPS; 800nits; 144Hz, 256 GB, Qualcomm® Snapdragon® 8s Gen 4 (SM8735P) Mobile Platform (8C, 1xCortex-X4 @3.2GHz + 3x Cortex-A720 @3.0GHz + 2x Cortex-A720@2.8GHz + 2x Cortex-A720 @2.0GHz))",
       "url": null
@@ -3546,40 +3424,37 @@
           "sum": 699.9
         },
         "2026-12-25": {
-          "avg": 707.2,
-          "last": 729.9,
-          "max": 729.9,
+          "avg": 699.0,
+          "last": 699.0,
+          "max": 699.0,
           "min": 699.0,
-          "samples": 4,
+          "samples": 1,
           "stores": [
-            "Clickfiel",
-            "Globaldata",
-            "Tek4life",
-            "UPTECHBOX"
+            "Globaldata"
           ],
-          "sum": 2828.79
+          "sum": 699.0
         },
         "2026-12-26": {
-          "avg": 707.2,
-          "last": 729.9,
+          "avg": 707.94,
+          "last": 699.9,
           "max": 729.9,
           "min": 699.0,
-          "samples": 8,
+          "samples": 11,
           "stores": [
             "Clickfiel",
             "Globaldata",
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 5657.58
+          "sum": 7787.37
         }
       },
       "ean": "0199276801548",
       "first_seen": "2026-10-28T05:07:01.817916Z",
       "gtin14": "00199276801548",
-      "last_seen": "2026-12-26T12:54:59.334898Z",
+      "last_seen": "2026-12-26T21:45:22.501107Z",
       "mpn": "82XM01DAPG",
-      "title": "Portátil Lenovo IdeaPad Slim 3 15ABR8-548 15.6“ FHD | AMD Ryzen 7 5825U | 16GB | 512GB | Radeon Graphics | Sem SO",
+      "title": "Portátil Lenovo IdeaPad Slim 3 15ABR8 15.6\" Ryzen 7 16GB/512GB Cinzento s/ Sistema Operativo",
       "url": null
     },
     "ean:00199276801746": {
@@ -3651,41 +3526,27 @@
           ],
           "sum": 749.9
         },
-        "2026-12-25": {
-          "avg": 708.45,
-          "last": 734.9,
-          "max": 734.9,
-          "min": 699.0,
-          "samples": 4,
-          "stores": [
-            "Clickfiel",
-            "Globaldata",
-            "Tek4life",
-            "UPTECHBOX"
-          ],
-          "sum": 2833.79
-        },
         "2026-12-26": {
           "avg": 708.45,
-          "last": 734.9,
+          "last": 699.0,
           "max": 734.9,
           "min": 699.0,
-          "samples": 8,
+          "samples": 12,
           "stores": [
             "Clickfiel",
             "Globaldata",
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 5667.58
+          "sum": 8501.37
         }
       },
       "ean": "0199276801746",
       "first_seen": "2026-10-18T20:32:58.721547Z",
       "gtin14": "00199276801746",
-      "last_seen": "2026-12-26T12:54:59.342128Z",
+      "last_seen": "2026-12-26T21:45:22.571235Z",
       "mpn": "83RR00K8PG",
-      "title": "Portátil Lenovo IdeaPad Slim 3i 15IWC11-746 15.3“ WUXGA | Intel Core 7 350 | 16GB | 512GB | Intel UHD | FreeDos",
+      "title": "Portátil Lenovo IdeaPad Slim 3i 15IWC11-746 15.3\" Intel Core 7 350 16GB DDR5 512GB WUXGA (sem carregador)",
       "url": null
     },
     "ean:00199276801753": {
@@ -3757,41 +3618,27 @@
           ],
           "sum": 899.9
         },
-        "2026-12-25": {
-          "avg": 909.7,
-          "last": 939.9,
-          "max": 939.9,
-          "min": 899.0,
-          "samples": 4,
-          "stores": [
-            "Clickfiel",
-            "Globaldata",
-            "Tek4life",
-            "UPTECHBOX"
-          ],
-          "sum": 3638.79
-        },
         "2026-12-26": {
           "avg": 909.7,
-          "last": 939.9,
+          "last": 899.0,
           "max": 939.9,
           "min": 899.0,
-          "samples": 8,
+          "samples": 12,
           "stores": [
             "Clickfiel",
             "Globaldata",
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 7277.58
+          "sum": 10916.37
         }
       },
       "ean": "0199276801753",
       "first_seen": "2026-11-04T05:50:37.509825Z",
       "gtin14": "00199276801753",
-      "last_seen": "2026-12-26T12:54:59.356461Z",
+      "last_seen": "2026-12-26T21:45:22.579217Z",
       "mpn": "83UR00CSPG",
-      "title": "Portátil Lenovo IdeaPad Slim 3 15IPH11-753 15.3“ WUXGA | Intel Core Ultra 7 355 | 16GB | 512GB | Intel Graphics | Sem SO",
+      "title": "Portátil Lenovo IdeaPad Slim 3 15IPH11-753 15.3\" Ultra 7 355 16GB 512GB FHD Intel Graphics WUXGA (sem carregador)",
       "url": null
     },
     "ean:00199276801777": {
@@ -3863,35 +3710,23 @@
           ],
           "sum": 4799.94
         },
-        "2026-12-25": {
-          "avg": 794.95,
-          "last": 799.99,
-          "max": 799.99,
-          "min": 789.9,
-          "samples": 2,
-          "stores": [
-            "Tek4life",
-            "UPTECHBOX"
-          ],
-          "sum": 1589.89
-        },
         "2026-12-26": {
           "avg": 794.95,
           "last": 799.99,
           "max": 799.99,
           "min": 789.9,
-          "samples": 4,
+          "samples": 6,
           "stores": [
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 3179.78
+          "sum": 4769.67
         }
       },
       "ean": "199276801777",
       "first_seen": "2026-11-30T07:31:04.579116Z",
       "gtin14": "00199276801777",
-      "last_seen": "2026-12-26T12:54:59.347987Z",
+      "last_seen": "2026-12-26T21:45:22.570032Z",
       "mpn": "83UR00CUPG",
       "title": "Portátil Lenovo IdeaPad Slim 3 15IPH11 - Intel Ultra 5 322 | 16GB DDR5 | 512GB SSD | 15.3\"FHD+ | S/SO",
       "url": null
@@ -3915,32 +3750,30 @@
           "last": 749.99,
           "max": 749.99,
           "min": 749.99,
-          "samples": 3,
+          "samples": 1,
           "stores": [
-            "Auchan",
-            "Darty",
             "FNAC"
           ],
-          "sum": 2249.97
+          "sum": 749.99
         },
         "2026-12-26": {
           "avg": 749.99,
           "last": 749.99,
           "max": 749.99,
           "min": 749.99,
-          "samples": 6,
+          "samples": 8,
           "stores": [
             "Auchan",
             "Darty",
             "FNAC"
           ],
-          "sum": 4499.94
+          "sum": 5999.92
         }
       },
       "ean": "0199276807205",
       "first_seen": "2026-11-26T21:21:55.768018Z",
       "gtin14": "00199276807205",
-      "last_seen": "2026-12-26T12:54:59.469428Z",
+      "last_seen": "2026-12-26T21:45:22.603175Z",
       "mpn": null,
       "title": "Computador Portátil Lenovo IdeaPad Slim 3 15ABR8-205 | 15,6'' | AMD Ryzen™ 7 5825U | 16GB | 512GB SSD",
       "url": null
@@ -3992,41 +3825,27 @@
           ],
           "sum": 799.9
         },
-        "2026-12-25": {
-          "avg": 809.45,
-          "last": 839.9,
-          "max": 839.9,
-          "min": 798.9,
-          "samples": 4,
-          "stores": [
-            "Clickfiel",
-            "Globaldata",
-            "Tek4life",
-            "UPTECHBOX"
-          ],
-          "sum": 3237.79
-        },
         "2026-12-26": {
           "avg": 809.45,
-          "last": 839.9,
+          "last": 799.0,
           "max": 839.9,
           "min": 798.9,
-          "samples": 8,
+          "samples": 12,
           "stores": [
             "Clickfiel",
             "Globaldata",
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 6475.58
+          "sum": 9713.37
         }
       },
       "ean": "0199276811479",
       "first_seen": "2026-12-15T23:27:55.226035Z",
       "gtin14": "00199276811479",
-      "last_seen": "2026-12-26T12:54:59.349924Z",
+      "last_seen": "2026-12-26T21:45:22.573717Z",
       "mpn": "83RQ0077PG",
-      "title": "Portátil Lenovo IdeaPad Slim 3i 14IWC11-479 14“ WUXGA | Intel Core 7 350 | 16GB | 512GB | Intel Graphics | Sem SO",
+      "title": "Portátil Lenovo IdeaPad Slim 3i 14IWC11-479 14\" Intel Core 7 350 16GB 512GB WUXGA (sem carregador)",
       "url": null
     },
     "ean:00199276811486": {
@@ -4087,33 +3906,22 @@
           ],
           "sum": 8999.94
         },
-        "2026-12-25": {
-          "avg": 1499.99,
-          "last": 1499.99,
-          "max": 1499.99,
-          "min": 1499.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 1499.99
-        },
         "2026-12-26": {
           "avg": 1499.99,
           "last": 1499.99,
           "max": 1499.99,
           "min": 1499.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 2999.98
+          "sum": 4499.97
         }
       },
       "ean": "199276811486",
       "first_seen": "2026-11-23T23:45:38.942842Z",
       "gtin14": "00199276811486",
-      "last_seen": "2026-12-26T12:54:59.397468Z",
+      "last_seen": "2026-12-26T21:45:22.577989Z",
       "mpn": "83HX00DTPG",
       "title": "Portátil Lenovo IdeaPad Slim 5 14AK10 - AMD Ryzen AI 7 350 | 32GB DDR5 | 1TB SSD | 14\"OLED | S/SO",
       "url": null
@@ -4188,39 +3996,25 @@
           ],
           "sum": 1398.9
         },
-        "2026-12-25": {
-          "avg": 1415.7,
-          "last": 1399.99,
-          "max": 1464.9,
-          "min": 1398.9,
-          "samples": 4,
-          "stores": [
-            "Clickfiel",
-            "Globaldata",
-            "Tek4life",
-            "UPTECHBOX"
-          ],
-          "sum": 5662.79
-        },
         "2026-12-26": {
           "avg": 1415.7,
           "last": 1399.99,
           "max": 1464.9,
           "min": 1398.9,
-          "samples": 8,
+          "samples": 12,
           "stores": [
             "Clickfiel",
             "Globaldata",
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 11325.58
+          "sum": 16988.37
         }
       },
       "ean": "199276818348",
       "first_seen": "2026-09-24T06:22:16.197991Z",
       "gtin14": "00199276818348",
-      "last_seen": "2026-12-26T12:54:59.448693Z",
+      "last_seen": "2026-12-26T21:45:22.585018Z",
       "mpn": "83JG00H2PG",
       "title": "Portatil Lenovo LOQ 15AHP10 - AMD Ryzen 7 250 + RTX 5050 | 16GB DDR5 | 512GB SSD | 15.6\"FHD | S/SO",
       "url": null
@@ -4228,33 +4022,22 @@
     "ean:00199276818362": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 1499.99,
-          "last": 1499.99,
-          "max": 1499.99,
-          "min": 1499.99,
-          "samples": 1,
-          "stores": [
-            "Radio Popular"
-          ],
-          "sum": 1499.99
-        },
         "2026-12-26": {
           "avg": 1499.99,
           "last": 1499.99,
           "max": 1499.99,
           "min": 1499.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Radio Popular"
           ],
-          "sum": 2999.98
+          "sum": 4499.97
         }
       },
       "ean": "0199276818362",
-      "first_seen": "2026-12-25T22:49:55.109427Z",
+      "first_seen": "2026-12-26T05:31:41.109680Z",
       "gtin14": "00199276818362",
-      "last_seen": "2026-12-26T12:54:59.383678Z",
+      "last_seen": "2026-12-26T21:45:22.545528Z",
       "mpn": null,
       "title": "PC PORTÁTIL LENOVO LOQ 15AHP10-362 (AMD Ryzen 7, 512 GB, 16 GB, NVIDIA GeForce RTX 5060, Windows 11)",
       "url": null
@@ -4306,33 +4089,22 @@
           ],
           "sum": 4799.97
         },
-        "2026-12-25": {
-          "avg": 1599.99,
-          "last": 1599.99,
-          "max": 1599.99,
-          "min": 1599.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 1599.99
-        },
         "2026-12-26": {
           "avg": 1599.99,
           "last": 1599.99,
           "max": 1599.99,
           "min": 1599.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 3199.98
+          "sum": 4799.97
         }
       },
       "ean": "199276818379",
       "first_seen": "2026-10-01T08:39:57.200146Z",
       "gtin14": "00199276818379",
-      "last_seen": "2026-12-26T12:54:59.281106Z",
+      "last_seen": "2026-12-26T21:45:22.538465Z",
       "mpn": null,
       "title": "Portátil Gaming Lenovo LOQ 15AHP10 — AMD Ryzen 7 250 + RTX 5050 8GB | 16GB DDR5 | 512GB SSD | 15.6\" FHD 144Hz | Windows 11 Home",
       "url": null
@@ -4413,34 +4185,32 @@
           "last": 1599.99,
           "max": 1599.99,
           "min": 1599.99,
-          "samples": 3,
+          "samples": 1,
           "stores": [
-            "Darty",
-            "FNAC",
-            "UPTECHBOX"
+            "FNAC"
           ],
-          "sum": 4799.97
+          "sum": 1599.99
         },
         "2026-12-26": {
           "avg": 1599.99,
           "last": 1599.99,
           "max": 1599.99,
           "min": 1599.99,
-          "samples": 6,
+          "samples": 8,
           "stores": [
             "Darty",
             "FNAC",
             "UPTECHBOX"
           ],
-          "sum": 9599.94
+          "sum": 12799.92
         }
       },
-      "ean": "0199276819635",
-      "first_seen": "2026-12-25T22:49:55.050886Z",
+      "ean": "199276819635",
+      "first_seen": "2026-12-25T22:49:55.051407Z",
       "gtin14": "00199276819635",
-      "last_seen": "2026-12-26T12:54:59.410575Z",
+      "last_seen": "2026-12-26T21:45:22.551057Z",
       "mpn": null,
-      "title": "Computador Portátil Lenovo Yoga Slim 7 14AGP11-635 | OLED 14'' | AMD Ryzen™ AI 7 445 | 32GB | 1TB SSD + Rato + Sleeve",
+      "title": "Portátil Lenovo Yoga Slim 7 14AGP11 - AMD Ryzen AI 7 445 | 32GB LPDDR5X | 1TB SSD | 14\" 2.8K OLED 120Hz | Copilot+ PC | W11",
       "url": null
     },
     "ean:00199276824134": {
@@ -4540,44 +4310,42 @@
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 2,
+          "samples": 1,
           "stores": [
             "Radio Popular"
           ],
-          "sum": 1799.98
+          "sum": 899.99
         },
         "2026-12-25": {
-          "avg": 899.3,
-          "last": 899.99,
-          "max": 899.99,
-          "min": 898.9,
-          "samples": 3,
+          "avg": 899.0,
+          "last": 899.0,
+          "max": 899.0,
+          "min": 899.0,
+          "samples": 1,
           "stores": [
-            "Auchan",
-            "Globaldata",
-            "Tek4life"
+            "Globaldata"
           ],
-          "sum": 2697.89
+          "sum": 899.0
         },
         "2026-12-26": {
-          "avg": 899.4,
+          "avg": 899.46,
           "last": 899.99,
           "max": 899.99,
           "min": 898.9,
-          "samples": 7,
+          "samples": 10,
           "stores": [
             "Auchan",
             "Globaldata",
             "Radio Popular",
             "Tek4life"
           ],
-          "sum": 6295.77
+          "sum": 8994.65
         }
       },
       "ean": "0199276824165",
       "first_seen": "2026-11-10T14:44:29.456468Z",
       "gtin14": "00199276824165",
-      "last_seen": "2026-12-26T12:54:59.354588Z",
+      "last_seen": "2026-12-26T21:45:22.524488Z",
       "mpn": "83UJ0038PG",
       "title": "PC PORTÁTIL LENOVO IDEAPAD5 14AHP-165 PACK (AMD RYZEN 5, 512GB, 16 GB, AMD RADEON GRAPHICS, Windows 11 Home)",
       "url": null
@@ -4681,11 +4449,11 @@
           "last": 1199.99,
           "max": 1199.99,
           "min": 1199.99,
-          "samples": 2,
+          "samples": 1,
           "stores": [
             "Radio Popular"
           ],
-          "sum": 2399.98
+          "sum": 1199.99
         },
         "2026-12-25": {
           "avg": 1299.99,
@@ -4704,17 +4472,17 @@
           "last": 1199.99,
           "max": 1199.99,
           "min": 1199.99,
-          "samples": 1,
+          "samples": 2,
           "stores": [
             "Radio Popular"
           ],
-          "sum": 1199.99
+          "sum": 2399.98
         }
       },
       "ean": "0199276824202",
       "first_seen": "2026-12-20T01:28:27.116727Z",
       "gtin14": "00199276824202",
-      "last_seen": "2026-12-26T12:54:59.369829Z",
+      "last_seen": "2026-12-26T21:45:22.534950Z",
       "mpn": null,
       "title": "PC PORTÁTIL LENOVO LOQ 15AHP9-202 (AMD Ryzen 7, 512 GB, 16 GB, NVIDIA GeForce RTX 3050, Windows 11)",
       "url": null
@@ -4769,24 +4537,25 @@
           "sum": 2449.97
         },
         "2026-12-26": {
-          "avg": 799.99,
-          "last": 799.99,
-          "max": 799.99,
+          "avg": 809.99,
+          "last": 849.99,
+          "max": 849.99,
           "min": 799.99,
-          "samples": 4,
+          "samples": 5,
           "stores": [
+            "Auchan",
             "Darty",
             "FNAC"
           ],
-          "sum": 3199.96
+          "sum": 4049.95
         }
       },
-      "ean": "0199276826169",
+      "ean": "199276826169",
       "first_seen": "2026-11-28T19:56:24.445962Z",
       "gtin14": "00199276826169",
-      "last_seen": "2026-12-26T12:54:59.475554Z",
+      "last_seen": "2026-12-26T21:45:22.537014Z",
       "mpn": "83RR00LYPG",
-      "title": "Computador Portátil Lenovo \tIdeaPad Slim 3 15IWC11-169 | 15,3'' | Intel® Core™ 7 350 | 16GB | 512GB SSD",
+      "title": "PORTÁTIL LENOVO IDEAPAD SLIM 3 15IWC11 (15.3\" INTEL 7 RAM: 16GB 512GB SSD)",
       "url": null
     },
     "ean:00199276826176": {
@@ -4962,35 +4731,23 @@
           ],
           "sum": 1389.9
         },
-        "2026-12-25": {
-          "avg": 1444.94,
-          "last": 1499.99,
-          "max": 1499.99,
-          "min": 1389.9,
-          "samples": 2,
-          "stores": [
-            "Tek4life",
-            "UPTECHBOX"
-          ],
-          "sum": 2889.89
-        },
         "2026-12-26": {
           "avg": 1444.94,
           "last": 1499.99,
           "max": 1499.99,
           "min": 1389.9,
-          "samples": 4,
+          "samples": 6,
           "stores": [
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 5779.78
+          "sum": 8669.67
         }
       },
       "ean": "199276826244",
       "first_seen": "2026-09-10T18:20:34.744874Z",
       "gtin14": "00199276826244",
-      "last_seen": "2026-12-26T12:54:59.420648Z",
+      "last_seen": "2026-12-26T21:45:22.555000Z",
       "mpn": "83JE01KTPG",
       "title": "Portátil Lenovo LOQ 15IRX10 - Intel i7-13645HX + RTX 5060 | 16GB DDR5 | 512GB SSD | 15.6\"FHD | S/SO",
       "url": null
@@ -5258,35 +5015,23 @@
           ],
           "sum": 909.9
         },
-        "2026-12-25": {
-          "avg": 949.99,
-          "last": 999.99,
-          "max": 999.99,
-          "min": 899.99,
-          "samples": 2,
-          "stores": [
-            "Auchan",
-            "Radio Popular"
-          ],
-          "sum": 1899.98
-        },
         "2026-12-26": {
           "avg": 949.99,
           "last": 999.99,
           "max": 999.99,
           "min": 899.99,
-          "samples": 4,
+          "samples": 6,
           "stores": [
             "Auchan",
             "Radio Popular"
           ],
-          "sum": 3799.96
+          "sum": 5699.94
         }
       },
       "ean": "199896471862",
       "first_seen": "2026-09-10T18:20:34.740610Z",
       "gtin14": "00199896471862",
-      "last_seen": "2026-12-26T12:54:59.400276Z",
+      "last_seen": "2026-12-26T21:45:22.542997Z",
       "mpn": "D36JMEA#AB9",
       "title": "PORTATIL GAMING HP 15-FB3054NP (15.6 AMD RYZEN 5 / RAM: 16GB / 512GB)",
       "url": null
@@ -5316,33 +5061,22 @@
           ],
           "sum": 849.99
         },
-        "2026-12-25": {
-          "avg": 849.99,
-          "last": 849.99,
-          "max": 849.99,
-          "min": 849.99,
-          "samples": 1,
-          "stores": [
-            "Darty"
-          ],
-          "sum": 849.99
-        },
         "2026-12-26": {
           "avg": 849.99,
           "last": 849.99,
           "max": 849.99,
           "min": 849.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Darty"
           ],
-          "sum": 1699.98
+          "sum": 2549.97
         }
       },
       "ean": "0199896978392",
       "first_seen": "2026-11-26T07:53:02.965514Z",
       "gtin14": "00199896978392",
-      "last_seen": "2026-12-26T12:54:59.338017Z",
+      "last_seen": "2026-12-26T21:45:22.497455Z",
       "mpn": null,
       "title": "Computador Portátil HP OmniBook 3 Next Gen AI 14-hz0001np | 14\" | Qualcomm® Snapdragon® X X1-26-100 | 16GB | 1TB SSD",
       "url": null
@@ -5395,33 +5129,22 @@
           ],
           "sum": 1399.98
         },
-        "2026-12-25": {
-          "avg": 849.99,
-          "last": 849.99,
-          "max": 849.99,
-          "min": 849.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 849.99
-        },
         "2026-12-26": {
           "avg": 849.99,
           "last": 849.99,
           "max": 849.99,
           "min": 849.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 1699.98
+          "sum": 2549.97
         }
       },
       "ean": "199896987493",
       "first_seen": "2026-12-16T17:01:55.250242Z",
       "gtin14": "00199896987493",
-      "last_seen": "2026-12-26T12:54:59.386433Z",
+      "last_seen": "2026-12-26T21:45:22.533432Z",
       "mpn": null,
       "title": "PORTÁTIL HP OMNIBOOK 3 16-BU0002NP (16\" INTEL 5 RAM: 16GB 512GB SSD)",
       "url": null
@@ -5429,33 +5152,22 @@
     "ean:00704683279431": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 899.99,
-          "last": 899.99,
-          "max": 899.99,
-          "min": 899.99,
-          "samples": 1,
-          "stores": [
-            "Darty"
-          ],
-          "sum": 899.99
-        },
         "2026-12-26": {
           "avg": 899.99,
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Darty"
           ],
-          "sum": 1799.98
+          "sum": 2699.97
         }
       },
       "ean": "0704683279431",
-      "first_seen": "2026-12-25T22:49:55.113249Z",
+      "first_seen": "2026-12-26T05:31:41.107774Z",
       "gtin14": "00704683279431",
-      "last_seen": "2026-12-26T12:54:59.381022Z",
+      "last_seen": "2026-12-26T21:45:22.525994Z",
       "mpn": null,
       "title": "Computador Portátil HP OmniBook 5 AI 14-mh0004npx | 14\" | Intel® Core™ 5 320 | 12GB | 512GB SSD",
       "url": null
@@ -5463,33 +5175,22 @@
     "ean:00704683279448": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 899.99,
-          "last": 899.99,
-          "max": 899.99,
-          "min": 899.99,
-          "samples": 1,
-          "stores": [
-            "Darty"
-          ],
-          "sum": 899.99
-        },
         "2026-12-26": {
           "avg": 899.99,
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Darty"
           ],
-          "sum": 1799.98
+          "sum": 2699.97
         }
       },
       "ean": "0704683279448",
-      "first_seen": "2026-12-25T22:49:55.122122Z",
+      "first_seen": "2026-12-26T05:31:41.115088Z",
       "gtin14": "00704683279448",
-      "last_seen": "2026-12-26T12:54:59.389667Z",
+      "last_seen": "2026-12-26T21:45:22.530637Z",
       "mpn": null,
       "title": "Computador Portátil HP OmniBook 5 AI 14-mh0011npx | 14\" | Intel® Core™ 5 320 | 12GB | 512GB SSD",
       "url": null
@@ -5497,33 +5198,22 @@
     "ean:00704683279462": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 899.99,
-          "last": 899.99,
-          "max": 899.99,
-          "min": 899.99,
-          "samples": 1,
-          "stores": [
-            "Darty"
-          ],
-          "sum": 899.99
-        },
         "2026-12-26": {
           "avg": 899.99,
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Darty"
           ],
-          "sum": 1799.98
+          "sum": 2699.97
         }
       },
       "ean": "0704683279462",
-      "first_seen": "2026-12-25T22:49:55.105764Z",
+      "first_seen": "2026-12-26T05:31:41.098767Z",
       "gtin14": "00704683279462",
-      "last_seen": "2026-12-26T12:54:59.374907Z",
+      "last_seen": "2026-12-26T21:45:22.520976Z",
       "mpn": null,
       "title": "Computador Portátil HP OmniBook 5 AI 14-mh0012npx | 14\" | Intel® Core™ 5 320 | 12GB | 512GB SSD",
       "url": null
@@ -5565,33 +5255,22 @@
     "ean:00821844096215": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 799.99,
-          "last": 799.99,
-          "max": 799.99,
-          "min": 799.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 799.99
-        },
         "2026-12-26": {
           "avg": 799.99,
           "last": 799.99,
           "max": 799.99,
           "min": 799.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 1599.98
+          "sum": 2399.97
         }
       },
       "ean": "821844096215",
       "first_seen": "2026-09-15T06:25:35.615237Z",
       "gtin14": "00821844096215",
-      "last_seen": "2026-12-26T12:54:59.383032Z",
+      "last_seen": "2026-12-26T21:45:22.529113Z",
       "mpn": null,
       "title": "PORTÁTIL HP 16-BY0002NP (16\" AMD RYZEN 5 RAM: 16GB 512GB)",
       "url": null
@@ -5655,33 +5334,22 @@
           ],
           "sum": 1299.99
         },
-        "2026-12-25": {
-          "avg": 1299.99,
-          "last": 1299.99,
-          "max": 1299.99,
-          "min": 1299.99,
-          "samples": 1,
-          "stores": [
-            "Darty"
-          ],
-          "sum": 1299.99
-        },
         "2026-12-26": {
           "avg": 1299.99,
           "last": 1299.99,
           "max": 1299.99,
           "min": 1299.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Darty"
           ],
-          "sum": 2599.98
+          "sum": 3899.97
         }
       },
       "ean": "0821844127261",
       "first_seen": "2026-11-11T16:53:54.673241Z",
       "gtin14": "00821844127261",
-      "last_seen": "2026-12-26T12:54:59.449679Z",
+      "last_seen": "2026-12-26T21:45:22.585494Z",
       "mpn": null,
       "title": "Computador Portátil Gaming Victus by HP 15-fb3059np | 15.6\" | NVIDIA GeForce RTX™ 4050 | AMD Ryzen™ 7 7445H | 16GB | 1TB SSD",
       "url": null
@@ -5767,33 +5435,22 @@
           ],
           "sum": 799.0
         },
-        "2026-12-25": {
-          "avg": 729.0,
-          "last": 729.0,
-          "max": 729.0,
-          "min": 729.0,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 729.0
-        },
         "2026-12-26": {
           "avg": 729.0,
           "last": 729.0,
           "max": 729.0,
           "min": 729.0,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 1458.0
+          "sum": 2187.0
         }
       },
       "ean": "821844149850",
       "first_seen": "2026-10-18T20:32:58.629522Z",
       "gtin14": "00821844149850",
-      "last_seen": "2026-12-26T12:54:59.430527Z",
+      "last_seen": "2026-12-26T21:45:22.557248Z",
       "mpn": "D6US4EAAB9",
       "title": "Portátil HP OmniBook 3 16 — Ryzen 7 160 + Radeon 680M | 16GB DDR5 | 512GB SSD | 16\" 2K 16:10 | Sem OS - Com Carregador USB-C 65W",
       "url": null
@@ -5913,35 +5570,23 @@
           ],
           "sum": 1099.9
         },
-        "2026-12-25": {
-          "avg": 1174.9,
-          "last": 1249.9,
-          "max": 1249.9,
-          "min": 1099.9,
-          "samples": 2,
-          "stores": [
-            "Tek4life",
-            "UPTECHBOX"
-          ],
-          "sum": 2349.8
-        },
         "2026-12-26": {
           "avg": 1174.9,
           "last": 1249.9,
           "max": 1249.9,
           "min": 1099.9,
-          "samples": 4,
+          "samples": 6,
           "stores": [
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 4699.6
+          "sum": 7049.4
         }
       },
       "ean": "821844152379",
       "first_seen": "2026-10-04T13:09:48.985215Z",
       "gtin14": "00821844152379",
-      "last_seen": "2026-12-26T12:54:59.412361Z",
+      "last_seen": "2026-12-26T21:45:22.552621Z",
       "mpn": "D6VB3EA#AB9",
       "title": "Portátil Gaming HP HyperX OMEN 15 — Ryzen 5 240 + RTX 5050 8GB | 16GB DDR5 | 512GB SSD | 15.3\" 2K 165Hz | Sem Sistema Operativo",
       "url": null
@@ -5954,32 +5599,30 @@
           "last": 1299.99,
           "max": 1299.99,
           "min": 1299.99,
-          "samples": 3,
+          "samples": 1,
           "stores": [
-            "Darty",
-            "FNAC",
-            "Radio Popular"
+            "FNAC"
           ],
-          "sum": 3899.97
+          "sum": 1299.99
         },
         "2026-12-26": {
           "avg": 1299.99,
           "last": 1299.99,
           "max": 1299.99,
           "min": 1299.99,
-          "samples": 6,
+          "samples": 8,
           "stores": [
             "Darty",
             "FNAC",
             "Radio Popular"
           ],
-          "sum": 7799.94
+          "sum": 10399.92
         }
       },
       "ean": "0821844154908",
       "first_seen": "2026-09-15T00:27:59.164893Z",
       "gtin14": "00821844154908",
-      "last_seen": "2026-12-26T12:54:59.467374Z",
+      "last_seen": "2026-12-26T21:45:22.599932Z",
       "mpn": null,
       "title": "Computador Portátil Gaming HyperX OMEN 15-ga0005npx | 15'' | GeForce RTX™ 5050 | Intel® Core™ i5-14450HX | 16GB | 1TB SSD",
       "url": null
@@ -6009,39 +5652,26 @@
           ],
           "sum": 4074.0
         },
-        "2026-12-25": {
-          "avg": 625.97,
-          "last": 679.0,
-          "max": 679.0,
-          "min": 549.0,
-          "samples": 3,
-          "stores": [
-            "Globaldata",
-            "Tek4life",
-            "UPTECHBOX"
-          ],
-          "sum": 1877.9
-        },
         "2026-12-26": {
           "avg": 625.97,
-          "last": 679.0,
+          "last": 549.0,
           "max": 679.0,
           "min": 549.0,
-          "samples": 6,
+          "samples": 9,
           "stores": [
             "Globaldata",
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 3755.8
+          "sum": 5633.7
         }
       },
-      "ean": "821844210772",
+      "ean": "0821844210772",
       "first_seen": "2026-11-04T14:13:03.381891Z",
       "gtin14": "00821844210772",
-      "last_seen": "2026-12-26T12:54:59.384759Z",
+      "last_seen": "2026-12-26T21:45:22.582464Z",
       "mpn": "D73PWEAAB9",
-      "title": "Portátil HP OmniBook 3 16 — Ryzen 5 40 | 16GB LPDDR5 | 512GB SSD | 16\" FHD+ 16:10 | Numpad | Sem OS - Com Carregador USB-C 65W",
+      "title": "Portátil HP OmniBook 3 16-by0004npx 16\" R5 40 16GB DDR5 512GB Radeon 610M FHD+ (sem carregador)",
       "url": null
     },
     "ean:00821844324851": {
@@ -6080,33 +5710,22 @@
           ],
           "sum": 1498.0
         },
-        "2026-12-25": {
-          "avg": 749.9,
-          "last": 749.9,
-          "max": 749.9,
-          "min": 749.9,
-          "samples": 1,
-          "stores": [
-            "Tek4life"
-          ],
-          "sum": 749.9
-        },
         "2026-12-26": {
           "avg": 749.9,
           "last": 749.9,
           "max": 749.9,
           "min": 749.9,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Tek4life"
           ],
-          "sum": 1499.8
+          "sum": 2249.7
         }
       },
       "ean": "0821844324851",
       "first_seen": "2026-11-12T23:34:38.622444Z",
       "gtin14": "00821844324851",
-      "last_seen": "2026-12-26T12:54:59.271550Z",
+      "last_seen": "2026-12-26T21:45:22.457096Z",
       "mpn": "D7LX6EA#AB9",
       "title": "Portátil HP OmniBook 3 AI 14-ht0000npx 14\" i7-255U 16GB/1TB Prateado s/ Sistema Operativo",
       "url": null
@@ -6216,35 +5835,23 @@
           ],
           "sum": 1179.9
         },
-        "2026-12-25": {
-          "avg": 1179.45,
-          "last": 1179.0,
-          "max": 1179.9,
-          "min": 1179.0,
-          "samples": 2,
-          "stores": [
-            "Globaldata",
-            "Tek4life"
-          ],
-          "sum": 2358.9
-        },
         "2026-12-26": {
           "avg": 1179.45,
           "last": 1179.0,
           "max": 1179.9,
           "min": 1179.0,
-          "samples": 4,
+          "samples": 6,
           "stores": [
             "Globaldata",
             "Tek4life"
           ],
-          "sum": 4717.8
+          "sum": 7076.7
         }
       },
       "ean": "0821844582749",
       "first_seen": "2026-11-04T14:13:03.380588Z",
       "gtin14": "00821844582749",
-      "last_seen": "2026-12-26T12:54:59.444407Z",
+      "last_seen": "2026-12-26T21:45:22.566737Z",
       "mpn": "D92E7EAAB9",
       "title": "Portátil HP OmniBook 3 16-bu0007np 16\" Ultra 9 285U 24GB DDR5 1TB Intel Arc 140T FHD+ (sem carregador)",
       "url": null
@@ -6257,30 +5864,29 @@
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 2,
+          "samples": 1,
           "stores": [
-            "Darty",
             "FNAC"
           ],
-          "sum": 1799.98
+          "sum": 899.99
         },
         "2026-12-26": {
           "avg": 899.99,
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Darty",
             "FNAC"
           ],
-          "sum": 3599.96
+          "sum": 4499.95
         }
       },
       "ean": "0826581281177",
       "first_seen": "2026-12-25T22:49:55.127652Z",
       "gtin14": "00826581281177",
-      "last_seen": "2026-12-26T12:54:59.371701Z",
+      "last_seen": "2026-12-26T21:45:22.468066Z",
       "mpn": null,
       "title": "Computador Portátil HP AI 15-fd2004npx | 15,6'' | Intel® Core™ Ultra 5 225U | 24GB | 512GB SSD | Free DOS",
       "url": null
@@ -6327,30 +5933,29 @@
           "last": 999.99,
           "max": 999.99,
           "min": 999.99,
-          "samples": 2,
+          "samples": 1,
           "stores": [
-            "Darty",
             "FNAC"
           ],
-          "sum": 1999.98
+          "sum": 999.99
         },
         "2026-12-26": {
           "avg": 999.99,
           "last": 999.99,
           "max": 999.99,
           "min": 999.99,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Darty",
             "FNAC"
           ],
-          "sum": 3999.96
+          "sum": 4999.95
         }
       },
       "ean": "0826581362135",
       "first_seen": "2026-12-25T22:49:55.138915Z",
       "gtin14": "00826581362135",
-      "last_seen": "2026-12-26T12:54:59.387521Z",
+      "last_seen": "2026-12-26T21:45:22.479398Z",
       "mpn": null,
       "title": "Computador Portátil HP OmniBook X Flip 2-in-1 Next Gen AI 14-fk0000npx | 14\" | AMD Ryzen™ AI 5 340 | 16GB | 512GB SSD",
       "url": null
@@ -6425,33 +6030,22 @@
           ],
           "sum": 999.9
         },
-        "2026-12-25": {
-          "avg": 799.9,
-          "last": 799.9,
-          "max": 799.9,
-          "min": 799.9,
-          "samples": 1,
-          "stores": [
-            "Tek4life"
-          ],
-          "sum": 799.9
-        },
         "2026-12-26": {
           "avg": 799.9,
           "last": 799.9,
           "max": 799.9,
           "min": 799.9,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Tek4life"
           ],
-          "sum": 1599.8
+          "sum": 2399.7
         }
       },
       "ean": "0828143105389",
       "first_seen": "2026-12-20T04:38:47.980543Z",
       "gtin14": "00828143105389",
-      "last_seen": "2026-12-26T12:54:59.264646Z",
+      "last_seen": "2026-12-26T21:45:22.455931Z",
       "mpn": "83KA00FKPG",
       "title": "Portátil Lenovo IdeaPad Slim 3 15AHP10-389 15.3\" Ryzen 7 155 16GB/512GB Cinzento s/ Sistema Operativo",
       "url": null
@@ -6571,12 +6165,23 @@
             "Auchan"
           ],
           "sum": 449.99
+        },
+        "2026-12-26": {
+          "avg": 449.99,
+          "last": 449.99,
+          "max": 449.99,
+          "min": 449.99,
+          "samples": 1,
+          "stores": [
+            "Auchan"
+          ],
+          "sum": 449.99
         }
       },
       "ean": "828143115173",
       "first_seen": "2026-12-23T23:09:05.134051Z",
       "gtin14": "00828143115173",
-      "last_seen": "2026-12-24T05:45:33.485521Z",
+      "last_seen": "2026-12-26T21:45:22.555481Z",
       "mpn": null,
       "title": "PORTÁTIL LENOVO 15AMN8-173 15.6 R3/8/256GB",
       "url": null
@@ -6584,33 +6189,22 @@
     "ean:00828143145088": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 1589.9,
-          "last": 1589.9,
-          "max": 1589.9,
-          "min": 1589.9,
-          "samples": 1,
-          "stores": [
-            "Tek4life"
-          ],
-          "sum": 1589.9
-        },
         "2026-12-26": {
           "avg": 1589.9,
           "last": 1589.9,
           "max": 1589.9,
           "min": 1589.9,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Tek4life"
           ],
-          "sum": 3179.8
+          "sum": 4769.7
         }
       },
       "ean": "0828143145088",
-      "first_seen": "2026-12-25T22:49:55.078119Z",
+      "first_seen": "2026-12-26T05:31:41.041865Z",
       "gtin14": "00828143145088",
-      "last_seen": "2026-12-26T12:54:59.326252Z",
+      "last_seen": "2026-12-26T21:45:22.465617Z",
       "mpn": "83JR00DHPG",
       "title": "Portátil Lenovo Yoga 7 2 em 1 14AKP10-088 14\" R7-345 AI 16GB/512GB Windows 11 Bege",
       "url": null
@@ -6618,33 +6212,22 @@
     "ean:00828143200336": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 399.99,
-          "last": 399.99,
-          "max": 399.99,
-          "min": 399.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 399.99
-        },
         "2026-12-26": {
           "avg": 399.99,
           "last": 399.99,
           "max": 399.99,
           "min": 399.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 799.98
+          "sum": 1199.97
         }
       },
       "ean": "828143200336",
-      "first_seen": "2026-12-25T22:49:55.137040Z",
+      "first_seen": "2026-12-26T05:31:41.132545Z",
       "gtin14": "00828143200336",
-      "last_seen": "2026-12-26T12:54:59.376641Z",
+      "last_seen": "2026-12-26T21:45:22.524897Z",
       "mpn": null,
       "title": "PORTÁTIL LENOVO 15IAN8-336 15.6/N100/8/128GB",
       "url": null
@@ -6760,13 +6343,24 @@
           "last": 499.99,
           "max": 499.99,
           "min": 499.99,
-          "samples": 2,
+          "samples": 1,
           "stores": [
             "Auchan"
           ],
-          "sum": 999.98
+          "sum": 499.99
         },
         "2026-12-25": {
+          "avg": 499.99,
+          "last": 499.99,
+          "max": 499.99,
+          "min": 499.99,
+          "samples": 1,
+          "stores": [
+            "Auchan"
+          ],
+          "sum": 499.99
+        },
+        "2026-12-26": {
           "avg": 499.99,
           "last": 499.99,
           "max": 499.99,
@@ -6779,9 +6373,9 @@
         }
       },
       "ean": "881767249112",
-      "first_seen": "2026-12-24T05:45:33.501057Z",
+      "first_seen": "2026-12-24T13:43:58.221258Z",
       "gtin14": "00881767249112",
-      "last_seen": "2026-12-25T05:31:54.738919Z",
+      "last_seen": "2026-12-26T21:45:22.564757Z",
       "mpn": null,
       "title": "PORTÁTIL HP 14-HY0018NPX (14\" AMD ATHLON RAM: 4GB 128GB)",
       "url": null
@@ -6812,33 +6406,22 @@
     "ean:00881767249143": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 649.99,
-          "last": 649.99,
-          "max": 649.99,
-          "min": 649.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 649.99
-        },
         "2026-12-26": {
           "avg": 649.99,
           "last": 649.99,
           "max": 649.99,
           "min": 649.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 1299.98
+          "sum": 1949.97
         }
       },
       "ean": "881767249143",
-      "first_seen": "2026-12-25T22:49:55.193660Z",
+      "first_seen": "2026-12-26T05:31:41.181163Z",
       "gtin14": "00881767249143",
-      "last_seen": "2026-12-26T12:54:59.434721Z",
+      "last_seen": "2026-12-26T21:45:22.558229Z",
       "mpn": null,
       "title": "PORTÁTIL HP 13237256 HY0024NP 14 R3/8/256GB",
       "url": null
@@ -6846,33 +6429,22 @@
     "ean:00881767251764": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 999.99,
-          "last": 999.99,
-          "max": 999.99,
-          "min": 999.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 999.99
-        },
         "2026-12-26": {
           "avg": 999.99,
           "last": 999.99,
           "max": 999.99,
           "min": 999.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 1999.98
+          "sum": 2999.97
         }
       },
       "ean": "881767251764",
-      "first_seen": "2026-12-25T22:49:55.101790Z",
+      "first_seen": "2026-12-26T05:31:41.093749Z",
       "gtin14": "00881767251764",
-      "last_seen": "2026-12-26T12:54:59.345916Z",
+      "last_seen": "2026-12-26T21:45:22.500161Z",
       "mpn": null,
       "title": "PORTÁTIL HP 16-BY0032NPX 1(6\" AMD R7 RAM:24GB 512GB AMD RADEONT 680M)",
       "url": null
@@ -6885,30 +6457,29 @@
           "last": 799.99,
           "max": 799.99,
           "min": 799.99,
-          "samples": 2,
+          "samples": 1,
           "stores": [
-            "Darty",
             "FNAC"
           ],
-          "sum": 1599.98
+          "sum": 799.99
         },
         "2026-12-26": {
           "avg": 799.99,
           "last": 799.99,
           "max": 799.99,
           "min": 799.99,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Darty",
             "FNAC"
           ],
-          "sum": 3199.96
+          "sum": 3999.95
         }
       },
       "ean": "0881767261381",
-      "first_seen": "2026-12-25T22:49:55.097491Z",
+      "first_seen": "2026-12-25T22:49:55.196423Z",
       "gtin14": "00881767261381",
-      "last_seen": "2026-12-26T12:54:59.437733Z",
+      "last_seen": "2026-12-26T21:45:22.515473Z",
       "mpn": null,
       "title": "Computador Portátil HP OmniBook 3 AI 14-ht0006npx | 14\" | Intel® Core™ 5 315 | 12GB | 512GB SSD",
       "url": null
@@ -6998,33 +6569,32 @@
           "sum": 999.99
         },
         "2026-12-25": {
-          "avg": 1199.99,
-          "last": 999.99,
+          "avg": 1399.99,
+          "last": 1399.99,
           "max": 1399.99,
-          "min": 999.99,
-          "samples": 2,
+          "min": 1399.99,
+          "samples": 1,
           "stores": [
-            "Auchan",
             "Darty"
           ],
-          "sum": 2399.98
+          "sum": 1399.99
         },
         "2026-12-26": {
           "avg": 999.99,
           "last": 999.99,
           "max": 999.99,
           "min": 999.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 1999.98
+          "sum": 2999.97
         }
       },
       "ean": "881767371264",
       "first_seen": "2026-12-06T06:57:50.374017Z",
       "gtin14": "00881767371264",
-      "last_seen": "2026-12-26T12:54:59.422326Z",
+      "last_seen": "2026-12-26T21:45:22.553790Z",
       "mpn": null,
       "title": "PORTÁTIL HP 16-BY0010NPX 16\"/R7/24/1TB",
       "url": null
@@ -7070,29 +6640,28 @@
           "last": 1199.99,
           "max": 1199.99,
           "min": 1199.99,
-          "samples": 2,
+          "samples": 1,
           "stores": [
-            "Auchan",
             "Darty"
           ],
-          "sum": 2399.98
+          "sum": 1199.99
         },
         "2026-12-26": {
-          "avg": 1024.99,
+          "avg": 966.66,
           "last": 849.99,
           "max": 1199.99,
           "min": 849.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 2049.98
+          "sum": 2899.97
         }
       },
       "ean": "881767371486",
       "first_seen": "2026-12-06T20:21:28.415503Z",
       "gtin14": "00881767371486",
-      "last_seen": "2026-12-26T12:54:59.293407Z",
+      "last_seen": "2026-12-26T21:45:22.539215Z",
       "mpn": null,
       "title": "PORTÁTIL HP 14-HT0005NPX 14 U5/24GB/512GB",
       "url": null
@@ -7116,13 +6685,24 @@
           "last": 1199.99,
           "max": 1199.99,
           "min": 1199.99,
-          "samples": 2,
+          "samples": 1,
           "stores": [
             "Auchan"
           ],
-          "sum": 2399.98
+          "sum": 1199.99
         },
         "2026-12-25": {
+          "avg": 1199.99,
+          "last": 1199.99,
+          "max": 1199.99,
+          "min": 1199.99,
+          "samples": 1,
+          "stores": [
+            "Auchan"
+          ],
+          "sum": 1199.99
+        },
+        "2026-12-26": {
           "avg": 1199.99,
           "last": 1199.99,
           "max": 1199.99,
@@ -7137,7 +6717,7 @@
       "ean": "881767371493",
       "first_seen": "2026-11-03T14:03:04.989151Z",
       "gtin14": "00881767371493",
-      "last_seen": "2026-12-25T05:31:54.740516Z",
+      "last_seen": "2026-12-26T21:45:22.565980Z",
       "mpn": null,
       "title": "PORTÁTIL NB HP OMNIBOOK3 14-HY0012NPX",
       "url": null
@@ -7214,33 +6794,22 @@
     "ean:00885981632781": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 849.9,
-          "last": 849.9,
-          "max": 849.9,
-          "min": 849.9,
-          "samples": 1,
-          "stores": [
-            "Tek4life"
-          ],
-          "sum": 849.9
-        },
         "2026-12-26": {
           "avg": 849.9,
           "last": 849.9,
           "max": 849.9,
           "min": 849.9,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Tek4life"
           ],
-          "sum": 1699.8
+          "sum": 2549.7
         }
       },
       "ean": "0885981632781",
-      "first_seen": "2026-12-25T22:49:55.044793Z",
+      "first_seen": "2026-12-26T05:31:41.184922Z",
       "gtin14": "00885981632781",
-      "last_seen": "2026-12-26T12:54:59.284024Z",
+      "last_seen": "2026-12-26T21:45:22.461297Z",
       "mpn": "E6HG3EA#AB9",
       "title": "Portátil HP OmniBook 3 AI 14-hy0026npx 14\" R7 12GB/512GB Prateado s/ Sistema Operativo",
       "url": null
@@ -7248,33 +6817,22 @@
     "ean:00885981632798": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 1299.9,
-          "last": 1299.9,
-          "max": 1299.9,
-          "min": 1299.9,
-          "samples": 1,
-          "stores": [
-            "Tek4life"
-          ],
-          "sum": 1299.9
-        },
         "2026-12-26": {
           "avg": 1299.9,
           "last": 1299.9,
           "max": 1299.9,
           "min": 1299.9,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Tek4life"
           ],
-          "sum": 2599.8
+          "sum": 3899.7
         }
       },
       "ean": "0885981632798",
-      "first_seen": "2026-12-25T22:49:55.045564Z",
+      "first_seen": "2026-12-26T05:31:41.024109Z",
       "gtin14": "00885981632798",
-      "last_seen": "2026-12-26T12:54:59.284799Z",
+      "last_seen": "2026-12-26T21:45:22.511618Z",
       "mpn": "E6HG4EA#AB9",
       "title": "Portátil HP Omnibook 3 16-bu0030npx 16\" Ultra 9-285U 24GB/512GB Prateado s/ Sistema Operativo",
       "url": null
@@ -7282,35 +6840,23 @@
     "ean:00885981632804": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 749.45,
-          "last": 749.0,
-          "max": 749.9,
-          "min": 749.0,
-          "samples": 2,
-          "stores": [
-            "Globaldata",
-            "Tek4life"
-          ],
-          "sum": 1498.9
-        },
         "2026-12-26": {
           "avg": 749.45,
           "last": 749.0,
           "max": 749.9,
           "min": 749.0,
-          "samples": 4,
+          "samples": 6,
           "stores": [
             "Globaldata",
             "Tek4life"
           ],
-          "sum": 2997.8
+          "sum": 4496.7
         }
       },
       "ean": "0885981632804",
-      "first_seen": "2026-12-25T22:49:55.044510Z",
+      "first_seen": "2026-12-26T05:31:41.032040Z",
       "gtin14": "00885981632804",
-      "last_seen": "2026-12-26T12:54:59.286367Z",
+      "last_seen": "2026-12-26T21:45:22.462160Z",
       "mpn": "E6HG6EAAB9",
       "title": "Portátil HP OmniBook 3 16-bu0053npx 16\" Ultra 5 225U 12GB DDR5 512GB Intel Graphics 2K (sem carregador)",
       "url": null
@@ -7318,33 +6864,22 @@
     "ean:00885981635973": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 949.9,
-          "last": 949.9,
-          "max": 949.9,
-          "min": 949.9,
-          "samples": 1,
-          "stores": [
-            "Tek4life"
-          ],
-          "sum": 949.9
-        },
         "2026-12-26": {
           "avg": 949.9,
           "last": 949.9,
           "max": 949.9,
           "min": 949.9,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Tek4life"
           ],
-          "sum": 1899.8
+          "sum": 2849.7
         }
       },
       "ean": "0885981635973",
-      "first_seen": "2026-12-25T22:49:55.040778Z",
+      "first_seen": "2026-12-26T05:31:41.176431Z",
       "gtin14": "00885981635973",
-      "last_seen": "2026-12-26T12:54:59.279295Z",
+      "last_seen": "2026-12-26T21:45:22.460721Z",
       "mpn": "E6HQ9EA#AB9",
       "title": "Portátil HP Omnibook 3 16-bu0054npx 16\" Ultra 7-255U 16GB/512GB Prateado s/ Sistema Operativo",
       "url": null
@@ -7737,33 +7272,22 @@
     "ean:04711387410080": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 849.98,
-          "last": 849.98,
-          "max": 849.98,
-          "min": 849.98,
-          "samples": 1,
-          "stores": [
-            "Darty"
-          ],
-          "sum": 849.98
-        },
         "2026-12-26": {
           "avg": 849.98,
           "last": 849.98,
           "max": 849.98,
           "min": 849.98,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Darty"
           ],
-          "sum": 1699.96
+          "sum": 2549.94
         }
       },
       "ean": "4711387410080",
       "first_seen": "2026-09-15T06:25:35.589419Z",
       "gtin14": "04711387410080",
-      "last_seen": "2026-12-26T12:54:59.480115Z",
+      "last_seen": "2026-12-26T21:45:22.607402Z",
       "mpn": null,
       "title": "Computador Portátil Asus VivoBook M1505YA-R77AOHDPB2 | OLED 15,6'' | Ryzen™ 7 7730U | 16GB | 512GB SSD",
       "url": null
@@ -7782,33 +7306,22 @@
           ],
           "sum": 5399.94
         },
-        "2026-12-25": {
-          "avg": 899.99,
-          "last": 899.99,
-          "max": 899.99,
-          "min": 899.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 899.99
-        },
         "2026-12-26": {
           "avg": 899.99,
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 1799.98
+          "sum": 2699.97
         }
       },
       "ean": "4711387410097",
       "first_seen": "2026-12-19T11:52:52.915924Z",
       "gtin14": "04711387410097",
-      "last_seen": "2026-12-26T12:54:59.309981Z",
+      "last_seen": "2026-12-26T21:45:22.563694Z",
       "mpn": null,
       "title": "Portátil Asus VivoBook 15 Indie Black M1505YA — Ryzen 7 7730U | OLED 2.8K 120Hz | 16GB | Win 11",
       "url": null
@@ -7918,33 +7431,22 @@
           ],
           "sum": 2249.97
         },
-        "2026-12-25": {
-          "avg": 749.99,
-          "last": 749.99,
-          "max": 749.99,
-          "min": 749.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 749.99
-        },
         "2026-12-26": {
           "avg": 749.99,
           "last": 749.99,
           "max": 749.99,
           "min": 749.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 1499.98
+          "sum": 2249.97
         }
       },
       "ean": "4711387631041",
       "first_seen": "2026-12-19T11:52:52.917459Z",
       "gtin14": "04711387631041",
-      "last_seen": "2026-12-26T12:54:59.316527Z",
+      "last_seen": "2026-12-26T21:45:22.565663Z",
       "mpn": null,
       "title": "Portátil Asus VivoBook 16 Indie Black — Core i5-1335U | 16GB DDR4 | 1TB SSD | 16\" IPS WUXGA | Win 11 Home",
       "url": null
@@ -8397,17 +7899,6 @@
           ],
           "sum": 3899.7
         },
-        "2026-12-06": {
-          "avg": 1299.0,
-          "last": 1299.0,
-          "max": 1299.0,
-          "min": 1299.0,
-          "samples": 1,
-          "stores": [
-            "Globaldata"
-          ],
-          "sum": 1299.0
-        },
         "2026-12-20": {
           "avg": 1299.0,
           "last": 1299.0,
@@ -8420,37 +7911,36 @@
           "sum": 1299.0
         },
         "2026-12-25": {
-          "avg": 1237.22,
+          "avg": 1224.49,
           "last": 1149.99,
+          "max": 1299.0,
+          "min": 1149.99,
+          "samples": 2,
+          "stores": [
+            "FNAC",
+            "Globaldata"
+          ],
+          "sum": 2448.99
+        },
+        "2026-12-26": {
+          "avg": 1233.18,
+          "last": 1349.9,
           "max": 1349.9,
           "min": 1149.99,
-          "samples": 4,
+          "samples": 9,
           "stores": [
             "Clickfiel",
             "Darty",
             "FNAC",
             "Globaldata"
           ],
-          "sum": 4948.88
-        },
-        "2026-12-26": {
-          "avg": 1216.63,
-          "last": 1349.9,
-          "max": 1349.9,
-          "min": 1149.99,
-          "samples": 6,
-          "stores": [
-            "Clickfiel",
-            "Darty",
-            "FNAC"
-          ],
-          "sum": 7299.76
+          "sum": 11098.65
         }
       },
       "ean": "4711387864982",
       "first_seen": "2026-09-14T18:21:53.749694Z",
       "gtin14": "04711387864982",
-      "last_seen": "2026-12-26T12:54:59.402109Z",
+      "last_seen": "2026-12-26T21:45:22.542295Z",
       "mpn": "UX3407QA-X1PAOHDGB",
       "title": "Portátil Asus VivoBook A14 OLED UX3407QA 14“ WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 32GB | 512GB | Adreno | W11",
       "url": null
@@ -8670,33 +8160,22 @@
           ],
           "sum": 699.99
         },
-        "2026-12-25": {
-          "avg": 729.99,
-          "last": 729.99,
-          "max": 729.99,
-          "min": 729.99,
-          "samples": 1,
-          "stores": [
-            "Darty"
-          ],
-          "sum": 729.99
-        },
         "2026-12-26": {
           "avg": 729.99,
           "last": 729.99,
           "max": 729.99,
           "min": 729.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Darty"
           ],
-          "sum": 1459.98
+          "sum": 2189.97
         }
       },
       "ean": "4711387955871",
       "first_seen": "2026-09-13T21:09:37.677804Z",
       "gtin14": "04711387955871",
-      "last_seen": "2026-12-26T12:54:59.329313Z",
+      "last_seen": "2026-12-26T21:45:22.490627Z",
       "mpn": null,
       "title": "Computador Portátil Asus Vivobook 16 F1607QA-X1ALHDAB1 Copilot+ | 16\" | Snapdragon® X1-26-100 | 16GB | 1TB SSD",
       "url": null
@@ -8784,36 +8263,35 @@
       "confidence": "EXATO",
       "days": {
         "2026-12-25": {
-          "avg": 849.95,
+          "avg": 899.9,
           "last": 899.9,
           "max": 899.9,
-          "min": 799.99,
-          "samples": 2,
+          "min": 899.9,
+          "samples": 1,
           "stores": [
-            "Novo Atalho",
-            "UPTECHBOX"
+            "Novo Atalho"
           ],
-          "sum": 1699.89
+          "sum": 899.9
         },
         "2026-12-26": {
-          "avg": 849.95,
-          "last": 899.9,
+          "avg": 839.95,
+          "last": 799.99,
           "max": 899.9,
           "min": 799.99,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Novo Atalho",
             "UPTECHBOX"
           ],
-          "sum": 3399.78
+          "sum": 4199.77
         }
       },
       "ean": "4711387978917",
-      "first_seen": "2026-12-25T22:49:55.070753Z",
+      "first_seen": "2026-12-25T22:49:55.166406Z",
       "gtin14": "04711387978917",
-      "last_seen": "2026-12-26T12:54:59.408158Z",
+      "last_seen": "2026-12-26T21:45:22.528043Z",
       "mpn": "90NB10Q1-M00MK0",
-      "title": "Portátil Asus VivoBook 15 OLED M1505YA-R77BOHDPS1 15.6\" R7 16GB SSD 1TB AMD Radeon Graphics Preto",
+      "title": "Portátil Asus VivoBook 15 OLED M1505YA — Ryzen 7 7730U | OLED FHD 100% DCI-P3 | 16GB | Sem OS",
       "url": null
     },
     "ean:04711387994054": {
@@ -9194,33 +8672,22 @@
     "ean:04711474912602": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 1179.99,
-          "last": 1179.99,
-          "max": 1179.99,
-          "min": 1179.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 1179.99
-        },
         "2026-12-26": {
           "avg": 1179.99,
           "last": 1179.99,
           "max": 1179.99,
           "min": 1179.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 2359.98
+          "sum": 3539.97
         }
       },
       "ean": "4711474912602",
-      "first_seen": "2026-12-25T22:49:55.057225Z",
+      "first_seen": "2026-12-26T05:31:41.044333Z",
       "gtin14": "04711474912602",
-      "last_seen": "2026-12-26T12:54:59.297422Z",
+      "last_seen": "2026-12-26T21:45:22.465911Z",
       "mpn": null,
       "title": "PORTÁTIL GAMING ACER NITRO V 16 AI (16\" AMD RYZEN 7 RAM: 16GB 1TB SSD RTX 5050)",
       "url": null
@@ -9239,33 +8706,22 @@
           ],
           "sum": 3297.0
         },
-        "2026-12-25": {
-          "avg": 1199.99,
-          "last": 1199.99,
-          "max": 1199.99,
-          "min": 1199.99,
-          "samples": 1,
-          "stores": [
-            "Darty"
-          ],
-          "sum": 1199.99
-        },
         "2026-12-26": {
           "avg": 1199.99,
           "last": 1199.99,
           "max": 1199.99,
           "min": 1199.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Darty"
           ],
-          "sum": 2399.98
+          "sum": 3599.97
         }
       },
       "ean": "4711474912886",
       "first_seen": "2026-11-20T00:34:22.186934Z",
       "gtin14": "04711474912886",
-      "last_seen": "2026-12-26T12:54:59.441487Z",
+      "last_seen": "2026-12-26T21:45:22.581205Z",
       "mpn": null,
       "title": "Computador Portátil Gaming Acer Nitro V 16 AI ANV16-42-R0E8 | 16'' | GeForce RTX 5050 | AMD Ryzen™ 7 260 | 16GB | 512GB SSD + Controlador",
       "url": null
@@ -9295,33 +8751,22 @@
           ],
           "sum": 1238.0
         },
-        "2026-12-25": {
-          "avg": 659.99,
-          "last": 659.99,
-          "max": 659.99,
-          "min": 659.99,
-          "samples": 1,
-          "stores": [
-            "Darty"
-          ],
-          "sum": 659.99
-        },
         "2026-12-26": {
           "avg": 659.99,
           "last": 659.99,
           "max": 659.99,
           "min": 659.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Darty"
           ],
-          "sum": 1319.98
+          "sum": 1979.97
         }
       },
       "ean": "4711474953940",
       "first_seen": "2026-11-11T17:30:46.051297Z",
       "gtin14": "04711474953940",
-      "last_seen": "2026-12-26T12:54:59.482214Z",
+      "last_seen": "2026-12-26T21:45:22.609201Z",
       "mpn": null,
       "title": "Computador Portátil Acer Aspire Lite 15 AL15-54P-54RB | 15,6'' |  Intel® Core™ Ultra 5 115U | 16GB | 512GB SSD",
       "url": null
@@ -9384,33 +8829,22 @@
           ],
           "sum": 822.0
         },
-        "2026-12-25": {
-          "avg": 759.99,
-          "last": 759.99,
-          "max": 759.99,
-          "min": 759.99,
-          "samples": 1,
-          "stores": [
-            "Darty"
-          ],
-          "sum": 759.99
-        },
         "2026-12-26": {
           "avg": 759.99,
           "last": 759.99,
           "max": 759.99,
           "min": 759.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Darty"
           ],
-          "sum": 1519.98
+          "sum": 2279.97
         }
       },
       "ean": "4711474953988",
       "first_seen": "2026-11-25T07:59:12.811064Z",
       "gtin14": "04711474953988",
-      "last_seen": "2026-12-26T12:54:59.473500Z",
+      "last_seen": "2026-12-26T21:45:22.601417Z",
       "mpn": null,
       "title": "Computador Portátil Acer Aspire Lite 15 AL15-54P-7311 | 15,6'' | Intel Core™ Ultra 7 155U | 16GB | 512GB SSD",
       "url": null
@@ -9713,33 +9147,22 @@
           ],
           "sum": 8999.94
         },
-        "2026-12-25": {
-          "avg": 1499.99,
-          "last": 1499.99,
-          "max": 1499.99,
-          "min": 1499.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 1499.99
-        },
         "2026-12-26": {
           "avg": 1499.99,
           "last": 1499.99,
           "max": 1499.99,
           "min": 1499.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 2999.98
+          "sum": 4499.97
         }
       },
       "ean": "4711636047227",
       "first_seen": "2026-12-19T11:52:52.917853Z",
       "gtin14": "04711636047227",
-      "last_seen": "2026-12-26T12:54:59.324492Z",
+      "last_seen": "2026-12-26T21:45:22.567367Z",
       "mpn": null,
       "title": "Portátil Gaming Asus TUF F16 FX608JH — Core i5-13450HX + RTX 5050 8GB | 16GB DDR5 | WUXGA 165Hz | Sem OS",
       "url": null
@@ -9815,33 +9238,22 @@
           ],
           "sum": 3299.94
         },
-        "2026-12-25": {
-          "avg": 549.99,
-          "last": 549.99,
-          "max": 549.99,
-          "min": 549.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 549.99
-        },
         "2026-12-26": {
           "avg": 549.99,
           "last": 549.99,
           "max": 549.99,
           "min": 549.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 1099.98
+          "sum": 1649.97
         }
       },
       "ean": "4711636060448",
       "first_seen": "2026-09-10T17:49:40.850691Z",
       "gtin14": "04711636060448",
-      "last_seen": "2026-12-26T12:54:59.340118Z",
+      "last_seen": "2026-12-26T21:45:22.569082Z",
       "mpn": "90NB0ZR2-M034U0",
       "title": "Portátil Asus VivoBook Go 15 E1504FA — Ryzen 5 7520U | 16GB LPDDR5 | 512GB SSD | 15.6\" FHD | Sem OS",
       "url": null
@@ -9984,33 +9396,22 @@
           ],
           "sum": 2849.97
         },
-        "2026-12-25": {
-          "avg": 949.99,
-          "last": 949.99,
-          "max": 949.99,
-          "min": 949.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 949.99
-        },
         "2026-12-26": {
           "avg": 949.99,
           "last": 949.99,
           "max": 949.99,
           "min": 949.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 1899.98
+          "sum": 2849.97
         }
       },
       "ean": "4711636123570",
       "first_seen": "2026-10-03T15:09:05.599332Z",
       "gtin14": "04711636123570",
-      "last_seen": "2026-12-26T12:54:59.364566Z",
+      "last_seen": "2026-12-26T21:45:22.573235Z",
       "mpn": "90NX0801-M05Y40",
       "title": "Portátil Asus ExpertBook B1 - Intel Core 5 120U | 16GB DDR5 | 512GB SSD | 15.6\" FHD | Windows 11 Pro",
       "url": null
@@ -10276,33 +9677,22 @@
           ],
           "sum": 8999.94
         },
-        "2026-12-25": {
-          "avg": 1499.99,
-          "last": 1499.99,
-          "max": 1499.99,
-          "min": 1499.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 1499.99
-        },
         "2026-12-26": {
           "avg": 1499.99,
           "last": 1499.99,
           "max": 1499.99,
           "min": 1499.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 2999.98
+          "sum": 4499.97
         }
       },
       "ean": "4711636154796",
       "first_seen": "2026-10-01T08:39:56.320556Z",
       "gtin14": "04711636154796",
-      "last_seen": "2026-12-26T12:54:59.432962Z",
+      "last_seen": "2026-12-26T21:45:22.560090Z",
       "mpn": "FA608UH-R72B55CS2",
       "title": "Portátil Gaming Asus TUF A16 FA608UH — Ryzen 7 260 + RTX 5050 8GB | 32GB DDR5 | WUXGA 165Hz | Sem OS",
       "url": null
@@ -10480,33 +9870,22 @@
           ],
           "sum": 999.99
         },
-        "2026-12-25": {
-          "avg": 999.99,
-          "last": 999.99,
-          "max": 999.99,
-          "min": 999.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 999.99
-        },
         "2026-12-26": {
           "avg": 999.99,
           "last": 999.99,
           "max": 999.99,
           "min": 999.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 1999.98
+          "sum": 2999.97
         }
       },
       "ean": "4711636239424",
       "first_seen": "2026-09-27T18:21:16.399551Z",
       "gtin14": "04711636239424",
-      "last_seen": "2026-12-26T12:54:59.259460Z",
+      "last_seen": "2026-12-26T21:45:22.481520Z",
       "mpn": "M1607KA-A72BLHDAB1",
       "title": "Portátil Asus VivoBook 16 M1607KA — Ryzen AI 7 350 | 16GB DDR5 | 1TB SSD | 16\" IPS WUXGA | Win 11 Home",
       "url": null
@@ -10910,33 +10289,22 @@
     "ean:04711636385770": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 899.99,
-          "last": 899.99,
-          "max": 899.99,
-          "min": 899.99,
-          "samples": 1,
-          "stores": [
-            "Darty"
-          ],
-          "sum": 899.99
-        },
         "2026-12-26": {
           "avg": 899.99,
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Darty"
           ],
-          "sum": 1799.98
+          "sum": 2699.97
         }
       },
       "ean": "4711636385770",
-      "first_seen": "2026-12-25T22:49:55.075263Z",
+      "first_seen": "2026-12-26T05:31:41.062724Z",
       "gtin14": "04711636385770",
-      "last_seen": "2026-12-26T12:54:59.359880Z",
+      "last_seen": "2026-12-26T21:45:22.508508Z",
       "mpn": null,
       "title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PCOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
       "url": null
@@ -11010,33 +10378,22 @@
           ],
           "sum": 2099.7
         },
-        "2026-12-25": {
-          "avg": 699.99,
-          "last": 699.99,
-          "max": 699.99,
-          "min": 699.99,
-          "samples": 1,
-          "stores": [
-            "Darty"
-          ],
-          "sum": 699.99
-        },
         "2026-12-26": {
           "avg": 699.99,
           "last": 699.99,
           "max": 699.99,
           "min": 699.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Darty"
           ],
-          "sum": 1399.98
+          "sum": 2099.97
         }
       },
       "ean": "4711636393447",
       "first_seen": "2026-10-16T16:29:58.070417Z",
       "gtin14": "04711636393447",
-      "last_seen": "2026-12-26T12:54:59.343106Z",
+      "last_seen": "2026-12-26T21:45:22.503561Z",
       "mpn": "E1504FA-R50ALHDPB1",
       "title": "Computador Portátil Asus Vivobook Go 15 E1504FA-R50ALHDPB1 | 15,6'' | AMD Ryzen™ 5 40 | 16GB | 512GB SSD",
       "url": null
@@ -11347,33 +10704,22 @@
     "ean:04711636477062": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 999.99,
-          "last": 999.99,
-          "max": 999.99,
-          "min": 999.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 999.99
-        },
         "2026-12-26": {
           "avg": 999.99,
           "last": 999.99,
           "max": 999.99,
           "min": 999.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 1999.98
+          "sum": 2999.97
         }
       },
       "ean": "4711636477062",
-      "first_seen": "2026-12-25T22:49:55.064543Z",
+      "first_seen": "2026-12-26T05:31:41.053330Z",
       "gtin14": "04711636477062",
-      "last_seen": "2026-12-26T12:54:59.308115Z",
+      "last_seen": "2026-12-26T21:45:22.473299Z",
       "mpn": null,
       "title": "PORTÁTIL ASUS VIVOBOOK  F1704VA-74CLHDSB2 (17.3\" INTEL CORE 7 150U RAM:16GB 1TB)",
       "url": null
@@ -11471,33 +10817,22 @@
           ],
           "sum": 7199.94
         },
-        "2026-12-25": {
-          "avg": 1199.99,
-          "last": 1199.99,
-          "max": 1199.99,
-          "min": 1199.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 1199.99
-        },
         "2026-12-26": {
           "avg": 1199.99,
           "last": 1199.99,
           "max": 1199.99,
           "min": 1199.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 2399.98
+          "sum": 3599.97
         }
       },
       "ean": "4711636514224",
       "first_seen": "2026-12-19T11:52:52.908134Z",
       "gtin14": "04711636514224",
-      "last_seen": "2026-12-26T12:54:59.436851Z",
+      "last_seen": "2026-12-26T21:45:22.560986Z",
       "mpn": null,
       "title": "Portátil Asus VivoBook 16 F1607CA —Intel  Core Ultra 7 255H + Intel Arc | 32GB RAM | 1TB SSD | 16\"WUXGA(1920x1200) | S/SO / Sem Carregador",
       "url": null
@@ -11561,26 +10896,23 @@
           "sum": 748.9
         },
         "2026-12-25": {
-          "avg": 757.54,
+          "avg": 749.45,
           "last": 749.9,
-          "max": 789.9,
-          "min": 748.9,
-          "samples": 5,
+          "max": 749.9,
+          "min": 749.0,
+          "samples": 2,
           "stores": [
-            "Clickfiel",
             "Globaldata",
-            "Novo Atalho",
-            "Tek4life",
-            "UPTECHBOX"
+            "Novo Atalho"
           ],
-          "sum": 3787.69
+          "sum": 1498.9
         },
         "2026-12-26": {
-          "avg": 757.54,
-          "last": 749.9,
+          "avg": 758.78,
+          "last": 749.99,
           "max": 789.9,
           "min": 748.9,
-          "samples": 10,
+          "samples": 13,
           "stores": [
             "Clickfiel",
             "Globaldata",
@@ -11588,15 +10920,15 @@
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 7575.38
+          "sum": 9864.17
         }
       },
       "ean": "4711636514255",
       "first_seen": "2026-09-10T18:20:34.741179Z",
       "gtin14": "04711636514255",
-      "last_seen": "2026-12-26T12:54:59.409227Z",
+      "last_seen": "2026-12-26T21:45:22.574766Z",
       "mpn": "90NB1601-M00A10",
-      "title": "Portátil Asus VivoBook 14 F1407QA-X1PBLHDAB01 14\" Snapdragon X1 16GB SSD 1TB Adreno W11 Home Azul Escuro (NoCharger)",
+      "title": "Portátil Asus Vivobook F1407QA - Qualcomm Snapdragon X X1 | 16GB DDR5 | 1TB SSD | 14\"WUXGA | Windows 11 Home",
       "url": null
     },
     "ean:04711636514262": {
@@ -11670,40 +11002,37 @@
           "sum": 799.99
         },
         "2026-12-25": {
-          "avg": 799.45,
+          "avg": 799.9,
           "last": 799.9,
-          "max": 799.99,
-          "min": 798.9,
-          "samples": 4,
+          "max": 799.9,
+          "min": 799.9,
+          "samples": 1,
           "stores": [
-            "Globaldata",
-            "Novo Atalho",
-            "Tek4life",
-            "UPTECHBOX"
+            "Novo Atalho"
           ],
-          "sum": 3197.79
+          "sum": 799.9
         },
         "2026-12-26": {
-          "avg": 799.45,
-          "last": 799.9,
+          "avg": 799.41,
+          "last": 799.0,
           "max": 799.99,
           "min": 798.9,
-          "samples": 8,
+          "samples": 11,
           "stores": [
             "Globaldata",
             "Novo Atalho",
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 6395.58
+          "sum": 8793.47
         }
       },
       "ean": "4711636530781",
       "first_seen": "2026-09-10T18:20:34.736282Z",
       "gtin14": "04711636530781",
-      "last_seen": "2026-12-26T12:54:59.396484Z",
+      "last_seen": "2026-12-26T21:45:22.572031Z",
       "mpn": "90NB17I1-M00HT0",
-      "title": "Portátil Asus VivoBook 15 F1504MA-C73BLHDAS01 15.6\" Core 7 350 16GB SSD 512GB Intel Iris Xe Graphics Azul Escuro (NoCharger)",
+      "title": "Portátil ASUS VivoBook 15 F1504MA-C73BLHDAS01 15.6\" Core 7 350 16GB 512GB UMA Graphics (sem carregador)",
       "url": null
     },
     "ean:04711636534079": {
@@ -11779,34 +11108,33 @@
       "confidence": "EXATO",
       "days": {
         "2026-12-25": {
-          "avg": 1429.45,
-          "last": 1459.9,
-          "max": 1459.9,
+          "avg": 1399.0,
+          "last": 1399.0,
+          "max": 1399.0,
           "min": 1399.0,
-          "samples": 2,
+          "samples": 1,
           "stores": [
-            "Clickfiel",
             "Globaldata"
           ],
-          "sum": 2858.9
+          "sum": 1399.0
         },
         "2026-12-26": {
-          "avg": 1429.45,
+          "avg": 1435.54,
           "last": 1459.9,
           "max": 1459.9,
           "min": 1399.0,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Clickfiel",
             "Globaldata"
           ],
-          "sum": 5717.8
+          "sum": 7177.7
         }
       },
       "ean": "4711636540759",
       "first_seen": "2026-12-25T22:49:55.042404Z",
       "gtin14": "04711636540759",
-      "last_seen": "2026-12-26T12:54:59.392972Z",
+      "last_seen": "2026-12-26T21:45:22.537716Z",
       "mpn": "90NX08N1-M02ZV0",
       "title": "Portátil ASUS ExpertBook B3 B3605CCA 16“ WUXGA | Intel Core Ultra 7 255H | 16GB | 512GB | Intel Arc | W11 Pro",
       "url": null
@@ -11947,35 +11275,23 @@
           ],
           "sum": 1489.9
         },
-        "2026-12-25": {
-          "avg": 1494.45,
-          "last": 1499.0,
-          "max": 1499.0,
-          "min": 1489.9,
-          "samples": 2,
-          "stores": [
-            "Globaldata",
-            "Tek4life"
-          ],
-          "sum": 2988.9
-        },
         "2026-12-26": {
           "avg": 1494.45,
           "last": 1499.0,
           "max": 1499.0,
           "min": 1489.9,
-          "samples": 4,
+          "samples": 6,
           "stores": [
             "Globaldata",
             "Tek4life"
           ],
-          "sum": 5977.8
+          "sum": 8966.7
         }
       },
       "ean": "4711636569217",
       "first_seen": "2026-10-03T06:31:57.775706Z",
       "gtin14": "04711636569217",
-      "last_seen": "2026-12-26T12:54:59.416677Z",
+      "last_seen": "2026-12-26T21:45:22.558783Z",
       "mpn": "90NB16K1-M00PB0",
       "title": "Portátil ASUS GAMING-V16-5060B1 16\" Core 7 240H 16GB DDR5 512GB RTX 5060 WUXGA 144Hz",
       "url": null
@@ -11983,33 +11299,22 @@
     "ean:04711636569224": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 1399.99,
-          "last": 1399.99,
-          "max": 1399.99,
-          "min": 1399.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 1399.99
-        },
         "2026-12-26": {
           "avg": 1399.99,
           "last": 1399.99,
           "max": 1399.99,
           "min": 1399.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 2799.98
+          "sum": 4199.97
         }
       },
       "ean": "4711636569224",
-      "first_seen": "2026-12-25T22:49:55.170599Z",
+      "first_seen": "2026-12-26T05:31:41.164647Z",
       "gtin14": "04711636569224",
-      "last_seen": "2026-12-26T12:54:59.419292Z",
+      "last_seen": "2026-12-26T21:45:22.553136Z",
       "mpn": null,
       "title": "PORTATIL GAMING ASUS V16-5050A1 (16\"INTEL I7 RAM: 16GB 512GB)",
       "url": null
@@ -12095,33 +11400,22 @@
           ],
           "sum": 1398.9
         },
-        "2026-12-25": {
-          "avg": 1398.9,
-          "last": 1398.9,
-          "max": 1398.9,
-          "min": 1398.9,
-          "samples": 1,
-          "stores": [
-            "Tek4life"
-          ],
-          "sum": 1398.9
-        },
         "2026-12-26": {
           "avg": 1398.9,
           "last": 1398.9,
           "max": 1398.9,
           "min": 1398.9,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Tek4life"
           ],
-          "sum": 2797.8
+          "sum": 4196.7
         }
       },
       "ean": "4711636573870",
       "first_seen": "2026-09-24T06:22:16.197332Z",
       "gtin14": "04711636573870",
-      "last_seen": "2026-12-26T12:54:59.257450Z",
+      "last_seen": "2026-12-26T21:45:22.454978Z",
       "mpn": "90NR0NA1-M00LR0",
       "title": "Portátil Asus TUF Gaming A16 FX608JHI 16\" i7-14650HX 16GB/512GB RTX5050 Preto s/ Sistema Operativo",
       "url": null
@@ -12208,33 +11502,22 @@
     "ean:04711636576765": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 1049.0,
-          "last": 1049.0,
-          "max": 1049.0,
-          "min": 1049.0,
-          "samples": 1,
-          "stores": [
-            "Globaldata"
-          ],
-          "sum": 1049.0
-        },
         "2026-12-26": {
           "avg": 1049.0,
           "last": 1049.0,
           "max": 1049.0,
           "min": 1049.0,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Globaldata"
           ],
-          "sum": 2098.0
+          "sum": 3147.0
         }
       },
       "ean": "4711636576765",
-      "first_seen": "2026-12-25T22:49:55.029890Z",
+      "first_seen": "2026-12-26T05:31:41.002608Z",
       "gtin14": "04711636576765",
-      "last_seen": "2026-12-26T12:54:59.268027Z",
+      "last_seen": "2026-12-26T21:45:22.575242Z",
       "mpn": "90NX0801-M0ANZ0",
       "title": "Portátil ASUS Expertbook B1 B1503CVA-74EHDCP02 15.6\" Core 7 150U 16GB DDR5 512GB FHD W11 Pro",
       "url": null
@@ -12242,33 +11525,22 @@
     "ean:04711636576772": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 1099.99,
-          "last": 1099.99,
-          "max": 1099.99,
-          "min": 1099.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 1099.99
-        },
         "2026-12-26": {
           "avg": 1099.99,
           "last": 1099.99,
           "max": 1099.99,
           "min": 1099.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 2199.98
+          "sum": 3299.97
         }
       },
       "ean": "4711636576772",
-      "first_seen": "2026-12-25T22:49:55.031304Z",
+      "first_seen": "2026-12-26T05:31:41.126907Z",
       "gtin14": "04711636576772",
-      "last_seen": "2026-12-26T12:54:59.269443Z",
+      "last_seen": "2026-12-26T21:45:22.523389Z",
       "mpn": null,
       "title": "Portátil ASUS ExpertBook B1 - Intel Core 7 150U | 16GB DDR5 | 512GB SSD | 15.6\"FHD | Windows 11 Pro",
       "url": null
@@ -12276,35 +11548,23 @@
     "ean:04711636576789": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 1534.9,
-          "last": 1569.9,
-          "max": 1569.9,
-          "min": 1499.9,
-          "samples": 2,
-          "stores": [
-            "Clickfiel",
-            "Globaldata"
-          ],
-          "sum": 3069.8
-        },
         "2026-12-26": {
           "avg": 1534.9,
           "last": 1569.9,
           "max": 1569.9,
           "min": 1499.9,
-          "samples": 4,
+          "samples": 6,
           "stores": [
             "Clickfiel",
             "Globaldata"
           ],
-          "sum": 6139.6
+          "sum": 9209.4
         }
       },
       "ean": "4711636576789",
-      "first_seen": "2026-12-25T22:49:55.049177Z",
+      "first_seen": "2026-12-26T05:31:41.034697Z",
       "gtin14": "04711636576789",
-      "last_seen": "2026-12-26T12:54:59.413984Z",
+      "last_seen": "2026-12-26T21:45:22.551466Z",
       "mpn": "90NX07N1-M038B0",
       "title": "Portátil ASUS ExpertBook B3 Flip B3402FVA 14“ FHD Touch | Intel Core 7 150U | 16GB | 512GB | Intel Graphics | W11 Pro",
       "url": null
@@ -12312,33 +11572,22 @@
     "ean:04711636576796": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 1297.9,
-          "last": 1297.9,
-          "max": 1297.9,
-          "min": 1297.9,
-          "samples": 1,
-          "stores": [
-            "Clickfiel"
-          ],
-          "sum": 1297.9
-        },
         "2026-12-26": {
           "avg": 1297.9,
           "last": 1297.9,
           "max": 1297.9,
           "min": 1297.9,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Clickfiel"
           ],
-          "sum": 2595.8
+          "sum": 3893.7
         }
       },
       "ean": "4711636576796",
-      "first_seen": "2026-12-25T22:49:55.088565Z",
+      "first_seen": "2026-12-26T05:31:41.076160Z",
       "gtin14": "04711636576796",
-      "last_seen": "2026-12-26T12:54:59.327105Z",
+      "last_seen": "2026-12-26T21:45:22.489699Z",
       "mpn": null,
       "title": "Portátil Asus ExpertBook B3 G1 B3406CCA 14“ WUXGA | Intel Core Ultra 7 255H | 16GB | 512GB | Arc 140T | W11Pro",
       "url": null
@@ -12402,36 +11651,35 @@
           "sum": 1199.0
         },
         "2026-12-25": {
-          "avg": 1199.94,
+          "avg": 1199.9,
           "last": 1199.9,
-          "max": 1199.99,
+          "max": 1199.9,
           "min": 1199.9,
-          "samples": 2,
+          "samples": 1,
           "stores": [
-            "Novo Atalho",
-            "UPTECHBOX"
+            "Novo Atalho"
           ],
-          "sum": 2399.89
+          "sum": 1199.9
         },
         "2026-12-26": {
-          "avg": 1199.94,
-          "last": 1199.9,
+          "avg": 1199.95,
+          "last": 1199.99,
           "max": 1199.99,
           "min": 1199.9,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Novo Atalho",
             "UPTECHBOX"
           ],
-          "sum": 4799.78
+          "sum": 5999.77
         }
       },
       "ean": "4711636578905",
       "first_seen": "2026-10-18T20:32:58.681030Z",
       "gtin14": "04711636578905",
-      "last_seen": "2026-12-26T12:54:59.385875Z",
+      "last_seen": "2026-12-26T21:45:22.487310Z",
       "mpn": "90NB13W3-M00ZC0",
-      "title": "Portátil Asus VivoBook 16 F1605VAPBF-94ALHDPB01 16\" Core 9 270H 24GB SSD 512GB Intel Arc Graphics W11 Home Preto (NoCharger)",
+      "title": "Portátil Asus VivoBook 16 F1605VAP — Core 9 270H | 24GB DDR5 | 512GB SSD | 16\" WUXGA | Win 11 Home",
       "url": null
     },
     "ean:04711636583916": {
@@ -12585,33 +11833,22 @@
     "ean:04711636591621": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 899.99,
-          "last": 899.99,
-          "max": 899.99,
-          "min": 899.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 899.99
-        },
         "2026-12-26": {
           "avg": 899.99,
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 1799.98
+          "sum": 2699.97
         }
       },
       "ean": "4711636591621",
-      "first_seen": "2026-12-25T22:49:55.092926Z",
+      "first_seen": "2026-12-26T05:31:41.081385Z",
       "gtin14": "04711636591621",
-      "last_seen": "2026-12-26T12:54:59.336638Z",
+      "last_seen": "2026-12-26T21:45:22.494026Z",
       "mpn": null,
       "title": "PORTÁTIL ASUS VIVOBOOK GO 15 E1504FA (15.6\" RYZEN 5 RAM:16GB 512GB SSD)",
       "url": null
@@ -12675,34 +11912,33 @@
           "sum": 549.9
         },
         "2026-12-25": {
-          "avg": 564.45,
-          "last": 579.9,
-          "max": 579.9,
+          "avg": 549.0,
+          "last": 549.0,
+          "max": 549.0,
           "min": 549.0,
-          "samples": 2,
+          "samples": 1,
           "stores": [
-            "Clickfiel",
             "Globaldata"
           ],
-          "sum": 1128.9
+          "sum": 549.0
         },
         "2026-12-26": {
-          "avg": 564.45,
+          "avg": 567.54,
           "last": 579.9,
           "max": 579.9,
           "min": 549.0,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Clickfiel",
             "Globaldata"
           ],
-          "sum": 2257.8
+          "sum": 2837.7
         }
       },
       "ean": "4711636591638",
       "first_seen": "2026-09-29T06:24:15.557025Z",
       "gtin14": "04711636591638",
-      "last_seen": "2026-12-26T12:54:59.365452Z",
+      "last_seen": "2026-12-26T21:45:22.520099Z",
       "mpn": "90NB0ZR2-M07XE0",
       "title": "Portátil Asus VivoBook Go E1504FA 15.6“ FHD | AMD Ryzen 5 40 | 16GB | 512GB | Radeon | FreeDos",
       "url": null
@@ -12799,38 +12035,36 @@
           "sum": 1399.0
         },
         "2026-12-25": {
-          "avg": 1232.93,
+          "avg": 1199.9,
           "last": 1199.9,
-          "max": 1299.99,
-          "min": 1198.9,
-          "samples": 3,
+          "max": 1199.9,
+          "min": 1199.9,
+          "samples": 1,
           "stores": [
-            "Novo Atalho",
-            "Tek4life",
-            "UPTECHBOX"
+            "Novo Atalho"
           ],
-          "sum": 3698.79
+          "sum": 1199.9
         },
         "2026-12-26": {
-          "avg": 1232.93,
-          "last": 1199.9,
+          "avg": 1237.06,
+          "last": 1299.99,
           "max": 1299.99,
           "min": 1198.9,
-          "samples": 6,
+          "samples": 8,
           "stores": [
             "Novo Atalho",
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 7397.58
+          "sum": 9896.47
         }
       },
       "ean": "4711636591652",
       "first_seen": "2026-10-18T20:32:58.703278Z",
       "gtin14": "04711636591652",
-      "last_seen": "2026-12-26T12:54:59.421899Z",
+      "last_seen": "2026-12-26T21:45:22.568477Z",
       "mpn": "90NB17Y1-M008N0",
-      "title": "Portátil Asus VivoBook 18 M1807GA-A73BLHDAS02 18\" Ryzen AI 7 32GB SSD 512GB AMD Radeon Graphics Azul Escuro (NoCharger)",
+      "title": "Portátil Asus Vivobook 18 M1807GA — Ryzen AI 7 445 | 32GB DDR5 | 512GB SSD | 18\" WUXGA 144Hz | Sem OS | Sem carregador",
       "url": null
     },
     "ean:04711636591669": {
@@ -12903,36 +12137,35 @@
           "sum": 2799.98
         },
         "2026-12-25": {
-          "avg": 1599.45,
+          "avg": 1599.9,
           "last": 1599.9,
           "max": 1599.9,
-          "min": 1599.0,
-          "samples": 2,
+          "min": 1599.9,
+          "samples": 1,
           "stores": [
-            "Globaldata",
             "Novo Atalho"
           ],
-          "sum": 3198.9
+          "sum": 1599.9
         },
         "2026-12-26": {
-          "avg": 1599.45,
-          "last": 1599.9,
+          "avg": 1599.36,
+          "last": 1599.0,
           "max": 1599.9,
           "min": 1599.0,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Globaldata",
             "Novo Atalho"
           ],
-          "sum": 6397.8
+          "sum": 7996.8
         }
       },
       "ean": "4711636591669",
       "first_seen": "2026-10-19T04:14:18.725709Z",
       "gtin14": "04711636591669",
-      "last_seen": "2026-12-26T12:54:59.447962Z",
+      "last_seen": "2026-12-26T21:45:22.464749Z",
       "mpn": "90NB1762-M007D0",
-      "title": "Portátil Asus VivoBook S14 OLED S3407AA-U73BOHDCS02 14\" Ultra 7 355 32GB SSD 512GB Intel Graphics Cinza (NoCharger)",
+      "title": "Portátil ASUS Vivobook S14 OLED S3407AA-U73BOHDCS02 14\" Ultra 7 355 32GB 512GB Intel Graphics WUXGA OLED (sem carregador)",
       "url": null
     },
     "ean:04711636601207": {
@@ -12949,33 +12182,22 @@
           ],
           "sum": 2599.98
         },
-        "2026-12-25": {
-          "avg": 1099.99,
-          "last": 1099.99,
-          "max": 1099.99,
-          "min": 1099.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 1099.99
-        },
         "2026-12-26": {
           "avg": 1099.99,
           "last": 1099.99,
           "max": 1099.99,
           "min": 1099.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 2199.98
+          "sum": 3299.97
         }
       },
       "ean": "4711636601207",
       "first_seen": "2026-10-16T16:29:58.055582Z",
       "gtin14": "04711636601207",
-      "last_seen": "2026-12-26T12:54:59.417462Z",
+      "last_seen": "2026-12-26T21:45:22.551880Z",
       "mpn": null,
       "title": "PORTÁTIL NB 16'' ASUS VIVOBOOK M1607GA-A73ALHDAB01 16GB/512GB",
       "url": null
@@ -13039,35 +12261,23 @@
           ],
           "sum": 1399.0
         },
-        "2026-12-25": {
-          "avg": 1449.45,
-          "last": 1499.9,
-          "max": 1499.9,
-          "min": 1399.0,
-          "samples": 2,
-          "stores": [
-            "Clickfiel",
-            "Globaldata"
-          ],
-          "sum": 2898.9
-        },
         "2026-12-26": {
           "avg": 1449.45,
           "last": 1499.9,
           "max": 1499.9,
           "min": 1399.0,
-          "samples": 4,
+          "samples": 6,
           "stores": [
             "Clickfiel",
             "Globaldata"
           ],
-          "sum": 5797.8
+          "sum": 8696.7
         }
       },
       "ean": "4711636605144",
       "first_seen": "2026-09-30T12:27:28.166723Z",
       "gtin14": "04711636605144",
-      "last_seen": "2026-12-26T12:54:59.409680Z",
+      "last_seen": "2026-12-26T21:45:22.546061Z",
       "mpn": "90NB18L1-M004T0",
       "title": "Portátil ASUS Zenbook A16 UX3607QA 16“ WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
       "url": null
@@ -13080,30 +12290,29 @@
           "last": 1499.99,
           "max": 1499.99,
           "min": 1499.99,
-          "samples": 2,
+          "samples": 1,
           "stores": [
-            "Darty",
             "FNAC"
           ],
-          "sum": 2999.98
+          "sum": 1499.99
         },
         "2026-12-26": {
           "avg": 1499.99,
           "last": 1499.99,
           "max": 1499.99,
           "min": 1499.99,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Darty",
             "FNAC"
           ],
-          "sum": 5999.96
+          "sum": 7499.95
         }
       },
       "ean": "4711636608909",
       "first_seen": "2026-12-25T22:49:55.048681Z",
       "gtin14": "04711636608909",
-      "last_seen": "2026-12-26T12:54:59.398295Z",
+      "last_seen": "2026-12-26T21:45:22.540566Z",
       "mpn": null,
       "title": "Computador Portátil Asus Vivobook 16 F1607CA-U93CLHDAB02 | 16\" | Intel® Core™ Ultra 9 285H | 24GB | 512GB SSD",
       "url": null
@@ -13178,78 +12387,73 @@
           "sum": 4199.94
         },
         "2026-12-25": {
-          "avg": 699.6,
+          "avg": 699.9,
           "last": 699.9,
-          "max": 699.99,
-          "min": 698.9,
-          "samples": 3,
+          "max": 699.9,
+          "min": 699.9,
+          "samples": 1,
           "stores": [
-            "Novo Atalho",
-            "Tek4life",
-            "UPTECHBOX"
+            "Novo Atalho"
           ],
-          "sum": 2098.79
+          "sum": 699.9
         },
         "2026-12-26": {
-          "avg": 699.6,
-          "last": 699.9,
+          "avg": 699.56,
+          "last": 699.99,
           "max": 699.99,
           "min": 698.9,
-          "samples": 6,
+          "samples": 8,
           "stores": [
             "Novo Atalho",
             "Tek4life",
             "UPTECHBOX"
           ],
-          "sum": 4197.58
+          "sum": 5596.47
         }
       },
       "ean": "4711636620826",
       "first_seen": "2026-10-03T15:09:05.595890Z",
       "gtin14": "04711636620826",
-      "last_seen": "2026-12-26T12:54:59.428650Z",
+      "last_seen": "2026-12-26T21:45:22.499723Z",
       "mpn": "90NB1701-M003P0",
-      "title": "Portátil Asus VivoBook 14 M1407GA-A73BLHDAS01 14\" Ryzen AI 7 16GB SSD 512GB AMD Radeon Graphics Azul Escuro (NoCharger)",
+      "title": "Portátil Asus VivoBook 14 M1407GA - AMD Ryzen AI 7 445 | 16GB DDR5 | 512GB SSD | 14\"FHD+ | S/SO",
       "url": null
     },
     "ean:04711636620833": {
       "confidence": "EXATO",
       "days": {
         "2026-12-25": {
-          "avg": 658.17,
+          "avg": 649.9,
           "last": 649.9,
-          "max": 684.9,
-          "min": 648.9,
-          "samples": 4,
+          "max": 649.9,
+          "min": 649.9,
+          "samples": 1,
           "stores": [
-            "Clickfiel",
-            "Globaldata",
-            "Novo Atalho",
-            "Tek4life"
+            "Novo Atalho"
           ],
-          "sum": 2632.7
+          "sum": 649.9
         },
         "2026-12-26": {
-          "avg": 658.17,
-          "last": 649.9,
+          "avg": 659.92,
+          "last": 684.9,
           "max": 684.9,
           "min": 648.9,
-          "samples": 8,
+          "samples": 10,
           "stores": [
             "Clickfiel",
             "Globaldata",
             "Novo Atalho",
             "Tek4life"
           ],
-          "sum": 5265.4
+          "sum": 6599.2
         }
       },
       "ean": "4711636620833",
       "first_seen": "2026-09-10T18:20:34.739827Z",
       "gtin14": "04711636620833",
-      "last_seen": "2026-12-26T12:54:59.403930Z",
+      "last_seen": "2026-12-26T21:45:22.523815Z",
       "mpn": "90NB17I1-M00HN0",
-      "title": "Portátil Asus VivoBook 15 F1504MA-C53BLHDAS01 15.6\" Core 5 320 16GB SSD 512GB Intel Iris Xe Graphics Azul Escuro (NoCharger)",
+      "title": "Portátil ASUS Vivobook 15 F1504MA 15.6“ FHD | Intel Core 5 320 | 16GB | 512GB | Intel UHD | FreeDos",
       "url": null
     },
     "ean:04711636620840": {
@@ -13422,36 +12626,35 @@
           "sum": 1199.99
         },
         "2026-12-25": {
-          "avg": 1479.9,
+          "avg": 1499.9,
           "last": 1499.9,
           "max": 1499.9,
-          "min": 1459.9,
-          "samples": 2,
+          "min": 1499.9,
+          "samples": 1,
           "stores": [
-            "Novo Atalho",
-            "Tek4life"
+            "Novo Atalho"
           ],
-          "sum": 2959.8
+          "sum": 1499.9
         },
         "2026-12-26": {
-          "avg": 1479.9,
-          "last": 1499.9,
+          "avg": 1475.9,
+          "last": 1459.9,
           "max": 1499.9,
           "min": 1459.9,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Novo Atalho",
             "Tek4life"
           ],
-          "sum": 5919.6
+          "sum": 7379.5
         }
       },
       "ean": "4711636629720",
       "first_seen": "2026-10-18T20:32:58.719123Z",
       "gtin14": "04711636629720",
-      "last_seen": "2026-12-26T12:54:59.443860Z",
+      "last_seen": "2026-12-26T21:45:22.463839Z",
       "mpn": "90NB17M1-M00980",
-      "title": "Portátil Asus VivoBook S16 OLED M3607GA-A73COHDCS02 16\" Ryzen AI 7 32GB SSD 512GB AMD Radeon Graphics Cinza (NoCharger)",
+      "title": "Portátil Asus VivoBook S16 M3607GA 16\" R7-445 AI 32GB/512GB Cinzento s/ Sistema Operativo",
       "url": null
     },
     "ean:04711636629744": {
@@ -13462,30 +12665,29 @@
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 2,
+          "samples": 1,
           "stores": [
-            "Darty",
             "FNAC"
           ],
-          "sum": 1799.98
+          "sum": 899.99
         },
         "2026-12-26": {
           "avg": 899.99,
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Darty",
             "FNAC"
           ],
-          "sum": 3599.96
+          "sum": 4499.95
         }
       },
       "ean": "4711636629744",
       "first_seen": "2026-09-15T06:25:35.629316Z",
       "gtin14": "04711636629744",
-      "last_seen": "2026-12-26T12:54:59.477826Z",
+      "last_seen": "2026-12-26T21:45:22.605407Z",
       "mpn": null,
       "title": "Computador Portátil Asus Vivobook 15 F1504MA-C73CLHDAB01 | 15,6'' | Intel Core 7 350 | 16GB | 512GB SSD",
       "url": null
@@ -13628,33 +12830,22 @@
           ],
           "sum": 1589.9
         },
-        "2026-12-25": {
-          "avg": 1599.99,
-          "last": 1599.99,
-          "max": 1599.99,
-          "min": 1599.99,
-          "samples": 1,
-          "stores": [
-            "UPTECHBOX"
-          ],
-          "sum": 1599.99
-        },
         "2026-12-26": {
           "avg": 1599.99,
           "last": 1599.99,
           "max": 1599.99,
           "min": 1599.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "UPTECHBOX"
           ],
-          "sum": 3199.98
+          "sum": 4799.97
         }
       },
       "ean": "4711636672511",
       "first_seen": "2026-09-24T06:22:16.197696Z",
       "gtin14": "04711636672511",
-      "last_seen": "2026-12-26T12:54:59.440503Z",
+      "last_seen": "2026-12-26T21:45:22.562127Z",
       "mpn": "90NR0QT1-M000U0",
       "title": "Portatil Gaming Asus TUF Gaming 16 - Intel Core i7-14650HX | RTX 5060 8GB | 16GB DDR5 | 512GB SSD | 16\"FHD(1920x1080) | S/SO",
       "url": null
@@ -13673,35 +12864,23 @@
           ],
           "sum": 1299.99
         },
-        "2026-12-25": {
-          "avg": 1549.99,
-          "last": 1599.99,
-          "max": 1599.99,
-          "min": 1499.99,
-          "samples": 2,
-          "stores": [
-            "Auchan",
-            "Radio Popular"
-          ],
-          "sum": 3099.98
-        },
         "2026-12-26": {
           "avg": 1549.99,
           "last": 1499.99,
           "max": 1599.99,
           "min": 1499.99,
-          "samples": 4,
+          "samples": 6,
           "stores": [
             "Auchan",
             "Radio Popular"
           ],
-          "sum": 6199.96
+          "sum": 9299.94
         }
       },
       "ean": "4711636686587",
       "first_seen": "2026-11-21T06:39:35.676027Z",
       "gtin14": "04711636686587",
-      "last_seen": "2026-12-26T12:54:59.377444Z",
+      "last_seen": "2026-12-26T21:45:22.538805Z",
       "mpn": null,
       "title": "PC PORTÁTIL ASUS FX610JH-74A55CB1 (Intel Core i7, 512 GB, 16 GB, NVIDIA GeForce RTX 5050, Windows 11)",
       "url": null
@@ -13748,32 +12927,31 @@
           "last": 999.99,
           "max": 999.99,
           "min": 999.99,
-          "samples": 2,
+          "samples": 1,
           "stores": [
-            "Auchan",
             "FNAC"
           ],
-          "sum": 1999.98
+          "sum": 999.99
         },
         "2026-12-26": {
           "avg": 999.99,
           "last": 999.99,
           "max": 999.99,
           "min": 999.99,
-          "samples": 4,
+          "samples": 5,
           "stores": [
             "Auchan",
             "FNAC"
           ],
-          "sum": 3999.96
+          "sum": 4999.95
         }
       },
       "ean": "4711636702874",
-      "first_seen": "2026-12-25T22:49:55.162285Z",
+      "first_seen": "2026-12-25T22:49:55.189759Z",
       "gtin14": "04711636702874",
-      "last_seen": "2026-12-26T12:54:59.429707Z",
+      "last_seen": "2026-12-26T21:45:22.546784Z",
       "mpn": null,
-      "title": "Computador Portátil Asus Zenbook 14 UX3480QA-X1PCOHDGB01 | OLED 14\" | Qualcomm® Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
+      "title": "PORTÁTIL ASUS ZENBOOK 14 UX3480QA-X1PCOHDGB01 (14\" OLED  QUALCOMM SNAPDRAGON  X1 RAM:16GB 512GB)",
       "url": null
     },
     "ean:04711636702881": {
@@ -13915,33 +13093,22 @@
     "ean:04711636733021": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 1599.0,
-          "last": 1599.0,
-          "max": 1599.0,
-          "min": 1599.0,
-          "samples": 1,
-          "stores": [
-            "Globaldata"
-          ],
-          "sum": 1599.0
-        },
         "2026-12-26": {
           "avg": 1599.0,
           "last": 1599.0,
           "max": 1599.0,
           "min": 1599.0,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Globaldata"
           ],
-          "sum": 3198.0
+          "sum": 4797.0
         }
       },
       "ean": "4711636733021",
-      "first_seen": "2026-12-25T22:49:55.051912Z",
+      "first_seen": "2026-12-26T05:31:41.038403Z",
       "gtin14": "04711636733021",
-      "last_seen": "2026-12-26T12:54:59.291147Z",
+      "last_seen": "2026-12-26T21:45:22.464276Z",
       "mpn": "90NX0AS3-M004X0",
       "title": "Portátil ASUS Expertbook A7 A7406CMA-75EHDSP01 14\" Core 7 350 16GB DDR5 512GB WQXGA+ OLED 120Hz W11 Pro",
       "url": null
@@ -13960,39 +13127,26 @@
           ],
           "sum": 1299.99
         },
-        "2026-12-25": {
-          "avg": 1320.93,
-          "last": 1364.9,
-          "max": 1364.9,
-          "min": 1298.9,
-          "samples": 3,
-          "stores": [
-            "Clickfiel",
-            "Globaldata",
-            "Tek4life"
-          ],
-          "sum": 3962.8
-        },
         "2026-12-26": {
           "avg": 1320.93,
-          "last": 1364.9,
+          "last": 1299.0,
           "max": 1364.9,
           "min": 1298.9,
-          "samples": 6,
+          "samples": 9,
           "stores": [
             "Clickfiel",
             "Globaldata",
             "Tek4life"
           ],
-          "sum": 7925.6
+          "sum": 11888.4
         }
       },
       "ean": "4711636742443",
       "first_seen": "2026-12-03T06:52:24.540164Z",
       "gtin14": "04711636742443",
-      "last_seen": "2026-12-26T12:54:59.388370Z",
+      "last_seen": "2026-12-26T21:45:22.580024Z",
       "mpn": "90NB1AR1-M004K0",
-      "title": "Portátil ASUS Zenbook 14 UX3480KA 14“ WUXGA OLED | AMD Ryzen AI 7 345 | 24GB | 512GB | Radeon Graphics | Sem SO",
+      "title": "Portátil ASUS Zenbook 14 UX3480KA-A72BOHDAS01 14\" Ryzen AI 7 345 24GB DDR5 512GB OLED Radeon Graphics FHD+ (sem carregador)",
       "url": null
     },
     "ean:04711636742467": {
@@ -14201,33 +13355,22 @@
           ],
           "sum": 349.0
         },
-        "2026-12-25": {
-          "avg": 289.99,
-          "last": 289.99,
-          "max": 289.99,
-          "min": 289.99,
-          "samples": 1,
-          "stores": [
-            "Darty"
-          ],
-          "sum": 289.99
-        },
         "2026-12-26": {
           "avg": 289.99,
           "last": 289.99,
           "max": 289.99,
           "min": 289.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Darty"
           ],
-          "sum": 579.98
+          "sum": 869.97
         }
       },
       "ean": "4711721132203",
       "first_seen": "2026-11-29T06:50:34.259301Z",
       "gtin14": "04711721132203",
-      "last_seen": "2026-12-26T12:54:59.393865Z",
+      "last_seen": "2026-12-26T21:45:22.535482Z",
       "mpn": null,
       "title": "Computador Portátil Acer Chromebook 314 CB0A314-1H-C8Q9 | 14'' | Intel® Celeron® N4500 | 4GB | 64GB eMMC",
       "url": null
@@ -14292,33 +13435,22 @@
     "ean:04711721301456": {
       "confidence": "EXATO",
       "days": {
-        "2026-12-25": {
-          "avg": 749.99,
-          "last": 749.99,
-          "max": 749.99,
-          "min": 749.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 749.99
-        },
         "2026-12-26": {
           "avg": 749.99,
           "last": 749.99,
           "max": 749.99,
           "min": 749.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "Auchan"
           ],
-          "sum": 1499.98
+          "sum": 2249.97
         }
       },
       "ean": "4711721301456",
-      "first_seen": "2026-12-25T22:49:55.198808Z",
+      "first_seen": "2026-12-26T05:31:41.184320Z",
       "gtin14": "04711721301456",
-      "last_seen": "2026-12-26T12:54:59.439677Z",
+      "last_seen": "2026-12-26T21:45:22.559429Z",
       "mpn": null,
       "title": "PORTATIL ACER ASPIRE NX.J7WEB.05W R7/16/512GB",
       "url": null
@@ -14902,32 +14034,21 @@
     "url:1cde23641f93ea7f4dff": {
       "confidence": "LOCAL",
       "days": {
-        "2026-12-25": {
-          "avg": 819.99,
-          "last": 819.99,
-          "max": 819.99,
-          "min": 819.99,
-          "samples": 1,
-          "stores": [
-            "MEO"
-          ],
-          "sum": 819.99
-        },
         "2026-12-26": {
           "avg": 819.99,
           "last": 819.99,
           "max": 819.99,
           "min": 819.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "MEO"
           ],
-          "sum": 1639.98
+          "sum": 2459.97
         }
       },
       "ean": null,
-      "first_seen": "2026-12-25T22:49:55.071733Z",
-      "last_seen": "2026-12-26T12:54:59.306159Z",
+      "first_seen": "2026-12-26T05:31:41.051726Z",
+      "last_seen": "2026-12-26T21:45:22.471637Z",
       "mpn": null,
       "title": "HP OmniBook 3 16-bu0002np (16\" 2K, Core 5, 16GB, 512GB) – PCs – Loja Online | MEO",
       "url": "https://loja.meo.pt/comprar/pcs/hp/omnibook-3-16-bu0002np-16-2k-core-5-16gb-512gb"
@@ -14935,32 +14056,21 @@
     "url:1d0f1feb08a1fc3f5b63": {
       "confidence": "LOCAL",
       "days": {
-        "2026-12-25": {
-          "avg": 899.99,
-          "last": 899.99,
-          "max": 899.99,
-          "min": 899.99,
-          "samples": 1,
-          "stores": [
-            "MEO"
-          ],
-          "sum": 899.99
-        },
         "2026-12-26": {
           "avg": 899.99,
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "MEO"
           ],
-          "sum": 1799.98
+          "sum": 2699.97
         }
       },
       "ean": null,
-      "first_seen": "2026-12-25T22:49:55.103542Z",
-      "last_seen": "2026-12-26T12:54:59.317756Z",
+      "first_seen": "2026-12-26T05:31:41.095635Z",
+      "last_seen": "2026-12-26T21:45:22.495309Z",
       "mpn": null,
       "title": "ASUS Vivobook F1605VA-74ALHDPB1 (16\", Core 7, 16GB, 1TB) – PCs – Loja Online | MEO",
       "url": "https://loja.meo.pt/comprar/pcs/asus/vivobook-f1605va-74alhdpb1-16-core-7-16gb-1tb"
@@ -15001,32 +14111,21 @@
     "url:2253b3d60ee11b536743": {
       "confidence": "LOCAL",
       "days": {
-        "2026-12-25": {
-          "avg": 999.99,
-          "last": 999.99,
-          "max": 999.99,
-          "min": 999.99,
-          "samples": 1,
-          "stores": [
-            "MEO"
-          ],
-          "sum": 999.99
-        },
         "2026-12-26": {
           "avg": 999.99,
           "last": 999.99,
           "max": 999.99,
           "min": 999.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "MEO"
           ],
-          "sum": 1999.98
+          "sum": 2999.97
         }
       },
       "ean": null,
-      "first_seen": "2026-12-25T22:49:55.116845Z",
-      "last_seen": "2026-12-26T12:54:59.348831Z",
+      "first_seen": "2026-12-26T05:31:41.111831Z",
+      "last_seen": "2026-12-26T21:45:22.513184Z",
       "mpn": null,
       "title": "Acer ASPIRE SPIN 14 ASP14-51N-59ZA (14\", Intel Ultra 5, 16GB, 512GB) – PCs – Loja Online | MEO",
       "url": "https://loja.meo.pt/comprar/pcs/acer/aspire-spin-14-asp14-51n"
@@ -15067,32 +14166,21 @@
     "url:2c071138a45bad4a6299": {
       "confidence": "LOCAL",
       "days": {
-        "2026-12-25": {
-          "avg": 999.99,
-          "last": 999.99,
-          "max": 999.99,
-          "min": 999.99,
-          "samples": 1,
-          "stores": [
-            "MEO"
-          ],
-          "sum": 999.99
-        },
         "2026-12-26": {
           "avg": 999.99,
           "last": 999.99,
           "max": 999.99,
           "min": 999.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "MEO"
           ],
-          "sum": 1999.98
+          "sum": 2999.97
         }
       },
       "ean": null,
-      "first_seen": "2026-12-25T22:49:55.126292Z",
-      "last_seen": "2026-12-26T12:54:59.357580Z",
+      "first_seen": "2026-12-26T05:31:41.120739Z",
+      "last_seen": "2026-12-26T21:45:22.517567Z",
       "mpn": null,
       "title": "ASUS ExpertBook P1 P1503CVA-54CHDCB01 (15,6\" IPS FHD, Core5 210H, 16GB DDR5, 512GB) + Rato – PCs – Loja Online | MEO",
       "url": "https://loja.meo.pt/comprar/pcs/asus/expertbook-p1-p1503cva-rato"
@@ -15210,32 +14298,21 @@
     "url:45cd22c9a444f29a8c54": {
       "confidence": "LOCAL",
       "days": {
-        "2026-12-25": {
-          "avg": 849.99,
-          "last": 849.99,
-          "max": 849.99,
-          "min": 849.99,
-          "samples": 1,
-          "stores": [
-            "MEO"
-          ],
-          "sum": 849.99
-        },
         "2026-12-26": {
           "avg": 849.99,
           "last": 849.99,
           "max": 849.99,
           "min": 849.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "MEO"
           ],
-          "sum": 1699.98
+          "sum": 2549.97
         }
       },
       "ean": null,
-      "first_seen": "2026-12-25T22:49:55.095260Z",
-      "last_seen": "2026-12-26T12:54:59.366575Z",
+      "first_seen": "2026-12-26T05:31:41.083498Z",
+      "last_seen": "2026-12-26T21:45:22.489015Z",
       "mpn": null,
       "title": "Lenovo IdeaPad Slim 3 15IWC11-169 (15,3\", Core™ 7 350, 16GB, 512GB) – PCs – Loja Online | MEO",
       "url": "https://loja.meo.pt/comprar/pcs/lenovo/ideapad-slim-3-15iwc11-169-15-3-core-7-350-16gb-512gb"
@@ -15243,17 +14320,6 @@
     "url:4c5ad41f6c82351a2d34": {
       "confidence": "LOCAL",
       "days": {
-        "2026-12-22": {
-          "avg": 849.99,
-          "last": 849.99,
-          "max": 849.99,
-          "min": 849.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 849.99
-        },
         "2026-12-23": {
           "avg": 849.99,
           "last": 849.99,
@@ -15267,7 +14333,7 @@
         }
       },
       "ean": null,
-      "first_seen": "2026-12-22T13:57:06.963681Z",
+      "first_seen": "2026-12-23T05:40:52.910982Z",
       "last_seen": "2026-12-23T05:40:52.910982Z",
       "mpn": null,
       "title": "portátil lenovo ideapad slim 3 15iwc11 (15.3\" intel 7 ram: 16gb 512gb ssd)",
@@ -15441,32 +14507,21 @@
     "url:6db6cc1565e78bf3efc6": {
       "confidence": "LOCAL",
       "days": {
-        "2026-12-25": {
-          "avg": 379.99,
-          "last": 379.99,
-          "max": 379.99,
-          "min": 379.99,
-          "samples": 1,
-          "stores": [
-            "MEO"
-          ],
-          "sum": 379.99
-        },
         "2026-12-26": {
           "avg": 379.99,
           "last": 379.99,
           "max": 379.99,
           "min": 379.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "MEO"
           ],
-          "sum": 759.98
+          "sum": 1139.97
         }
       },
       "ean": null,
-      "first_seen": "2026-12-25T22:49:55.082139Z",
-      "last_seen": "2026-12-26T12:54:59.311015Z",
+      "first_seen": "2026-12-26T05:31:41.067550Z",
+      "last_seen": "2026-12-26T21:45:22.477824Z",
       "mpn": null,
       "title": "HP OmniBook 3 14-hy0017npx (14\", Athlon™ Silver 10, 4GB, 256GB SSD) – PCs – Loja Online | MEO",
       "url": "https://loja.meo.pt/comprar/pcs/hp/omnibook-3-14-hy0017npx-14-athlon-silver-10-4gb-256gb-ssd"
@@ -15562,32 +14617,21 @@
     "url:8172577cde50c159c8dc": {
       "confidence": "LOCAL",
       "days": {
-        "2026-12-25": {
-          "avg": 899.99,
-          "last": 899.99,
-          "max": 899.99,
-          "min": 899.99,
-          "samples": 1,
-          "stores": [
-            "MEO"
-          ],
-          "sum": 899.99
-        },
         "2026-12-26": {
           "avg": 899.99,
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "MEO"
           ],
-          "sum": 1799.98
+          "sum": 2699.97
         }
       },
       "ean": null,
-      "first_seen": "2026-12-25T22:49:55.110896Z",
-      "last_seen": "2026-12-26T12:54:59.325146Z",
+      "first_seen": "2026-12-26T05:31:41.103935Z",
+      "last_seen": "2026-12-26T21:45:22.501699Z",
       "mpn": null,
       "title": "HP OmniBook 3 16-by0008np (16\", Ryzen7, 16GB, 1TB)",
       "url": "https://loja.meo.pt/comprar/pcs/hp/omnibook-3-16-by0008np-16-ryzen7"
@@ -15595,32 +14639,21 @@
     "url:8b7a74072cd8add935df": {
       "confidence": "LOCAL",
       "days": {
-        "2026-12-25": {
-          "avg": 949.99,
-          "last": 949.99,
-          "max": 949.99,
-          "min": 949.99,
-          "samples": 1,
-          "stores": [
-            "MEO"
-          ],
-          "sum": 949.99
-        },
         "2026-12-26": {
           "avg": 949.99,
           "last": 949.99,
           "max": 949.99,
           "min": 949.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "MEO"
           ],
-          "sum": 1899.98
+          "sum": 2849.97
         }
       },
       "ean": null,
-      "first_seen": "2026-12-25T22:49:55.086164Z",
-      "last_seen": "2026-12-26T12:54:59.333613Z",
+      "first_seen": "2026-12-26T05:31:41.075357Z",
+      "last_seen": "2026-12-26T21:45:22.482953Z",
       "mpn": null,
       "title": "HP Victus 15‑fa2004np (15,6'' FHD 144Hz, RTX 3050)",
       "url": "https://loja.meo.pt/comprar/pcs/hp/victus-15-fa2004np-15-6-fhd-144hz-rtx-3050"
@@ -15790,28 +14823,6 @@
       "title": "Bundle PC Completo LYT V4 + Monitor Asus TUF 27\" + Teclado Trust GXT 863 + Rato Trust GXT 109",
       "url": "https://www.uptechbox.com/collections/computadores-desktop/products/bundle-pc-completo-lyt-v4-monitor-asus-tuf-27-teclado-trust-gaming-gxt-863-rato-trust-gaming-gxt-109"
     },
-    "url:a710d93d9dcba55ffce6": {
-      "confidence": "LOCAL",
-      "days": {
-        "2026-12-23": {
-          "avg": 799.99,
-          "last": 799.99,
-          "max": 799.99,
-          "min": 799.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 799.99
-        }
-      },
-      "ean": null,
-      "first_seen": "2026-12-23T22:53:17.430993Z",
-      "last_seen": "2026-12-23T22:53:17.430993Z",
-      "mpn": null,
-      "title": "portatil lenovo 15amn8-803 15.6\" r5/8/512gb",
-      "url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-lenovo-15amn8-803-15.6-r58512gb/4099056.html"
-    },
     "url:ab07cb8ae1aaad02cfbd": {
       "confidence": "LOCAL",
       "days": {
@@ -15855,28 +14866,6 @@
       "mpn": null,
       "title": "LOQ E 15ARP11-661 (15.6\" FHD 144Hz, Ryzen 7 170, 16GB, 512GB, RTX5050)",
       "url": "https://loja.meo.pt/comprar/pcs/lenovo/loq-e-15arp11-661-15-6-fhd-144hz-ryzen-7-170-16gb-512gb-rtx5050"
-    },
-    "url:b1d2ca37103bb6356c3f": {
-      "confidence": "LOCAL",
-      "days": {
-        "2026-12-23": {
-          "avg": 449.99,
-          "last": 449.99,
-          "max": 449.99,
-          "min": 449.99,
-          "samples": 1,
-          "stores": [
-            "Auchan"
-          ],
-          "sum": 449.99
-        }
-      },
-      "ean": null,
-      "first_seen": "2026-12-23T22:53:17.412988Z",
-      "last_seen": "2026-12-23T22:53:17.412988Z",
-      "mpn": null,
-      "title": "portátil lenovo 15amn8-173 15.6 r3/8/256gb",
-      "url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-lenovo-15amn8-173-15.6-r38256gb/4093744.html"
     },
     "url:b2ddc482b5873070355e": {
       "confidence": "LOCAL",
@@ -16288,32 +15277,21 @@
     "url:e6488e7045ac62059332": {
       "confidence": "LOCAL",
       "days": {
-        "2026-12-25": {
-          "avg": 1049.99,
-          "last": 1049.99,
-          "max": 1049.99,
-          "min": 1049.99,
-          "samples": 1,
-          "stores": [
-            "MEO"
-          ],
-          "sum": 1049.99
-        },
         "2026-12-26": {
           "avg": 1049.99,
           "last": 1049.99,
           "max": 1049.99,
           "min": 1049.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "MEO"
           ],
-          "sum": 2099.98
+          "sum": 3149.97
         }
       },
       "ean": null,
-      "first_seen": "2026-12-25T22:49:55.056548Z",
-      "last_seen": "2026-12-26T12:54:59.296058Z",
+      "first_seen": "2026-12-26T05:31:41.045429Z",
+      "last_seen": "2026-12-26T21:45:22.469807Z",
       "mpn": null,
       "title": "HP Victus 15-fb3054np Gaming (15,6\", Ryzen 5 7535HS, 16GB, 512GB SSD, RTX 3050)",
       "url": "https://loja.meo.pt/comprar/pcs/hp/victus-15-fb3054np-gaming"
@@ -16343,32 +15321,21 @@
     "url:f214b34a7f9cd5fc1d67": {
       "confidence": "LOCAL",
       "days": {
-        "2026-12-25": {
-          "avg": 729.99,
-          "last": 729.99,
-          "max": 729.99,
-          "min": 729.99,
-          "samples": 1,
-          "stores": [
-            "MEO"
-          ],
-          "sum": 729.99
-        },
         "2026-12-26": {
           "avg": 899.99,
           "last": 899.99,
           "max": 899.99,
           "min": 899.99,
-          "samples": 2,
+          "samples": 3,
           "stores": [
             "MEO"
           ],
-          "sum": 1799.98
+          "sum": 2699.97
         }
       },
       "ean": null,
-      "first_seen": "2026-12-25T22:49:55.063757Z",
-      "last_seen": "2026-12-26T12:54:59.340703Z",
+      "first_seen": "2026-12-26T05:31:41.059518Z",
+      "last_seen": "2026-12-26T21:45:22.506787Z",
       "mpn": null,
       "title": "Acer Aspire Lite 15 AL15-54P-7311 (15.6\", Intel U7, 16GB, 512GB)",
       "url": "https://loja.meo.pt/comprar/pcs/acer/aspire-lite-15-al15-54p-7311"
@@ -16507,5 +15474,5 @@
     }
   },
   "schema_version": 1,
-  "updated_at": "2026-12-26T12:55:08.976354Z"
+  "updated_at": "2026-12-26T21:45:30.123644Z"
 }
