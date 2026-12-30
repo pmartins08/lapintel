@@ -73,6 +73,7 @@ def current_effective_snapshot(
         "tier": tier,
         "promotion_applied": False,
         "discount_eur": 0.0,
+        "assessment": assessment,
     }
     if raw_price is None:
         return snapshot
@@ -114,6 +115,7 @@ def current_effective_snapshot(
         "promotion_value_score": promo_value,
         "promotion_tier": promo_tier,
         "promotion_fingerprint": promotion_value.fingerprint(promotions),
+        "assessment": promo_assessment,
     }
 
 
@@ -186,6 +188,24 @@ def install(tracker_module) -> None:
             or not _tier_can_notify(current_tier, settings)
         ):
             return False, True
+
+        if str(current_tier or "").upper() == "DIAMANTE":
+            trust_fn = getattr(tracker_module, "diamond_alert_trust_check", None)
+            if callable(trust_fn):
+                effective_assessment = current.get("assessment") if isinstance(current.get("assessment"), dict) else assessment
+                trusted, hold_reason = trust_fn(item, spec, effective_assessment, current_tier, settings)
+                if isinstance(effective_assessment, dict):
+                    effective_assessment["diamond_alert_trusted"] = trusted
+                    if not trusted:
+                        effective_assessment["diamond_alert_hold_reason"] = hold_reason
+                if not trusted:
+                    tracker_module.LOGGER.info(
+                        "Alerta PREÇO DIAMANTE retido pelo Trust Gate | %s | motivo=%s | %s",
+                        item.get("loja"),
+                        hold_reason,
+                        item.get("url"),
+                    )
+                    return False, True
 
         delta = float(new_price) - float(old_price)
         direction = "subiu" if delta > 0 else "desceu"

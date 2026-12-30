@@ -392,11 +392,14 @@ _NON_LAPTOP_URL_RE = re.compile(
 _LAPTOP_EXPLICIT_RE = re.compile(
     r"\b(?:portatil|portateis|portatitl|laptop|laptops|notebook|notebooks|ultrabook|chromebook|"
     r"vivobook|zenbook|expertbook|proart|thinkpad|thinkbook|ideapad|loq|"
-    r"omnibook|elitebook|probook|envy|pavilion|victus|swift|aspire|travelmate)\b"
+    r"omnibook|elitebook|probook|envy|pavilion|victus|swift|aspire|travelmate|"
+    r"rog\s+(?:strix|zephyrus|flow)|tuf\s+(?:gaming\s+)?[af]1[45678]|"
+    r"legion\s+(?:[579]|pro|slim)|omen\s+1[567]|nitro\s+(?:v\s*)?1[4567]|"
+    r"predator\s+(?:helios|triton))\b"
 )
+_GPU_CARD_RE = re.compile(r"\b(?:placa\s+grafica|placas\s+graficas|graphics\s+card|video\s+card)\b")
 _HARD_NON_LAPTOP_RE = re.compile(
-    r"\b(?:placa\s+grafica|placas\s+graficas|graphics\s+card|video\s+card|"
-    r"placa[- ]mae|motherboard|water\s*cooler|liquid\s*cooler|cooler\s+cpu|cpu\s+cooler|"
+    r"\b(?:placa[- ]mae|motherboard|water\s*cooler|liquid\s*cooler|cooler\s+cpu|cpu\s+cooler|"
     r"fonte\s+de\s+alimentacao|power\s+supply|caixa\s+(?:atx|pc|mid\s*tower)|"
     r"computador\s+(?:desktop|secretaria|de\s+secretaria|fixo|torre|bios)|"
     r"pc\s+(?:desktop|secretaria|torre|fixo)|bundle\s+pc\s+completo|"
@@ -427,7 +430,11 @@ def is_non_laptop_title(text: str) -> bool:
         return False
     if _HARD_NON_LAPTOP_RE.search(value) or _LEADING_PERIPHERAL_RE.search(value):
         return True
-    if not _LAPTOP_EXPLICIT_RE.search(value) and _SHARED_BRAND_PERIPHERAL_RE.search(value):
+    gpu_match = _GPU_CARD_RE.search(value)
+    if gpu_match and not _LAPTOP_EXPLICIT_RE.search(value[:gpu_match.start()]):
+        return True
+    primary_segment = value.split("+", 1)[0].strip()
+    if not _LAPTOP_EXPLICIT_RE.search(primary_segment) and _SHARED_BRAND_PERIPHERAL_RE.search(primary_segment):
         return True
     return False
 

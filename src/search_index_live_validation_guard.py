@@ -71,13 +71,15 @@ def _validate_row(row: dict, *, store: str, tracker_module, settings: dict) -> t
             structured = jl_fn(soup, url, str(row.get("title") or "")) or {}
         except Exception:
             structured = {}
-    live_identity = str(
-        identifiers.get(identity_field) or structured.get(identity_field) or ""
-    ).strip()
+    visible_id = str(identifiers.get(identity_field) or "").strip()
+    structured_id = str(structured.get(identity_field) or "").strip()
     if identity_field == "mpn":
-        live_identity = live_identity.upper()
+        visible_id = visible_id.upper()
+        structured_id = structured_id.upper()
         expected_identity = expected_identity.upper()
-    if not live_identity or live_identity != expected_identity:
+    visible_matches = bool(visible_id and visible_id == expected_identity)
+    structured_matches = bool(structured_id and structured_id == expected_identity)
+    if not (visible_matches or structured_matches):
         return None, "identity_mismatch"
 
     evidence = page_price_evidence(soup, tracker_module.scraper, settings)
@@ -85,6 +87,13 @@ def _validate_row(row: dict, *, store: str, tracker_module, settings: dict) -> t
         return None, "price_not_high"
 
     live_price = float(evidence["price"])
+    if structured_matches and structured.get("preco") is not None:
+        try:
+            if not _close(live_price, float(structured["preco"]), settings):
+                return None, "structured_price_conflict"
+        except (TypeError, ValueError):
+            return None, "structured_price_conflict"
+
     hint = row.get("price_hint")
     if hint is not None:
         try:
@@ -93,7 +102,7 @@ def _validate_row(row: dict, *, store: str, tracker_module, settings: dict) -> t
         except (TypeError, ValueError):
             return None, "invalid_hint"
 
-    title = str(structured.get("titulo") or row.get("title") or "")[:260]
+    title = str((structured.get("titulo") if structured_matches else None) or row.get("title") or "")[:260]
     candidate = {
         "loja": store,
         "titulo": title,
@@ -107,10 +116,10 @@ def _validate_row(row: dict, *, store: str, tracker_module, settings: dict) -> t
         "price_validation_sources": list(evidence.get("sources") or []),
         "price_page_confidence": "HIGH",
     }
-    if structured.get("stock") is not None:
+    if structured_matches and structured.get("stock") is not None:
         candidate["stock"] = structured["stock"]
     for extra_field in ("ean", "mpn", "sku"):
-        value = structured.get(extra_field) or identifiers.get(extra_field)
+        value = (structured.get(extra_field) if structured_matches else None) or identifiers.get(extra_field)
         if value and not candidate.get(extra_field):
             candidate[extra_field] = str(value).strip()
     return candidate, "validated"

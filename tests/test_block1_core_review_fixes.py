@@ -64,8 +64,21 @@ assert spec["ram_gb"] == 16, spec["ram_gb"]
 
     def test_cached_specs_copy_does_not_mutate_original_cache(self):
         original = {"ram_gb": 16, "gpu_modelo": "rtx 5060"}
-        copied = dict(original)
-        copied["price_confirmed"] = 999.0
+        item = {"loja": "StoreA", "url": "https://example.pt/p/1", "preco": 999.0, "stock": True}
+        previous_meta = {
+            "price": 999.0,
+            "ean": "4711636569217",
+            "specs": {
+                "price_confirmed": 999.0,
+                "price_page_confidence": "HIGH",
+                "price_evidence_sources": ["jsonld", "meta"],
+                "price_evidence_count": 2,
+                "price_checked_at": tracker.now_iso(),
+            },
+        }
+        hydrated = tracker._hydrate_cached_item(item, original, previous_meta, {"price_confirmation_ttl_hours": 24})
+        self.assertEqual(hydrated["specs"]["price_confirmed"], 999.0)
+        self.assertEqual(hydrated["ean"], "4711636569217")
         self.assertNotIn("price_confirmed", original)
 
     def test_access_learning_concurrent_reads_and_writes_are_thread_safe(self):

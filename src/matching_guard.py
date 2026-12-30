@@ -139,6 +139,15 @@ def propagate_exact_os_evidence(
     from purchase_policy import enrich_purchase_specs
 
     blocked = ambiguous or {}
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        spec = record.get("spec")
+        if isinstance(spec, dict) and spec.get("os_source") in {"cross_store_exact_id", "cross_store_conflict"}:
+            spec["os_status"] = "unknown"
+            spec.pop("os_source", None)
+            spec.pop("os_propagated_from_identifier", None)
+
     grouped: dict[str, list[dict]] = {}
     for record in records:
         if not isinstance(record, dict):

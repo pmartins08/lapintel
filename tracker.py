@@ -209,9 +209,20 @@ def record_discovery_yield(store: str, method: str, requests_spent: int, new_can
         stats["last_updated"] = now_iso()
 
 
+def normalize_discovery_key(method_key: str) -> str:
+    """Agrupa chaves dinâmicas auto_* para evitar crescimento ilimitado e manter leitura consistente."""
+    key = str(method_key or "")
+    if key.startswith("segment:auto_"):
+        return "segment:auto_promo"
+    if key.startswith("campaign:auto_"):
+        return "campaign:auto_promo"
+    return key
+
+
 def discovery_score(store: str, method: str) -> float:
+    key = normalize_discovery_key(method)
     with LOCK:
-        stats = dict(bucket(store).get("discovery", {}).get(method, {}))
+        stats = dict(bucket(store).get("discovery", {}).get(key, {}))
     attempts = int(stats.get("attempts", 0))
     if attempts <= 0:
         return 1.0  # exploração inicial
@@ -928,12 +939,42 @@ def _scoped_product_stock(soup: BeautifulSoup, h1) -> bool | None:
         scope = soup
 
     clone = BeautifulSoup(str(scope), "html.parser")
-    for noise in clone.select(
+    noise_selector = (
         "footer, nav, aside, [class*='related'], [class*='recommend'], "
         "[class*='carousel'], [class*='upsell'], [class*='cross-sell']"
-    ):
+    )
+    for noise in clone.select(noise_selector):
         noise.decompose()
-    return scraper.stock(clone.get_text(" ", strip=True))
+    result = scraper.stock(clone.get_text(" ", strip=True))
+    if result is not None or scope is soup:
+        return result
+
+    # Fallback para controlos de disponibilidade irmãos fora do primeiro contentor
+    # (ex.: .product-info só com <h1> e .availability adjacente), mantendo exclusão de ruído.
+    noise_tags = {"footer", "nav", "aside"}
+    noise_tokens = ("related", "recommend", "carousel", "upsell", "cross-sell")
+    availability_selector = (
+        "[class*='availab'], [class*='stock'], [class*='disponib'], "
+        "[id*='availab'], [id*='stock'], [class*='buybox'], [class*='buy-box'], "
+        "[class*='add-to-cart'], [class*='addtocart']"
+    )
+    fragments: list[str] = []
+    for node in soup.select(availability_selector):
+        excluded = False
+        parent = node
+        while parent is not None and getattr(parent, "name", None) not in {None, "[document]"}:
+            name = str(parent.name or "").lower()
+            classes = " ".join(parent.get("class", []) or []).lower()
+            node_id = str(parent.get("id") or "").lower()
+            if name in noise_tags or any(tok in classes or tok in node_id for tok in noise_tokens):
+                excluded = True
+                break
+            parent = parent.parent
+        if not excluded:
+            text = node.get_text(" ", strip=True)
+            if text:
+                fragments.append(text)
+    return scraper.stock(" ".join(fragments)) if fragments else None
 
 
 def enrich(item: dict, config: dict) -> tuple[dict, dict]:
@@ -1123,14 +1164,7 @@ def scan_store(cat: dict, config: dict, settings: dict) -> tuple[list[dict], dic
                 "Segmento | %s | %s | +%d | candidatos=%d | acesso=%s | yield_hist=%.2f",
                 store, route["label"], gained, len(candidates), segment_access, route["yield_score"],
             )
-        method_key = str(route.get("method_key") or "")
-        discovery_key = (
-            "segment:auto_promo"
-            if method_key.startswith("segment:auto_")
-            else "campaign:auto_promo"
-            if method_key.startswith("campaign:auto_")
-            else method_key
-        )
+        discovery_key = normalize_discovery_key(str(route.get("method_key") or ""))
         _record_discovery_stat(
             stat, store, discovery_key, before_requests, before_candidates, len(candidates)
         )
@@ -1834,7 +1868,7 @@ def ntfy_send(
 
 
 def flush_ntfy_outbox(outbox_path: Path) -> int:
-    """Envia alertas enfileirados no outbox e remove o ficheiro temporário."""
+    """Envia alertas enfileirados no outbox e retém apenas os não entregues para retry."""
     topic = os.getenv("NTFY_TOPIC", "").strip()
     if not outbox_path.is_file():
         return 0
@@ -1844,16 +1878,31 @@ def flush_ntfy_outbox(outbox_path: Path) -> int:
             items = []
     except (OSError, json.JSONDecodeError):
         items = []
+
     sent = 0
-    if topic:
-        for body in items:
-            if isinstance(body, dict) and _deliver_ntfy_payload(topic, body):
-                sent += 1
-    try:
-        outbox_path.unlink(missing_ok=True)
-    except OSError:
-        pass
-    LOGGER.info("NTFY outbox drenado | enviados=%d | total=%d", sent, len(items))
+    remaining: list[dict] = []
+    for body in items:
+        if not isinstance(body, dict):
+            continue
+        if topic and _deliver_ntfy_payload(topic, body):
+            sent += 1
+        else:
+            remaining.append(body)
+
+    if remaining:
+        outbox_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = outbox_path.with_suffix(outbox_path.suffix + ".tmp")
+        tmp.write_text(json.dumps(remaining, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(outbox_path)
+    else:
+        try:
+            outbox_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+    LOGGER.info(
+        "NTFY outbox drenado | enviados=%d | pendentes=%d | total=%d",
+        sent, len(remaining), len(remaining) + sent,
+    )
     return sent
 
 
@@ -2245,6 +2294,18 @@ def _select_balanced_new_fetches(items: list[dict], limit: int) -> list[dict]:
     return selected
 
 
+def _hydrate_cached_item(item: dict, cached: dict, previous_meta: dict, settings: dict) -> dict:
+    """Cria uma cópia do item com specs copiadas da cache sem mutar o dicionário original."""
+    cached_item = dict(item)
+    cached_item["specs"] = dict(cached)
+    cached_item["detail_source"] = "history_cache"
+    cached_item["specs"].update(reusable_price_evidence(previous_meta, item, settings))
+    for field in ("ean", "mpn", "sku", "identity_checked_at"):
+        if previous_meta.get(field) and not cached_item.get(field):
+            cached_item[field] = previous_meta[field]
+    return cached_item
+
+
 def _allocate_detail_slots(
     uncached_new: list[dict],
     price_candidates: list[tuple],
@@ -2428,13 +2489,7 @@ def main() -> dict:
                 or (current_mpn and cached_mpn and current_mpn != cached_mpn)
             )
             if not variant_conflict:
-                cached_item = dict(item)
-                cached_item["specs"] = dict(cached)
-                cached_item["detail_source"] = "history_cache"
-                cached_item["specs"].update(reusable_price_evidence(previous_meta, item, settings))
-                for field in ("ean", "mpn", "sku", "identity_checked_at"):
-                    if previous_meta.get(field) and not cached_item.get(field):
-                        cached_item[field] = previous_meta[field]
+                cached_item = _hydrate_cached_item(item, cached, previous_meta, settings)
                 cached_pending.append((item, cached_item, previous_meta))
                 continue
 
@@ -2828,6 +2883,9 @@ def flush_alerts_cli(argv: list[str]) -> None:
     parser.add_argument("--outbox", required=True, type=Path)
     args = parser.parse_args(argv)
     flush_ntfy_outbox(args.outbox)
+    if args.outbox.is_file():
+        LOGGER.error("NTFY outbox ainda tem alertas por entregar: %s", args.outbox)
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

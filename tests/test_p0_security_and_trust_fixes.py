@@ -17,8 +17,12 @@ for path in (str(ROOT), str(SRC)):
         sys.path.insert(0, path)
 
 import history_integrity_guard
+import market_guard
 import matching_guard
+import price_change_alert_guard
+import promotion_guard
 import scraper
+import search_index_live_validation_guard
 import tracker
 
 
@@ -49,10 +53,15 @@ class P0NonLaptopAndVramTests(unittest.TestCase):
             "Portátil Gaming ASUS TUF F16 RTX 5060 16GB DDR5",
             'ASUS ExpertBook P1 P1503CVA (15,6" FHD, Core 5, 16GB, 512GB) + Rato',
             "Computador Portátil ASUS S14 OLED 16GB Mochila + Rato",
+            "Portátil ASUS TUF F16 16GB, Placa Gráfica NVIDIA GeForce RTX 5060",
+            "ASUS ROG Strix G16 RTX 5060 16GB + Rato Gaming",
+            "Portátil ASUS ROG Strix G16 RTX 5060 16GB + Rato Gaming",
         ]
         for title in allowed:
             with self.subTest(title=title):
                 self.assertTrue(scraper.eligible(title))
+        self.assertFalse(scraper.eligible("Rato Gaming ASUS ROG"))
+        self.assertFalse(scraper.eligible("ASUS ROG Gladius III Rato Gaming"))
 
     def test_rejects_non_laptop_urls(self):
         self.assertTrue(
@@ -354,6 +363,230 @@ class P1ScopedStockAndP2OutboxTests(unittest.TestCase):
                 self.assertEqual(flushed, 1)
                 deliver_mock.assert_called_once()
                 self.assertFalse(outbox.exists())
+
+
+class CodeRabbitPR68RegressionTests(unittest.TestCase):
+    def test_live_validation_does_not_copy_unrelated_structured_fields_or_conflicting_price(self):
+        html_visible_only = """
+        <html><body>
+          <h1>Portátil ASUS TUF F16 RTX 5060</h1>
+          <span>EAN: 4711636569217</span>
+          <meta property="product:price:amount" content="1199.00" />
+          <span class="current-price">1199,00 €</span>
+        </body></html>
+        """
+        fake_resp = SimpleNamespace(status_code=200, text=html_visible_only)
+        fake_tracker = SimpleNamespace(
+            scraper=scraper,
+            budget_available=lambda _s: True,
+            consume_request=lambda _s: True,
+            headers=lambda _p: {},
+            record_learning=lambda *_a: None,
+            now_iso=lambda: "2026-12-30T00:00:00Z",
+            requests=SimpleNamespace(get=lambda *_a, **_kw: fake_resp),
+            page_identifiers=lambda _soup: {"ean": "4711636569217"},
+            jsonld_primary_product=lambda *_a: {
+                "titulo": "Portátil MSI Katana 15",
+                "mpn": "MSI-999",
+                "sku": "SKU-MSI",
+                "ean": "9999999999999",
+                "stock": False,
+                "preco": 999.0,
+            },
+        )
+        row = {
+            "url": "https://example.pt/portatil-asus-tuf-f16",
+            "title": "Portátil ASUS TUF F16",
+            "identity_status": "STRONG_URL_EAN",
+            "ean": "4711636569217",
+        }
+        cand, status = search_index_live_validation_guard._validate_row(
+            row, store="Worten", tracker_module=fake_tracker, settings={}
+        )
+        self.assertEqual(status, "validated")
+        self.assertEqual(cand["titulo"], "Portátil ASUS TUF F16")
+        self.assertNotIn("stock", cand)
+        self.assertNotIn("mpn", cand)
+        self.assertNotIn("sku", cand)
+
+        # SKU match with conflicting structured price vs page evidence must be rejected
+        html_conflict = """
+        <html><body>
+          <meta property="product:price:amount" content="699.00" />
+          <span class="current-price">699,00 €</span>
+        </body></html>
+        """
+        fake_tracker.requests = SimpleNamespace(
+            get=lambda *_a, **_kw: SimpleNamespace(status_code=200, text=html_conflict)
+        )
+        fake_tracker.page_identifiers = lambda _soup: {}
+        fake_tracker.jsonld_primary_product = lambda *_a: {
+            "titulo": "Portátil ASUS V16",
+            "sku": "8676209",
+            "preco": 1499.0,
+            "stock": True,
+        }
+        sku_row = {
+            "url": "https://www.worten.pt/produtos/portatil-asus-8676209",
+            "title": "Portátil ASUS V16",
+            "identity_status": "STRONG_URL_SKU",
+            "sku": "8676209",
+        }
+        cand2, status2 = search_index_live_validation_guard._validate_row(
+            sku_row, store="Worten", tracker_module=fake_tracker, settings={}
+        )
+        self.assertIsNone(cand2)
+        self.assertEqual(status2, "structured_price_conflict")
+
+    def test_flush_outbox_retains_undelivered_and_cli_exits_nonzero(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            outbox = Path(tmpdir) / "outbox.json"
+            payloads = [{"title": "A", "message": "m1"}, {"title": "B", "message": "m2"}]
+            outbox.write_text(json.dumps(payloads), encoding="utf-8")
+
+            with patch.dict(os.environ, {"NTFY_TOPIC": ""}, clear=False):
+                self.assertEqual(tracker.flush_ntfy_outbox(outbox), 0)
+                self.assertTrue(outbox.is_file())
+                self.assertEqual(len(json.loads(outbox.read_text(encoding="utf-8"))), 2)
+
+            with patch.dict(os.environ, {"NTFY_TOPIC": "topic-x"}, clear=False), patch.object(
+                tracker, "_deliver_ntfy_payload", side_effect=[True, False]
+            ):
+                with self.assertRaises(SystemExit) as ctx:
+                    tracker.flush_alerts_cli(["--outbox", str(outbox)])
+                self.assertEqual(ctx.exception.code, 1)
+                remaining = json.loads(outbox.read_text(encoding="utf-8"))
+                self.assertEqual(remaining, [{"title": "B", "message": "m2"}])
+
+    def test_propagate_exact_os_evidence_recomputes_stale_derived_states(self):
+        records_now_disagree = [
+            {
+                "item": {"loja": "StoreA", "ean": "4711636569217", "detail_source": "live", "titulo": "LOQ"},
+                "spec": {"os_status": "windows"},
+            },
+            {
+                "item": {"loja": "StoreB", "ean": "4711636569217", "detail_source": "history_cache", "titulo": "LOQ"},
+                "spec": {"os_status": "windows", "os_source": "cross_store_exact_id", "os_propagated_from_identifier": "ean:4711636569217"},
+            },
+            {
+                "item": {"loja": "StoreC", "ean": "4711636569217", "detail_source": "live", "titulo": "LOQ"},
+                "spec": {"os_status": "none"},
+            },
+        ]
+        res1 = matching_guard.propagate_exact_os_evidence(tracker, records_now_disagree)
+        self.assertEqual(res1, {"propagated": 0, "conflicts": 1})
+        self.assertEqual(records_now_disagree[1]["spec"]["os_status"], "conflict")
+        self.assertEqual(records_now_disagree[1]["spec"]["os_source"], "cross_store_conflict")
+
+        records_now_agree = [
+            {
+                "item": {"loja": "StoreA", "ean": "4711636569217", "detail_source": "live", "titulo": "LOQ"},
+                "spec": {"os_status": "windows"},
+            },
+            {
+                "item": {"loja": "StoreB", "ean": "4711636569217", "detail_source": "history_cache", "titulo": "LOQ"},
+                "spec": {"os_status": "conflict", "os_source": "cross_store_conflict"},
+            },
+        ]
+        res2 = matching_guard.propagate_exact_os_evidence(tracker, records_now_agree)
+        self.assertEqual(res2, {"propagated": 1, "conflicts": 0})
+        self.assertEqual(records_now_agree[1]["spec"]["os_status"], "windows")
+        self.assertEqual(records_now_agree[1]["spec"]["os_source"], "cross_store_exact_id")
+
+    def test_price_change_alert_guard_respects_diamond_trust_gate(self):
+        fake = SimpleNamespace(
+            maybe_alert=lambda *_a, **_kw: (False, True),
+            ntfy_send=lambda *_a, **_kw: True,
+            diamond_alert_trust_check=tracker.diamond_alert_trust_check,
+            now_iso=lambda: "2026-12-30T00:00:00Z",
+            LOGGER=SimpleNamespace(info=lambda *_a, **_kw: None),
+        )
+        price_change_alert_guard.install(fake)
+        item = {
+            "loja": "Globaldata",
+            "titulo": "Portátil Lenovo LOQ",
+            "url": "https://example.pt/loq",
+            "preco": 999.0,
+            "stock": True,
+        }
+        assessment = {"status": "ACEITE", "value_score": 122.0, "qualidade_dados": "ALTA"}
+        settings = {"alerta_min_tier": "DIAMANTE", "min_value_score_alerta": 120.0, "alerta_queda_preco_eur": 5.0}
+        with patch.object(fake, "ntfy_send", return_value=True) as send_mock:
+            sent, suppressed = fake.maybe_alert(
+                {"alert_state": {}, "offers": {}},
+                item,
+                {"os_status": "unknown", "price_page_confidence": "HIGH"},
+                assessment,
+                "DIAMANTE",
+                {"price": 1099.0},
+                item["url"],
+                settings,
+            )
+        self.assertFalse(sent)
+        self.assertTrue(suppressed)
+        send_mock.assert_not_called()
+
+    def test_campaign_auto_keys_normalized_on_read(self):
+        fake_learning = {"schema_version": 2, "stores": {}}
+        with patch.object(tracker, "LEARNING", fake_learning):
+            tracker.record_discovery_yield("TestStore", "campaign:auto_promo", 2, 0)
+            tracker.record_discovery_yield("TestStore", "campaign:auto_promo", 2, 0)
+            self.assertEqual(tracker.discovery_score("TestStore", "campaign:auto_deadbeef"), 0.0)
+            self.assertEqual(
+                promotion_guard._discovery_attempts(tracker, "TestStore", "campaign:auto_deadbeef"),
+                2,
+            )
+
+    def test_market_disagreement_ignores_failed_refreshes(self):
+        records = [
+            {
+                "item": {"loja": "StoreA", "ean": "4711636569217", "preco": 1200.0, "detail_source": "live"},
+                "spec": {},
+            },
+            {
+                "item": {"loja": "StoreB", "ean": "4711636569217", "preco": 1500.0, "detail_source": "identity_refresh_failed"},
+                "spec": {},
+            },
+        ]
+        summary = market_guard.mark_unresolved_market_disagreements(records, {})
+        self.assertEqual(summary, {"groups": 0, "offers": 0})
+        self.assertNotIn("market_price_disagreement", records[0]["spec"])
+
+    def test_enrich_detects_sibling_availability_outside_product_info(self):
+        html = """
+        <html>
+          <head>
+            <script type="application/ld+json">
+              {
+                "@context": "https://schema.org",
+                "@type": "Product",
+                "name": "Portátil Gaming ASUS TUF F16 RTX 5060 16GB DDR5 1TB SSD",
+                "url": "https://example.pt/portatil-asus-tuf-f16",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "1199.00",
+                  "availability": "https://schema.org/InStock"
+                }
+              }
+            </script>
+          </head>
+          <body>
+            <div class="product-info"><h1>Portátil Gaming ASUS TUF F16 RTX 5060 16GB DDR5 1TB SSD</h1></div>
+            <div class="availability">Esgotado</div>
+            <footer>Em stock noutra loja</footer>
+          </body>
+        </html>
+        """
+        resp = SimpleNamespace(status_code=200, text=html, url="https://example.pt/portatil-asus-tuf-f16")
+        with patch.object(tracker, "adaptive_fetch", return_value=(resp, "direct", "ok")), patch.object(
+            tracker, "record_result"
+        ):
+            result, err = tracker.enrich(
+                {"loja": "LojaTeste", "url": resp.url, "titulo": "Portátil ASUS TUF F16", "preco": 1199.0},
+                {"category_urls": []},
+            )
+        self.assertIsNone(err["error"])
+        self.assertFalse(result["stock"])
 
 
 if __name__ == "__main__":
