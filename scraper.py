@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from urllib.parse import urljoin, urlparse, urlunparse
+from urllib.parse import unquote, urljoin, urlparse, urlunparse
 
 from bs4 import BeautifulSoup
 
@@ -377,6 +377,21 @@ def brand(text: str) -> tuple[str | None, str | None]:
             if re.search(rf"\b{re.escape(child)}\b", value):
                 return parent, child
     return None, None
+
+
+_EXCLUDED_URL_RE = re.compile(
+    r"(?:^|[/?&=_.,-])(?:refurbished|recondicionados?|outlet|open[-_]?box|seminovos?|segunda[-_]?mao|usados?)(?:$|[/?&=_.,-])"
+)
+
+
+def url_is_excluded(url: str) -> bool:
+    """Rejeita URLs de artigos usados/recondicionados/outlet (path ou query string)."""
+    raw = str(url or "").strip()
+    if not raw:
+        return False
+    parsed = urlparse(raw)
+    target = norm(unquote(f"{parsed.path}?{parsed.query}" if parsed.query else parsed.path))
+    return bool(_EXCLUDED_URL_RE.search(target))
 
 
 def eligible(text: str) -> bool:
@@ -1168,7 +1183,7 @@ def canonical_product_url(url: str) -> str:
 
 def _add_candidate(out: list[dict], seen: set[str], item: dict, limit: int) -> None:
     url = canonical_product_url(item.get("url") or "")
-    if not url or url in seen or len(out) >= limit:
+    if not url or url in seen or len(out) >= limit or url_is_excluded(url):
         return
     if item.get("url") != url:
         item = dict(item, url=url)

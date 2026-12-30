@@ -183,6 +183,34 @@ class WortenSkuAndBalancedNewFetchesTests(unittest.TestCase):
         self.assertEqual(product_calls, 3)
         self.assertEqual(fallback_calls, 1)
 
+    def test_url_is_excluded_blocks_refurbished_query_and_paths(self):
+        self.assertTrue(
+            scraper.url_is_excluded(
+                "https://www.pccomponentes.pt/portatil-lenovo-ideapad-slim-3-15-6-amd-ryzen-7-5825u-16gb-512gb-ssd-sem-sistema-operativo-pt?refurbished=like-new"
+            )
+        )
+        self.assertTrue(
+            scraper.url_is_excluded(
+                "https://www.clickfiel.pt/categorias/computadores/portateis/portateis-recondicionados/portatil-lenovo"
+            )
+        )
+        self.assertTrue(
+            scraper.url_is_excluded("https://www.worten.pt/produtos/portatil-asus-outlet-8676209")
+        )
+        self.assertTrue(
+            scraper.url_is_excluded("https://example.test/p?condition=open-box")
+        )
+        self.assertFalse(
+            scraper.url_is_excluded(
+                "https://www.worten.pt/produtos/portatil-gaming-asus-v16-5060a-intel-core-7-240h-rtx-5060-8676209"
+            )
+        )
+        self.assertFalse(
+            scraper.url_is_excluded(
+                "https://www.pccomponentes.pt/portatil-acer-nitro-v-16-amd-ryzen-7-260-16gb-512gb-ssd-rtx-5050"
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

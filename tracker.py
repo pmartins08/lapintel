@@ -1171,6 +1171,7 @@ def scan_store(cat: dict, config: dict, settings: dict) -> tuple[list[dict], dic
                     not error.get("error")
                     and item.get("preco") is not None
                     and scraper.eligible(item.get("titulo", ""))
+                    and not scraper.url_is_excluded(item.get("url", ""))
                 ):
                     if _merge_candidate(candidates, item, "sitemap"):
                         stat["fontes_descoberta"]["sitemap"] += 1
@@ -2228,6 +2229,7 @@ def main() -> dict:
                 and price is not None
                 and min_price <= float(price) <= hard
                 and scraper.eligible(item.get("titulo", ""))
+                and not scraper.url_is_excluded(url)
             ):
                 seen.add(url)
                 clean.append(item)
