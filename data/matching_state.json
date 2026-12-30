@@ -1,6 +1,168 @@
 {
-  "conflicting_pairs": 80,
+  "conflicting_pairs": 85,
   "conflicts": [
+    {
+      "fields": [
+        "armazenamento_tb"
+      ],
+      "identifier": "04711636514255",
+      "identifier_type": "ean",
+      "left_store": "Tek4life",
+      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
+      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul",
+      "level": "NAO_FUNDIR",
+      "reason": "identificador forte contradiz configuração técnica",
+      "right_store": "Clickfiel",
+      "right_title": "Portátil ASUS Vivobook 14 F1407QA 14\" WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+      "right_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Tek4life",
+      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
+      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Clickfiel",
+      "right_title": "Portátil Asus VivoBook A14 OLED UX3407QA 14\" WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 32GB | 512GB | Adreno | W11",
+      "right_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Asus-VivoBook-A14-OLED-UX3407QA-14-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-32GB-512GB-Adreno-W11-UX3407QA-X1PAOHDGB-4711387864982"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Tek4life",
+      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
+      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Clickfiel",
+      "right_title": "Portátil ASUS Zenbook A16 UX3607QA 16\" WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+      "right_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Zenbook-A16-UX3607QA-16-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB18L1-M004T0-4711636605144"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Tek4life",
+      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
+      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Darty",
+      "right_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PCOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
+      "right_url": "https://darty.pt/products/computador-portatil-asus-zenbook-a14-ux3407qa-x1pcohdgb1-14-snapdragon-x-x1-26-100-16gb-512gb-ssd-4711636385770"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Tek4life",
+      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
+      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "FNAC",
+      "right_title": "Computador Portátil Asus Vivobook S14 Flip TP5408QA-U2038W | Tátil OLED 14\" | Qualcomm® Snapdragon® X - X1-26-100 | 16GB | 256GB SSD",
+      "right_url": "https://www.fnac.pt/Computador-Portatil-Asus-Vivobook-S14-Flip-TP5408QA-U2038W-Tatil-OLED-14-Qualcomm-Snapdragon-X-X1-26-100-16GB-256GB-SSD-Computador-Portatil-Computador-Portatil/a14840280"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Tek4life",
+      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
+      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "FNAC",
+      "right_title": "Computador Portátil Asus Zenbook 14 UX3480QA-X1PCOHDGB01 | OLED 14\" | Qualcomm® Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
+      "right_url": "https://www.fnac.pt/ASUS-ZB-14-X1-16-512-BG-Computador-Portatil-Computador-Portatil/a14827589"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Tek4life",
+      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
+      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Darty",
+      "right_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PAOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 32GB | 512GB SSD",
+      "right_url": "https://darty.pt/products/asus-zb-a14-o-ux3407-x-x1-26-32-512"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Tek4life",
+      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
+      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Darty",
+      "right_title": "Computador Portátil Asus Vivobook 16 F1607QA-X1ALHDAB1 Copilot+ | 16\" | Snapdragon® X1-26-100 | 16GB | 1TB SSD",
+      "right_url": "https://darty.pt/products/computador-portatil-asus-vivobook-16-f1607qa-x1alhdab1-copilot-16-snapdragon-x1-26-100-16gb-1tb-ssd-4711387955871"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Tek4life",
+      "left_title": "Portátil Lenovo LOQ Gaming 15IRX10-244 15.6\" i7 16GB/512GB RTX 5060 Cinzento s/ Sistema Operativo",
+      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15irx10-244-15-6-i7-16gb-512gb-rtx-5060-cinzento-s-sistema-operativo",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "FNAC",
+      "right_title": "Computador Portátil Gaming Lenovo LOQ 15IRX10-423 | 15,6'' | NVIDIA® GeForce RTX™ 5060 | AMD Ryzen™ 7 250 | 16GB | 1TB SSD",
+      "right_url": "https://www.fnac.pt/LENOVO-LOQ-15AHP10-R7-16-1-5060-Computador-Portatil-Computador-Portatil-Gaming/a14603774"
+    },
+    {
+      "fields": [
+        "armazenamento_tb"
+      ],
+      "identifier": "00199276276148",
+      "identifier_type": "ean",
+      "left_store": "Clickfiel",
+      "left_title": "Portátil Lenovo LOQ 15AHP9-148 15.6\" FHD 144Hz | AMD Ryzen 7 7445HS | 16GB | 512GB | RTX 3050 | FreeDos",
+      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Lenovo-LOQ-15AHP9-148-15-6-FHD-144Hz-AMD-Ryzen-7-7445HS-16GB-512GB-RTX-3050-FreeDos-83DX00FKPG-0199276276148",
+      "level": "NAO_FUNDIR",
+      "reason": "identificador forte contradiz configuração técnica",
+      "right_store": "UPTECHBOX",
+      "right_title": "Portátil Gaming Lenovo LOQ 15AHP9 — Ryzen 7 7445HS + RTX 3050 6GB | 16GB DDR5 | 512GB SSD | 15.6\" 144Hz G-SYNC | Sem OS",
+      "right_url": "https://www.uptechbox.com/products/portatil-gaming-lenovo-loq-15ahp9-ryzen-7-7445hs-rtx-3050-6gb-16gb-ddr5-512gb-ssd-15-6-144hz-g-sync-sem-os"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Clickfiel",
+      "left_title": "Portátil Lenovo LOQ 15AHP9-148 15.6\" FHD 144Hz | AMD Ryzen 7 7445HS | 16GB | 512GB | RTX 3050 | FreeDos",
+      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Lenovo-LOQ-15AHP9-148-15-6-FHD-144Hz-AMD-Ryzen-7-7445HS-16GB-512GB-RTX-3050-FreeDos-83DX00FKPG-0199276276148",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Darty",
+      "right_title": "Computador Portátil Gaming Lenovo LOQ 15AHP9-202 | 15,6'' | NVIDIA GeForce RTX™3050 | AMD Ryzen™ 7 7445HS | 16GB | 512GB SSD",
+      "right_url": "https://darty.pt/products/computador-portatil-gaming-lenovo-loq-15ahp9-202-15-6-nvidia-geforce-rtx-3050-amd-ryzen-7-7445hs-16gb-512gb-ssd-0199276824202"
+    },
+    {
+      "fields": [
+        "ram_gb"
+      ],
+      "identifier": "00199276818348",
+      "identifier_type": "ean",
+      "left_store": "Tek4life",
+      "left_title": "Portátil Lenovo LOQ Gaming 15AHP10-348 15.6\" R7-250 16GB/512GB RTX5050 Cinzento s/ Sistema Operativo",
+      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15ahp10-348-15-6-r7-250-16gb-512gb-rtx5050-cinzento-s-sistema-operativo",
+      "level": "NAO_FUNDIR",
+      "reason": "identificador forte contradiz configuração técnica",
+      "right_store": "UPTECHBOX",
+      "right_title": "Portatil Lenovo LOQ 15AHP10 - AMD Ryzen 7 250 + RTX 5050 | 16GB DDR5 | 512GB SSD | 15.6\"FHD | S/SO",
+      "right_url": "https://www.uptechbox.com/products/portatil-lenovo-loq-15ahp10-amd-ryzen-7-250-rtx-5050-16gb-ddr5-512gb-ssd-15-6fhd-s-so"
+    },
     {
       "fields": [],
       "identifier": null,
@@ -30,17 +192,32 @@
       "right_url": "https://www.uptechbox.com/products/portatil-lenovo-loq-15ahp10-amd-ryzen-7-250-rtx-5050-16gb-ddr5-512gb-ssd-15-6fhd-s-so"
     },
     {
+      "fields": [
+        "armazenamento_tb"
+      ],
+      "identifier": "00199276276148",
+      "identifier_type": "ean",
+      "left_store": "Tek4life",
+      "left_title": "Portátil Lenovo LOQ Gaming 15AHP9-148 15.6\" R7 16GB/512GB RTX 3050 Cinzento s/ Sistema Operativo",
+      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15ahp9-148-15-6-r7-16gb-512gb-rtx-3050-cinzento-s-sistema-operativo",
+      "level": "NAO_FUNDIR",
+      "reason": "identificador forte contradiz configuração técnica",
+      "right_store": "UPTECHBOX",
+      "right_title": "Portátil Gaming Lenovo LOQ 15AHP9 — Ryzen 7 7445HS + RTX 3050 6GB | 16GB DDR5 | 512GB SSD | 15.6\" 144Hz G-SYNC | Sem OS",
+      "right_url": "https://www.uptechbox.com/products/portatil-gaming-lenovo-loq-15ahp9-ryzen-7-7445hs-rtx-3050-6gb-16gb-ddr5-512gb-ssd-15-6-144hz-g-sync-sem-os"
+    },
+    {
       "fields": [],
       "identifier": null,
       "identifier_type": null,
       "left_store": "Tek4life",
-      "left_title": "Portátil Lenovo IdeaPad Slim 5 15Q8Y11-715 15.3\" Snapdragon X2 Plus 16GB/1TB Windows 11 Cinzento",
-      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-5-15q8y11-715-15-3-snapdragon-x2-plus-16gb-1tb-windows-11-cinzento",
+      "left_title": "Portátil Lenovo LOQ Gaming 15AHP9-148 15.6\" R7 16GB/512GB RTX 3050 Cinzento s/ Sistema Operativo",
+      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15ahp9-148-15-6-r7-16gb-512gb-rtx-3050-cinzento-s-sistema-operativo",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
-      "right_store": "UPTECHBOX",
-      "right_title": "Portatil Lenovo IdeaPad Slim 5 15Q8Y11",
-      "right_url": "https://www.uptechbox.com/products/portatil-lenovo-ideapad-slim-5-15q8y11"
+      "right_store": "Auchan",
+      "right_title": "PORTÁTIL GAMING LENOVO LOQ 15AHP9 (15.6\" RYZEN 7 16GB 512GB SSD NVIDIA RTX 3050)",
+      "right_url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-gaming-lenovo-loq-15ahp9-%2815.6-ryzen-7-16gb-512gb-ssd-nvidia-rtx-3050%29/4070897.html"
     },
     {
       "fields": [
@@ -66,9 +243,9 @@
       "left_url": "https://www.globaldata.pt/portatil-lenovo-ideapad-slim-3-15abr8-548-15.6-r7-5825u-16gb-ddr4-512gb-fhd-radeon-graphics-sem-carregador/82XM01DAPG.html",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
-      "right_store": "Auchan",
-      "right_title": "PORTÁTIL LENOVO IDEAPAD SLIM 3 15ABR8-548 (15.6'' AMD RYZEN 7 RAM: 16GB 512GB)",
-      "right_url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-lenovo-ideapad-slim-3-15abr8-548-%2815.6-amd-ryzen-7-ram-16gb-512gb%29/4083526.html"
+      "right_store": "FNAC",
+      "right_title": "Computador Portátil Lenovo IdeaPad Slim 3 15ABR8-205 | 15,6'' | AMD Ryzen™ 7 5825U | 16GB | 512GB SSD",
+      "right_url": "https://www.fnac.pt/LENOVO-IPS3-15ABR8-R7-16-512-SC-Computador-Portatil-Computador-Portatil/a14737473"
     },
     {
       "fields": [],
@@ -79,9 +256,9 @@
       "left_url": "https://www.globaldata.pt/portatil-lenovo-ideapad-slim-3-15abr8-548-15.6-r7-5825u-16gb-ddr4-512gb-fhd-radeon-graphics-sem-carregador/82XM01DAPG.html",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
-      "right_store": "FNAC",
-      "right_title": "Computador Portátil Lenovo IdeaPad Slim 3 15ABR8-205 | 15,6'' | AMD Ryzen™ 7 5825U | 16GB | 512GB SSD",
-      "right_url": "https://www.fnac.pt/LENOVO-IPS3-15ABR8-R7-16-512-SC-Computador-Portatil-Computador-Portatil/a14737473"
+      "right_store": "Auchan",
+      "right_title": "PORTÁTIL LENOVO IDEAPAD SLIM 3 15ABR8-548 (15.6'' AMD RYZEN 7 RAM: 16GB 512GB)",
+      "right_url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-lenovo-ideapad-slim-3-15abr8-548-%2815.6-amd-ryzen-7-ram-16gb-512gb%29/4083526.html"
     },
     {
       "fields": [
@@ -121,9 +298,9 @@
       "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Lenovo-IdeaPad-Slim-3-15ABR8-548-15-6-FHD-AMD-Ryzen-7-5825U-16GB-512GB-Radeon-Graphics-Sem-SO-82XM01DAPG-0199276801548",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
-      "right_store": "Auchan",
-      "right_title": "PORTÁTIL LENOVO IDEAPAD SLIM 3 15ABR8-548 (15.6'' AMD RYZEN 7 RAM: 16GB 512GB)",
-      "right_url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-lenovo-ideapad-slim-3-15abr8-548-%2815.6-amd-ryzen-7-ram-16gb-512gb%29/4083526.html"
+      "right_store": "FNAC",
+      "right_title": "Computador Portátil Lenovo IdeaPad Slim 3 15ABR8-205 | 15,6'' | AMD Ryzen™ 7 5825U | 16GB | 512GB SSD",
+      "right_url": "https://www.fnac.pt/LENOVO-IPS3-15ABR8-R7-16-512-SC-Computador-Portatil-Computador-Portatil/a14737473"
     },
     {
       "fields": [],
@@ -134,9 +311,9 @@
       "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Lenovo-IdeaPad-Slim-3-15ABR8-548-15-6-FHD-AMD-Ryzen-7-5825U-16GB-512GB-Radeon-Graphics-Sem-SO-82XM01DAPG-0199276801548",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
-      "right_store": "FNAC",
-      "right_title": "Computador Portátil Lenovo IdeaPad Slim 3 15ABR8-205 | 15,6'' | AMD Ryzen™ 7 5825U | 16GB | 512GB SSD",
-      "right_url": "https://www.fnac.pt/LENOVO-IPS3-15ABR8-R7-16-512-SC-Computador-Portatil-Computador-Portatil/a14737473"
+      "right_store": "Auchan",
+      "right_title": "PORTÁTIL LENOVO IDEAPAD SLIM 3 15ABR8-548 (15.6'' AMD RYZEN 7 RAM: 16GB 512GB)",
+      "right_url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-lenovo-ideapad-slim-3-15abr8-548-%2815.6-amd-ryzen-7-ram-16gb-512gb%29/4083526.html"
     },
     {
       "fields": [
@@ -252,57 +429,29 @@
       "fields": [
         "armazenamento_tb"
       ],
-      "identifier": "00199276801548",
+      "identifier": "00199276811479",
       "identifier_type": "ean",
       "left_store": "Tek4life",
-      "left_title": "Portátil Lenovo IdeaPad Slim 3 15ABR8 15.6\" Ryzen 7 16GB/512GB Cinzento s/ Sistema Operativo",
-      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-3-15abr8-15-6-ryzen-7-16gb-512gb-cinzento-s-sistema-operativo",
+      "left_title": "Portátil Lenovo Ideapad Slim 3 14IWC11-479 14\" i7-350 16GB/512GB Cinzento s/ Sistema Operativo",
+      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-3-14iwc11-479-14-i7-350-16gb-512gb-cinzento-s-sistema-operativo",
       "level": "NAO_FUNDIR",
       "reason": "identificador forte contradiz configuração técnica",
       "right_store": "UPTECHBOX",
-      "right_title": "Portátil Lenovo IdeaPad Slim 3 15ABR8 — AMD Ryzen 7 5825U | 16GB DDR4 | 512GB SSD | 15.6\" FHD | S/SO",
-      "right_url": "https://www.uptechbox.com/products/portatil-lenovo-ideapad-slim-3-amd-ryzen-7-5825u-16gb-ddr5-1tb-ssd-15-6fhd-s-so"
+      "right_title": "Portatil Lenovo IdeaPad Slim 3i 14IWC11 - Intel Core 7 350 | 16GB DDR5 | 512GB SSD | 14\" WUXGA | S/SO",
+      "right_url": "https://www.uptechbox.com/products/portatil-lenovo-ideapad-slim-3i-14iwc11-intel-core-7-350-16gb-ddr5-512gb-ssd-14-wuxga-s-so"
     },
     {
       "fields": [],
       "identifier": null,
       "identifier_type": null,
       "left_store": "Tek4life",
-      "left_title": "Portátil Lenovo Ideapad Slim 3 15IWC11-746 15.3\" i7-350 16GB/512GB Cinzento s/ Sistema Operativo",
-      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-3-15iwc11-746-15-3-i7-350-16gb-512gb-cinzento-s-sistema-operativo",
+      "left_title": "Portátil Lenovo IdeaPad Slim 3 15Q8X10 15.3\" Snapdragon X X1-26-100 16GB/512GB Windows 11 Home Cinzento",
+      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-3-15q8x10-15-3-snapdragon-x-16gb-512gb-windows-11-home-cinzento",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
       "right_store": "FNAC",
-      "right_title": "Computador Portátil Lenovo \tIdeaPad Slim 3 15IWC11-169 | 15,3'' | Intel® Core™ 7 350 | 16GB | 512GB SSD",
-      "right_url": "https://www.fnac.pt/Computador-Portatil-Lenovo-IdeaPad-Slim-3-15IWC11-169-15-3-Intel-Core-7-350-16GB-512GB-SSD-Computador-Portatil-Computador-Portatil/a14603788"
-    },
-    {
-      "fields": [
-        "armazenamento_tb"
-      ],
-      "identifier": "00199276801746",
-      "identifier_type": "ean",
-      "left_store": "Tek4life",
-      "left_title": "Portátil Lenovo Ideapad Slim 3 15IWC11-746 15.3\" i7-350 16GB/512GB Cinzento s/ Sistema Operativo",
-      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-3-15iwc11-746-15-3-i7-350-16gb-512gb-cinzento-s-sistema-operativo",
-      "level": "NAO_FUNDIR",
-      "reason": "identificador forte contradiz configuração técnica",
-      "right_store": "UPTECHBOX",
-      "right_title": "Portátil Lenovo IdeaPad Slim 3 15IWC11 - Intel 7 350 | 16GB DDR5 | 512GB SSD | 15.3\"FHD+ | S/SO",
-      "right_url": "https://www.uptechbox.com/products/portatil-lenovo-ideapad-slim-3-15iwc11-intel-7-350-16gb-ddr5-512gb-ssd-15-3fhd-s-so"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Tek4life",
-      "left_title": "Portátil Lenovo Ideapad Slim 3 15IWC11-746 15.3\" i7-350 16GB/512GB Cinzento s/ Sistema Operativo",
-      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-3-15iwc11-746-15-3-i7-350-16gb-512gb-cinzento-s-sistema-operativo",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "Darty",
-      "right_title": "Computador Portátil Lenovo \tIdeaPad Slim 3 15IWC11-169 | 15,3'' | Intel® Core™ 7 350 | 16GB | 512GB SSD",
-      "right_url": "https://darty.pt/products/computador-portatil-lenovo-ideapad-slim-3-15iwc11-169-15-3-intel-core-7-350-16gb-512gb-ssd-0199276826169"
+      "right_title": "Computador Portátil Lenovo IdeaPad 5 2-in-1 14Q8X9-172 | Copilot+ PC | OLED 14\" | Snapdragon X1-26-100 | 16GB | 512GB SSD + Pen",
+      "right_url": "https://www.fnac.pt/LENOVO-IP5-OLED-X1-16-512-PEN-SC-Computador-Portatil-Computador-Portatil/a14832451"
     },
     {
       "fields": [
@@ -350,12 +499,27 @@
       "right_url": "https://www.uptechbox.com/products/portatil-asus-vivobook-18-m1807ga-amd-ryzen-ai-7-445-32gb-ddr5-512gb-ssd-18wuxga-s-so"
     },
     {
+      "fields": [
+        "ram_gb"
+      ],
+      "identifier": "04711636629720",
+      "identifier_type": "ean",
+      "left_store": "Tek4life",
+      "left_title": "Portátil Asus VivoBook S16 M3607GA 16\" R7-445 AI 32GB/512GB Cinzento s/ Sistema Operativo",
+      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-s16-m3607ga-16-r7-445-ai-32gb-512gb-cinzento-s-sistema-operativo",
+      "level": "NAO_FUNDIR",
+      "reason": "identificador forte contradiz configuração técnica",
+      "right_store": "UPTECHBOX",
+      "right_title": "Portatil Asus Vivobook 16 OLED M3607GA - AMD Ryzen AI 7 | 32GB DDR5 | 512GB SSD | 16\" OLED | S/SO",
+      "right_url": "https://www.uptechbox.com/products/portatil-asus-vivobook-18-m3607ga-amd-ryzen-ai-7-32gb-ddr5-512gb-ssd-16oled-s-so"
+    },
+    {
       "fields": [],
       "identifier": null,
       "identifier_type": null,
       "left_store": "Clickfiel",
-      "left_title": "Portátil Asus VivoBook A14 OLED UX3407QA 14\" WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 32GB | 512GB | Adreno | W11",
-      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Asus-VivoBook-A14-OLED-UX3407QA-14-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-32GB-512GB-Adreno-W11-UX3407QA-X1PAOHDGB-4711387864982",
+      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
       "right_store": "Darty",
@@ -367,13 +531,80 @@
       "identifier": null,
       "identifier_type": null,
       "left_store": "Clickfiel",
+      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "FNAC",
+      "right_title": "Computador Portátil Asus Vivobook S14 Flip TP5408QA-U2038W | Tátil OLED 14\" | Qualcomm® Snapdragon® X - X1-26-100 | 16GB | 256GB SSD",
+      "right_url": "https://www.fnac.pt/Computador-Portatil-Asus-Vivobook-S14-Flip-TP5408QA-U2038W-Tatil-OLED-14-Qualcomm-Snapdragon-X-X1-26-100-16GB-256GB-SSD-Computador-Portatil-Computador-Portatil/a14840280"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Clickfiel",
+      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "FNAC",
+      "right_title": "Computador Portátil Asus Zenbook 14 UX3480QA-X1PCOHDGB01 | OLED 14\" | Qualcomm® Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
+      "right_url": "https://www.fnac.pt/ASUS-ZB-14-X1-16-512-BG-Computador-Portatil-Computador-Portatil/a14827589"
+    },
+    {
+      "fields": [
+        "armazenamento_tb"
+      ],
+      "identifier": "04711636514255",
+      "identifier_type": "ean",
+      "left_store": "Clickfiel",
+      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255",
+      "level": "NAO_FUNDIR",
+      "reason": "identificador forte contradiz configuração técnica",
+      "right_store": "UPTECHBOX",
+      "right_title": "Portátil Asus Vivobook F1407QA - Qualcomm Snapdragon X X1 | 16GB DDR5 | 1TB SSD | 14\"WUXGA | Windows 11 Home",
+      "right_url": "https://www.uptechbox.com/products/portatil-asus-vivobook-f1407qa-qualcomm-snapdragon-x-x1-16gb-ddr5-1tb-ssd-14wuxga-windows-11-home"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Clickfiel",
+      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Darty",
+      "right_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PAOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 32GB | 512GB SSD",
+      "right_url": "https://darty.pt/products/asus-zb-a14-o-ux3407-x-x1-26-32-512"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Clickfiel",
+      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Darty",
+      "right_title": "Computador Portátil Asus Vivobook 16 F1607QA-X1ALHDAB1 Copilot+ | 16\" | Snapdragon® X1-26-100 | 16GB | 1TB SSD",
+      "right_url": "https://darty.pt/products/computador-portatil-asus-vivobook-16-f1607qa-x1alhdab1-copilot-16-snapdragon-x1-26-100-16gb-1tb-ssd-4711387955871"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Clickfiel",
       "left_title": "Portátil Asus VivoBook A14 OLED UX3407QA 14\" WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 32GB | 512GB | Adreno | W11",
       "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Asus-VivoBook-A14-OLED-UX3407QA-14-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-32GB-512GB-Adreno-W11-UX3407QA-X1PAOHDGB-4711387864982",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
-      "right_store": "Tek4life",
-      "right_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
-      "right_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul"
+      "right_store": "Darty",
+      "right_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PCOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
+      "right_url": "https://darty.pt/products/computador-portatil-asus-zenbook-a14-ux3407qa-x1pcohdgb1-14-snapdragon-x-x1-26-100-16gb-512gb-ssd-4711636385770"
     },
     {
       "fields": [],
@@ -445,252 +676,38 @@
       "right_url": "https://www.uptechbox.com/products/portatil-asus-vivobook-18-m3607ga-amd-ryzen-ai-7-32gb-ddr5-512gb-ssd-16oled-s-so"
     },
     {
-      "fields": [
-        "armazenamento_tb"
-      ],
-      "identifier": "00199276276148",
-      "identifier_type": "ean",
-      "left_store": "Clickfiel",
-      "left_title": "Portátil Lenovo LOQ 15AHP9-148 15.6“ FHD 144Hz | AMD Ryzen 7 7445HS | 16GB | 512GB | RTX 3050 | FreeDos",
-      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Lenovo-LOQ-15AHP9-148-15-6-FHD-144Hz-AMD-Ryzen-7-7445HS-16GB-512GB-RTX-3050-FreeDos-83DX00FKPG-0199276276148",
-      "level": "NAO_FUNDIR",
-      "reason": "identificador forte contradiz configuração técnica",
-      "right_store": "UPTECHBOX",
-      "right_title": "Portátil Gaming Lenovo LOQ 15AHP9 — Ryzen 7 7445HS + RTX 3050 6GB | 16GB DDR5 | 512GB SSD | 15.6\" 144Hz G-SYNC | Sem OS",
-      "right_url": "https://www.uptechbox.com/products/portatil-gaming-lenovo-loq-15ahp9-ryzen-7-7445hs-rtx-3050-6gb-16gb-ddr5-512gb-ssd-15-6-144hz-g-sync-sem-os"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Clickfiel",
-      "left_title": "Portátil Lenovo LOQ 15AHP9-148 15.6“ FHD 144Hz | AMD Ryzen 7 7445HS | 16GB | 512GB | RTX 3050 | FreeDos",
-      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Lenovo-LOQ-15AHP9-148-15-6-FHD-144Hz-AMD-Ryzen-7-7445HS-16GB-512GB-RTX-3050-FreeDos-83DX00FKPG-0199276276148",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "Darty",
-      "right_title": "Computador Portátil Gaming Lenovo LOQ 15AHP9-202 | 15,6'' | NVIDIA GeForce RTX™3050 | AMD Ryzen™ 7 7445HS | 16GB | 512GB SSD",
-      "right_url": "https://darty.pt/products/computador-portatil-gaming-lenovo-loq-15ahp9-202-15-6-nvidia-geforce-rtx-3050-amd-ryzen-7-7445hs-16gb-512gb-ssd-0199276824202"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Darty",
-      "left_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PCOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
-      "left_url": "https://darty.pt/products/computador-portatil-asus-zenbook-a14-ux3407qa-x1pcohdgb1-14-snapdragon-x-x1-26-100-16gb-512gb-ssd-4711636385770",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "Tek4life",
-      "right_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
-      "right_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Darty",
-      "left_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PCOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
-      "left_url": "https://darty.pt/products/computador-portatil-asus-zenbook-a14-ux3407qa-x1pcohdgb1-14-snapdragon-x-x1-26-100-16gb-512gb-ssd-4711636385770",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "Clickfiel",
-      "right_title": "Portátil ASUS Vivobook 14 F1407QA 14“ WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
-      "right_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Darty",
-      "left_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PCOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
-      "left_url": "https://darty.pt/products/computador-portatil-asus-zenbook-a14-ux3407qa-x1pcohdgb1-14-snapdragon-x-x1-26-100-16gb-512gb-ssd-4711636385770",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "Clickfiel",
-      "right_title": "Portátil ASUS Zenbook A16 UX3607QA 16“ WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
-      "right_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Zenbook-A16-UX3607QA-16-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB18L1-M004T0-4711636605144"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Darty",
-      "left_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PCOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
-      "left_url": "https://darty.pt/products/computador-portatil-asus-zenbook-a14-ux3407qa-x1pcohdgb1-14-snapdragon-x-x1-26-100-16gb-512gb-ssd-4711636385770",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "FNAC",
-      "right_title": "Computador Portátil Asus Vivobook S14 Flip TP5408QA-U2038W | Tátil OLED 14\" | Qualcomm® Snapdragon® X - X1-26-100 | 16GB | 256GB SSD",
-      "right_url": "https://www.fnac.pt/Computador-Portatil-Asus-Vivobook-S14-Flip-TP5408QA-U2038W-Tatil-OLED-14-Qualcomm-Snapdragon-X-X1-26-100-16GB-256GB-SSD-Computador-Portatil-Computador-Portatil/a14840280"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Darty",
-      "left_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PCOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
-      "left_url": "https://darty.pt/products/computador-portatil-asus-zenbook-a14-ux3407qa-x1pcohdgb1-14-snapdragon-x-x1-26-100-16gb-512gb-ssd-4711636385770",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "FNAC",
-      "right_title": "Computador Portátil Asus Zenbook 14 UX3480QA-X1PCOHDGB01 | OLED 14\" | Qualcomm® Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
-      "right_url": "https://www.fnac.pt/ASUS-ZB-14-X1-16-512-BG-Computador-Portatil-Computador-Portatil/a14827589"
-    },
-    {
-      "fields": [
-        "armazenamento_tb"
-      ],
-      "identifier": "04711636514255",
-      "identifier_type": "ean",
-      "left_store": "Tek4life",
-      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
-      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul",
-      "level": "NAO_FUNDIR",
-      "reason": "identificador forte contradiz configuração técnica",
-      "right_store": "Clickfiel",
-      "right_title": "Portátil ASUS Vivobook 14 F1407QA 14“ WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
-      "right_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Tek4life",
-      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
-      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "Clickfiel",
-      "right_title": "Portátil ASUS Zenbook A16 UX3607QA 16“ WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
-      "right_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Zenbook-A16-UX3607QA-16-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB18L1-M004T0-4711636605144"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Tek4life",
-      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
-      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "FNAC",
-      "right_title": "Computador Portátil Asus Vivobook S14 Flip TP5408QA-U2038W | Tátil OLED 14\" | Qualcomm® Snapdragon® X - X1-26-100 | 16GB | 256GB SSD",
-      "right_url": "https://www.fnac.pt/Computador-Portatil-Asus-Vivobook-S14-Flip-TP5408QA-U2038W-Tatil-OLED-14-Qualcomm-Snapdragon-X-X1-26-100-16GB-256GB-SSD-Computador-Portatil-Computador-Portatil/a14840280"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Tek4life",
-      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
-      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "FNAC",
-      "right_title": "Computador Portátil Asus Zenbook 14 UX3480QA-X1PCOHDGB01 | OLED 14\" | Qualcomm® Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
-      "right_url": "https://www.fnac.pt/ASUS-ZB-14-X1-16-512-BG-Computador-Portatil-Computador-Portatil/a14827589"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Tek4life",
-      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
-      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "Darty",
-      "right_title": "Computador Portátil Asus Vivobook 16 F1607QA-X1ALHDAB1 Copilot+ | 16\" | Snapdragon® X1-26-100 | 16GB | 1TB SSD",
-      "right_url": "https://darty.pt/products/computador-portatil-asus-vivobook-16-f1607qa-x1alhdab1-copilot-16-snapdragon-x1-26-100-16gb-1tb-ssd-4711387955871"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Tek4life",
-      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14\" Snapdragon X X1-26-100 16GB/1TB Windows 11 Azul",
-      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-f1407qa-14-snapdragon-x-x1-26-100-16gb-1tb-windows-11-azul",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "Darty",
-      "right_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PAOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 32GB | 512GB SSD",
-      "right_url": "https://darty.pt/products/asus-zb-a14-o-ux3407-x-x1-26-32-512"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Auchan",
-      "left_title": "PORTÁTIL GAMING LENOVO LOQ 15AHP9 (15.6\" RYZEN 7 16GB 512GB SSD NVIDIA RTX 3050)",
-      "left_url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-gaming-lenovo-loq-15ahp9-%2815.6-ryzen-7-16gb-512gb-ssd-nvidia-rtx-3050%29/4070897.html",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "UPTECHBOX",
-      "right_title": "Portátil Gaming Lenovo LOQ 15AHP9 — Ryzen 7 7445HS + RTX 3050 6GB | 16GB DDR5 | 512GB SSD | 15.6\" 144Hz G-SYNC | Sem OS",
-      "right_url": "https://www.uptechbox.com/products/portatil-gaming-lenovo-loq-15ahp9-ryzen-7-7445hs-rtx-3050-6gb-16gb-ddr5-512gb-ssd-15-6-144hz-g-sync-sem-os"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Auchan",
-      "left_title": "PORTÁTIL GAMING LENOVO LOQ 15AHP9 (15.6\" RYZEN 7 16GB 512GB SSD NVIDIA RTX 3050)",
-      "left_url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-gaming-lenovo-loq-15ahp9-%2815.6-ryzen-7-16gb-512gb-ssd-nvidia-rtx-3050%29/4070897.html",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "Tek4life",
-      "right_title": "Portátil Lenovo LOQ Gaming 15AHP9-148 15.6\" R7 16GB/512GB RTX 3050 Cinzento s/ Sistema Operativo",
-      "right_url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15ahp9-148-15-6-r7-16gb-512gb-rtx-3050-cinzento-s-sistema-operativo"
-    },
-    {
-      "fields": [
-        "armazenamento_tb"
-      ],
-      "identifier": "00199276276148",
-      "identifier_type": "ean",
-      "left_store": "UPTECHBOX",
-      "left_title": "Portátil Gaming Lenovo LOQ 15AHP9 — Ryzen 7 7445HS + RTX 3050 6GB | 16GB DDR5 | 512GB SSD | 15.6\" 144Hz G-SYNC | Sem OS",
-      "left_url": "https://www.uptechbox.com/products/portatil-gaming-lenovo-loq-15ahp9-ryzen-7-7445hs-rtx-3050-6gb-16gb-ddr5-512gb-ssd-15-6-144hz-g-sync-sem-os",
-      "level": "NAO_FUNDIR",
-      "reason": "identificador forte contradiz configuração técnica",
-      "right_store": "Tek4life",
-      "right_title": "Portátil Lenovo LOQ Gaming 15AHP9-148 15.6\" R7 16GB/512GB RTX 3050 Cinzento s/ Sistema Operativo",
-      "right_url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15ahp9-148-15-6-r7-16gb-512gb-rtx-3050-cinzento-s-sistema-operativo"
-    },
-    {
       "fields": [],
       "identifier": null,
       "identifier_type": null,
       "left_store": "UPTECHBOX",
-      "left_title": "Portátil Gaming Lenovo LOQ 15AHP9 — Ryzen 7 7445HS + RTX 3050 6GB | 16GB DDR5 | 512GB SSD | 15.6\" 144Hz G-SYNC | Sem OS",
-      "left_url": "https://www.uptechbox.com/products/portatil-gaming-lenovo-loq-15ahp9-ryzen-7-7445hs-rtx-3050-6gb-16gb-ddr5-512gb-ssd-15-6-144hz-g-sync-sem-os",
+      "left_title": "Portatil Lenovo IdeaPad Slim 5 15Q8Y11",
+      "left_url": "https://www.uptechbox.com/products/portatil-lenovo-ideapad-slim-5-15q8y11",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
-      "right_store": "Darty",
-      "right_title": "Computador Portátil Gaming Lenovo LOQ 15AHP9-202 | 15,6'' | NVIDIA GeForce RTX™3050 | AMD Ryzen™ 7 7445HS | 16GB | 512GB SSD",
-      "right_url": "https://darty.pt/products/computador-portatil-gaming-lenovo-loq-15ahp9-202-15-6-nvidia-geforce-rtx-3050-amd-ryzen-7-7445hs-16gb-512gb-ssd-0199276824202"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Tek4life",
-      "left_title": "Portátil Lenovo LOQ Gaming 15IRX10-244 15.6\" i7 16GB/512GB RTX 5060 Cinzento s/ Sistema Operativo",
-      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15irx10-244-15-6-i7-16gb-512gb-rtx-5060-cinzento-s-sistema-operativo",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "FNAC",
-      "right_title": "Computador Portátil Gaming Lenovo LOQ 15IRX10-423 | 15,6'' | NVIDIA® GeForce RTX™ 5060 | AMD Ryzen™ 7 250 | 16GB | 1TB SSD",
-      "right_url": "https://www.fnac.pt/LENOVO-LOQ-15AHP10-R7-16-1-5060-Computador-Portatil-Computador-Portatil-Gaming/a14603774"
+      "right_store": "Tek4life",
+      "right_title": "Portátil Lenovo IdeaPad Slim 5 15Q8Y11-715 15.3\" Snapdragon X2 Plus 16GB/1TB Windows 11 Cinzento",
+      "right_url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-5-15q8y11-715-15-3-snapdragon-x2-plus-16gb-1tb-windows-11-cinzento"
     },
     {
       "fields": [],
       "identifier": null,
       "identifier_type": null,
       "left_store": "Clickfiel",
-      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14“ WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
-      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255",
+      "left_title": "Portátil ASUS Zenbook A16 UX3607QA 16\" WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Zenbook-A16-UX3607QA-16-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB18L1-M004T0-4711636605144",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Darty",
+      "right_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PCOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
+      "right_url": "https://darty.pt/products/computador-portatil-asus-zenbook-a14-ux3407qa-x1pcohdgb1-14-snapdragon-x-x1-26-100-16gb-512gb-ssd-4711636385770"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Clickfiel",
+      "left_title": "Portátil ASUS Zenbook A16 UX3607QA 16\" WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Zenbook-A16-UX3607QA-16-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB18L1-M004T0-4711636605144",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
       "right_store": "FNAC",
@@ -702,121 +719,97 @@
       "identifier": null,
       "identifier_type": null,
       "left_store": "Clickfiel",
-      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14“ WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
-      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255",
+      "left_title": "Portátil ASUS Zenbook A16 UX3607QA 16\" WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Zenbook-A16-UX3607QA-16-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB18L1-M004T0-4711636605144",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
       "right_store": "FNAC",
       "right_title": "Computador Portátil Asus Zenbook 14 UX3480QA-X1PCOHDGB01 | OLED 14\" | Qualcomm® Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
       "right_url": "https://www.fnac.pt/ASUS-ZB-14-X1-16-512-BG-Computador-Portatil-Computador-Portatil/a14827589"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Clickfiel",
+      "left_title": "Portátil ASUS Zenbook A16 UX3607QA 16\" WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Zenbook-A16-UX3607QA-16-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB18L1-M004T0-4711636605144",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Darty",
+      "right_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PAOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 32GB | 512GB SSD",
+      "right_url": "https://darty.pt/products/asus-zb-a14-o-ux3407-x-x1-26-32-512"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Clickfiel",
+      "left_title": "Portátil ASUS Zenbook A16 UX3607QA 16\" WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Zenbook-A16-UX3607QA-16-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB18L1-M004T0-4711636605144",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Darty",
+      "right_title": "Computador Portátil Asus Vivobook 16 F1607QA-X1ALHDAB1 Copilot+ | 16\" | Snapdragon® X1-26-100 | 16GB | 1TB SSD",
+      "right_url": "https://darty.pt/products/computador-portatil-asus-vivobook-16-f1607qa-x1alhdab1-copilot-16-snapdragon-x1-26-100-16gb-1tb-ssd-4711387955871"
     },
     {
       "fields": [
         "armazenamento_tb"
       ],
-      "identifier": "04711636514255",
+      "identifier": "00199276819635",
       "identifier_type": "ean",
-      "left_store": "Clickfiel",
-      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14“ WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
-      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255",
+      "left_store": "UPTECHBOX",
+      "left_title": "Portátil Lenovo Yoga Slim 7 14AGP11 - AMD Ryzen AI 7 445 | 32GB LPDDR5X | 1TB SSD | 14\" 2.8K OLED 120Hz | Copilot+ PC | W11",
+      "left_url": "https://www.uptechbox.com/products/portatil-lenovo-yoga-slim-7-14agp11-amd-ryzen-ai-7-445-32gb-lpddr5x-1tb-ssd-14-2-8k-oled-120hz-copilot-pc-w11",
       "level": "NAO_FUNDIR",
       "reason": "identificador forte contradiz configuração técnica",
-      "right_store": "UPTECHBOX",
-      "right_title": "Portátil Asus Vivobook F1407QA - Qualcomm Snapdragon X X1 | 16GB DDR5 | 1TB SSD | 14\"WUXGA | Windows 11 Home",
-      "right_url": "https://www.uptechbox.com/products/portatil-asus-vivobook-f1407qa-qualcomm-snapdragon-x-x1-16gb-ddr5-1tb-ssd-14wuxga-windows-11-home"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Clickfiel",
-      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14“ WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
-      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
       "right_store": "Darty",
-      "right_title": "Computador Portátil Asus Vivobook 16 F1607QA-X1ALHDAB1 Copilot+ | 16\" | Snapdragon® X1-26-100 | 16GB | 1TB SSD",
-      "right_url": "https://darty.pt/products/computador-portatil-asus-vivobook-16-f1607qa-x1alhdab1-copilot-16-snapdragon-x1-26-100-16gb-1tb-ssd-4711387955871"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Clickfiel",
-      "left_title": "Portátil ASUS Vivobook 14 F1407QA 14“ WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
-      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "Darty",
-      "right_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PAOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 32GB | 512GB SSD",
-      "right_url": "https://darty.pt/products/asus-zb-a14-o-ux3407-x-x1-26-32-512"
+      "right_title": "Computador Portátil Lenovo Yoga Slim 7 14AGP11-635 | OLED 14'' | AMD Ryzen™ AI 7 445 | 32GB | 1TB SSD + Rato + Sleeve",
+      "right_url": "https://darty.pt/products/computador-portatil-lenovo-yoga-slim-7-14agp11-635-oled-14-amd-ryzen-ai-7-445-32gb-1tb-ssd-rato-sleeve-0199276819635"
     },
     {
       "fields": [
-        "ram_gb"
+        "armazenamento_tb"
       ],
-      "identifier": "00199276818348",
+      "identifier": "00199276819635",
       "identifier_type": "ean",
-      "left_store": "Tek4life",
-      "left_title": "Portátil Lenovo LOQ Gaming 15AHP10-348 15.6\" R7-250 16GB/512GB RTX5050 Cinzento s/ Sistema Operativo",
-      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15ahp10-348-15-6-r7-250-16gb-512gb-rtx5050-cinzento-s-sistema-operativo",
+      "left_store": "UPTECHBOX",
+      "left_title": "Portátil Lenovo Yoga Slim 7 14AGP11 - AMD Ryzen AI 7 445 | 32GB LPDDR5X | 1TB SSD | 14\" 2.8K OLED 120Hz | Copilot+ PC | W11",
+      "left_url": "https://www.uptechbox.com/products/portatil-lenovo-yoga-slim-7-14agp11-amd-ryzen-ai-7-445-32gb-lpddr5x-1tb-ssd-14-2-8k-oled-120hz-copilot-pc-w11",
       "level": "NAO_FUNDIR",
       "reason": "identificador forte contradiz configuração técnica",
-      "right_store": "UPTECHBOX",
-      "right_title": "Portatil Lenovo LOQ 15AHP10 - AMD Ryzen 7 250 + RTX 5050 | 16GB DDR5 | 512GB SSD | 15.6\"FHD | S/SO",
-      "right_url": "https://www.uptechbox.com/products/portatil-lenovo-loq-15ahp10-amd-ryzen-7-250-rtx-5050-16gb-ddr5-512gb-ssd-15-6fhd-s-so"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Clickfiel",
-      "left_title": "Portátil ASUS Zenbook A16 UX3607QA 16“ WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
-      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Zenbook-A16-UX3607QA-16-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB18L1-M004T0-4711636605144",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
       "right_store": "FNAC",
-      "right_title": "Computador Portátil Asus Vivobook S14 Flip TP5408QA-U2038W | Tátil OLED 14\" | Qualcomm® Snapdragon® X - X1-26-100 | 16GB | 256GB SSD",
-      "right_url": "https://www.fnac.pt/Computador-Portatil-Asus-Vivobook-S14-Flip-TP5408QA-U2038W-Tatil-OLED-14-Qualcomm-Snapdragon-X-X1-26-100-16GB-256GB-SSD-Computador-Portatil-Computador-Portatil/a14840280"
+      "right_title": "Computador Portátil Lenovo Yoga Slim 7 14AGP11-635 | OLED 14'' | AMD Ryzen™ AI 7 445 | 32GB | 1TB SSD + Rato + Sleeve",
+      "right_url": "https://www.fnac.pt/Computador-Portatil-Lenovo-Yoga-Slim-7-14AGP11-635-OLED-14-AMD-Ryzen-AI-7-445-32GB-1TB-SSD-Rato-Sleeve-Computador-Portatil-Computador-Portatil/a14603786"
     },
     {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Clickfiel",
-      "left_title": "Portátil ASUS Zenbook A16 UX3607QA 16“ WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
-      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Zenbook-A16-UX3607QA-16-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB18L1-M004T0-4711636605144",
+      "fields": [
+        "cpu_modelo"
+      ],
+      "identifier": "04711636591669",
+      "identifier_type": "ean",
+      "left_store": "Globaldata",
+      "left_title": "Portátil ASUS Vivobook S14 OLED S3407AA-U73BOHDCS02 14\" Ultra 7 355 32GB 512GB Intel Graphics WUXGA OLED (sem carregador)",
+      "left_url": "https://www.globaldata.pt/portatil-asus-vivobook-s14-oled-s3407aa-u73bohdcs02-14-ultra-7-355-32gb-512gb-intel-graphics-wuxga-oled-sem-carregador/90NB1762-M007D0.html",
       "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "FNAC",
-      "right_title": "Computador Portátil Asus Zenbook 14 UX3480QA-X1PCOHDGB01 | OLED 14\" | Qualcomm® Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
-      "right_url": "https://www.fnac.pt/ASUS-ZB-14-X1-16-512-BG-Computador-Portatil-Computador-Portatil/a14827589"
+      "reason": "identificador forte contradiz configuração técnica",
+      "right_store": "Novo Atalho",
+      "right_title": "Portátil Asus VivoBook S14 OLED S3407AA-U73BOHDCS02 14\" Ultra 7 355 32GB SSD 512GB Intel Graphics Cinza (NoCharger)",
+      "right_url": "https://www.novoatalho.pt/port%C3%A1til-asus-vivobook-s14-oled-s3407aa-u73bohdcs02-14-ultra-7-355-32gb-ssd-512gb-intel-graphics-cinza-nocharger-4711636591669-90nb1762-m007d0"
     },
     {
       "fields": [],
       "identifier": null,
       "identifier_type": null,
-      "left_store": "Clickfiel",
-      "left_title": "Portátil ASUS Zenbook A16 UX3607QA 16“ WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
-      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Zenbook-A16-UX3607QA-16-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB18L1-M004T0-4711636605144",
+      "left_store": "Novo Atalho",
+      "left_title": "Portátil Lenovo LOQ Gaming Essential 15ARP11-675 15.6\" R7 16GB SSD 1TB RTX 5060 Cinza",
+      "left_url": "https://www.novoatalho.pt/port%C3%A1til-lenovo-loq-gaming-essential-15arp11-675-156-r7-16gb-ssd-1tb-rtx-5060-cinza-0199275234675-83va001upg",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
       "right_store": "Darty",
-      "right_title": "Computador Portátil Asus Vivobook 16 F1607QA-X1ALHDAB1 Copilot+ | 16\" | Snapdragon® X1-26-100 | 16GB | 1TB SSD",
-      "right_url": "https://darty.pt/products/computador-portatil-asus-vivobook-16-f1607qa-x1alhdab1-copilot-16-snapdragon-x1-26-100-16gb-1tb-ssd-4711387955871"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "Clickfiel",
-      "left_title": "Portátil ASUS Zenbook A16 UX3607QA 16“ WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
-      "left_url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Zenbook-A16-UX3607QA-16-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB18L1-M004T0-4711636605144",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "Darty",
-      "right_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PAOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 32GB | 512GB SSD",
-      "right_url": "https://darty.pt/products/asus-zb-a14-o-ux3407-x-x1-26-32-512"
+      "right_title": "Computador Portátil Gaming Lenovo LOQ Essential 15ARP11 | 15,6\" | GeForce RTX 5050 | AMD Ryzen™ 7 170 | 16GB | 512GB SSD",
+      "right_url": "https://darty.pt/products/computador-portatil-gaming-lenovo-loq-essential-15arp11-15-6-geforce-rtx-5050-amd-ryzen-7-170-16gb-512gb-ssd-0199275316661"
     },
     {
       "fields": [],
@@ -848,29 +841,150 @@
       "fields": [],
       "identifier": null,
       "identifier_type": null,
-      "left_store": "UPTECHBOX",
-      "left_title": "Portátil Lenovo IdeaPad Slim 3 15ABR8 — AMD Ryzen 7 5825U | 16GB DDR4 | 512GB SSD | 15.6\" FHD | S/SO",
-      "left_url": "https://www.uptechbox.com/products/portatil-lenovo-ideapad-slim-3-amd-ryzen-7-5825u-16gb-ddr5-1tb-ssd-15-6fhd-s-so",
+      "left_store": "Darty",
+      "left_title": "Computador Portátil Lenovo IdeaPad Slim 3 15Q8X10-064 | 15,3'' | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB SSD",
+      "left_url": "https://darty.pt/products/computador-portatil-lenovo-ideapad-slim-3-15q8x10-064-15-3-qualcomm-snapdragon-x-x1-26-100-16gb-512gb-ssd-0199275205064",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
-      "right_store": "Darty",
-      "right_title": "Computador Portátil Lenovo IdeaPad Slim 3 15ABR8-205 | 15,6'' | AMD Ryzen™ 7 5825U | 16GB | 512GB SSD",
-      "right_url": "https://darty.pt/products/computador-portatil-lenovo-ideapad-slim-3-15abr8-205-15-6-amd-ryzen-7-5825u-16gb-512gb-ssd-0199276807205"
+      "right_store": "FNAC",
+      "right_title": "Computador Portátil Lenovo IdeaPad 5 2-in-1 14Q8X9-172 | Copilot+ PC | OLED 14\" | Snapdragon X1-26-100 | 16GB | 512GB SSD + Pen",
+      "right_url": "https://www.fnac.pt/LENOVO-IP5-OLED-X1-16-512-PEN-SC-Computador-Portatil-Computador-Portatil/a14832451"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "UPTECHBOX",
+      "left_title": "Portátil Gaming Lenovo LOQ 15AHP9 — Ryzen 7 7445HS + RTX 3050 6GB | 16GB DDR5 | 512GB SSD | 15.6\" 144Hz G-SYNC | Sem OS",
+      "left_url": "https://www.uptechbox.com/products/portatil-gaming-lenovo-loq-15ahp9-ryzen-7-7445hs-rtx-3050-6gb-16gb-ddr5-512gb-ssd-15-6-144hz-g-sync-sem-os",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Auchan",
+      "right_title": "PORTÁTIL GAMING LENOVO LOQ 15AHP9 (15.6\" RYZEN 7 16GB 512GB SSD NVIDIA RTX 3050)",
+      "right_url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-gaming-lenovo-loq-15ahp9-%2815.6-ryzen-7-16gb-512gb-ssd-nvidia-rtx-3050%29/4070897.html"
     },
     {
       "fields": [
         "armazenamento_tb"
       ],
-      "identifier": "00199276819635",
+      "identifier": "00199276276148",
       "identifier_type": "ean",
+      "left_store": "UPTECHBOX",
+      "left_title": "Portátil Gaming Lenovo LOQ 15AHP9 — Ryzen 7 7445HS + RTX 3050 6GB | 16GB DDR5 | 512GB SSD | 15.6\" 144Hz G-SYNC | Sem OS",
+      "left_url": "https://www.uptechbox.com/products/portatil-gaming-lenovo-loq-15ahp9-ryzen-7-7445hs-rtx-3050-6gb-16gb-ddr5-512gb-ssd-15-6-144hz-g-sync-sem-os",
+      "level": "NAO_FUNDIR",
+      "reason": "identificador forte contradiz configuração técnica",
+      "right_store": "Novo Atalho",
+      "right_title": "Portátil Lenovo LOQ Gaming 15AHP9-148 15.6\" R7 16GB SSD 512GB RTX 3050 Cinza",
+      "right_url": "https://www.novoatalho.pt/port%C3%A1til-lenovo-loq-gaming-15ahp9-148-156-r7-16gb-ssd-512gb-rtx-3050-cinza-0199276276148-83dx00fkpg"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "UPTECHBOX",
+      "left_title": "Portátil Gaming Lenovo LOQ 15AHP9 — Ryzen 7 7445HS + RTX 3050 6GB | 16GB DDR5 | 512GB SSD | 15.6\" 144Hz G-SYNC | Sem OS",
+      "left_url": "https://www.uptechbox.com/products/portatil-gaming-lenovo-loq-15ahp9-ryzen-7-7445hs-rtx-3050-6gb-16gb-ddr5-512gb-ssd-15-6-144hz-g-sync-sem-os",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Darty",
+      "right_title": "Computador Portátil Gaming Lenovo LOQ 15AHP9-202 | 15,6'' | NVIDIA GeForce RTX™3050 | AMD Ryzen™ 7 7445HS | 16GB | 512GB SSD",
+      "right_url": "https://darty.pt/products/computador-portatil-gaming-lenovo-loq-15ahp9-202-15-6-nvidia-geforce-rtx-3050-amd-ryzen-7-7445hs-16gb-512gb-ssd-0199276824202"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Auchan",
+      "left_title": "PORTÁTIL GAMING LENOVO LOQ 15AHP9 (15.6\" RYZEN 7 16GB 512GB SSD NVIDIA RTX 3050)",
+      "left_url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-gaming-lenovo-loq-15ahp9-%2815.6-ryzen-7-16gb-512gb-ssd-nvidia-rtx-3050%29/4070897.html",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Novo Atalho",
+      "right_title": "Portátil Lenovo LOQ Gaming 15AHP9-148 15.6\" R7 16GB SSD 512GB RTX 3050 Cinza",
+      "right_url": "https://www.novoatalho.pt/port%C3%A1til-lenovo-loq-gaming-15ahp9-148-156-r7-16gb-ssd-512gb-rtx-3050-cinza-0199276276148-83dx00fkpg"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
       "left_store": "Darty",
-      "left_title": "Computador Portátil Lenovo Yoga Slim 7 14AGP11-635 | OLED 14'' | AMD Ryzen™ AI 7 445 | 32GB | 1TB SSD + Rato + Sleeve",
-      "left_url": "https://darty.pt/products/computador-portatil-lenovo-yoga-slim-7-14agp11-635-oled-14-amd-ryzen-ai-7-445-32gb-1tb-ssd-rato-sleeve-0199276819635",
+      "left_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PCOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
+      "left_url": "https://darty.pt/products/computador-portatil-asus-zenbook-a14-ux3407qa-x1pcohdgb1-14-snapdragon-x-x1-26-100-16gb-512gb-ssd-4711636385770",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "FNAC",
+      "right_title": "Computador Portátil Asus Vivobook S14 Flip TP5408QA-U2038W | Tátil OLED 14\" | Qualcomm® Snapdragon® X - X1-26-100 | 16GB | 256GB SSD",
+      "right_url": "https://www.fnac.pt/Computador-Portatil-Asus-Vivobook-S14-Flip-TP5408QA-U2038W-Tatil-OLED-14-Qualcomm-Snapdragon-X-X1-26-100-16GB-256GB-SSD-Computador-Portatil-Computador-Portatil/a14840280"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Darty",
+      "left_title": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PCOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
+      "left_url": "https://darty.pt/products/computador-portatil-asus-zenbook-a14-ux3407qa-x1pcohdgb1-14-snapdragon-x-x1-26-100-16gb-512gb-ssd-4711636385770",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "FNAC",
+      "right_title": "Computador Portátil Asus Zenbook 14 UX3480QA-X1PCOHDGB01 | OLED 14\" | Qualcomm® Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
+      "right_url": "https://www.fnac.pt/ASUS-ZB-14-X1-16-512-BG-Computador-Portatil-Computador-Portatil/a14827589"
+    },
+    {
+      "fields": [
+        "armazenamento_tb"
+      ],
+      "identifier": "00199276801548",
+      "identifier_type": "ean",
+      "left_store": "Tek4life",
+      "left_title": "Portátil Lenovo IdeaPad Slim 3 15ABR8 15.6\" Ryzen 7 16GB/512GB Cinzento s/ Sistema Operativo",
+      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-3-15abr8-15-6-ryzen-7-16gb-512gb-cinzento-s-sistema-operativo",
       "level": "NAO_FUNDIR",
       "reason": "identificador forte contradiz configuração técnica",
       "right_store": "UPTECHBOX",
-      "right_title": "Portátil Lenovo Yoga Slim 7 14AGP11 - AMD Ryzen AI 7 445 | 32GB LPDDR5X | 1TB SSD | 14\" 2.8K OLED 120Hz | Copilot+ PC | W11",
-      "right_url": "https://www.uptechbox.com/products/portatil-lenovo-yoga-slim-7-14agp11-amd-ryzen-ai-7-445-32gb-lpddr5x-1tb-ssd-14-2-8k-oled-120hz-copilot-pc-w11"
+      "right_title": "Portátil Lenovo IdeaPad Slim 3 15ABR8 — AMD Ryzen 7 5825U | 16GB DDR4 | 512GB SSD | 15.6\" FHD | S/SO",
+      "right_url": "https://www.uptechbox.com/products/portatil-lenovo-ideapad-slim-3-amd-ryzen-7-5825u-16gb-ddr5-1tb-ssd-15-6fhd-s-so"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Tek4life",
+      "left_title": "Portátil Lenovo Ideapad Slim 3 15IWC11-746 15.3\" i7-350 16GB/512GB Cinzento s/ Sistema Operativo",
+      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-3-15iwc11-746-15-3-i7-350-16gb-512gb-cinzento-s-sistema-operativo",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "FNAC",
+      "right_title": "Computador Portátil Lenovo \tIdeaPad Slim 3 15IWC11-169 | 15,3'' | Intel® Core™ 7 350 | 16GB | 512GB SSD",
+      "right_url": "https://www.fnac.pt/Computador-Portatil-Lenovo-IdeaPad-Slim-3-15IWC11-169-15-3-Intel-Core-7-350-16GB-512GB-SSD-Computador-Portatil-Computador-Portatil/a14603788"
+    },
+    {
+      "fields": [
+        "armazenamento_tb"
+      ],
+      "identifier": "00199276801746",
+      "identifier_type": "ean",
+      "left_store": "Tek4life",
+      "left_title": "Portátil Lenovo Ideapad Slim 3 15IWC11-746 15.3\" i7-350 16GB/512GB Cinzento s/ Sistema Operativo",
+      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-3-15iwc11-746-15-3-i7-350-16gb-512gb-cinzento-s-sistema-operativo",
+      "level": "NAO_FUNDIR",
+      "reason": "identificador forte contradiz configuração técnica",
+      "right_store": "UPTECHBOX",
+      "right_title": "Portátil Lenovo IdeaPad Slim 3 15IWC11 - Intel 7 350 | 16GB DDR5 | 512GB SSD | 15.3\"FHD+ | S/SO",
+      "right_url": "https://www.uptechbox.com/products/portatil-lenovo-ideapad-slim-3-15iwc11-intel-7-350-16gb-ddr5-512gb-ssd-15-3fhd-s-so"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Tek4life",
+      "left_title": "Portátil Lenovo Ideapad Slim 3 15IWC11-746 15.3\" i7-350 16GB/512GB Cinzento s/ Sistema Operativo",
+      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-3-15iwc11-746-15-3-i7-350-16gb-512gb-cinzento-s-sistema-operativo",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Darty",
+      "right_title": "Computador Portátil Lenovo \tIdeaPad Slim 3 15IWC11-169 | 15,3'' | Intel® Core™ 7 350 | 16GB | 512GB SSD",
+      "right_url": "https://darty.pt/products/computador-portatil-lenovo-ideapad-slim-3-15iwc11-169-15-3-intel-core-7-350-16gb-512gb-ssd-0199276826169"
     },
     {
       "fields": [],
@@ -886,6 +1000,32 @@
       "right_url": "https://www.uptechbox.com/products/portatil-lenovo-ideapad-slim-3-15iwc11-intel-7-350-16gb-ddr5-512gb-ssd-15-3fhd-s-so"
     },
     {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "Novo Atalho",
+      "left_title": "Portátil Lenovo LOQ Gaming 15AHP9-148 15.6\" R7 16GB SSD 512GB RTX 3050 Cinza",
+      "left_url": "https://www.novoatalho.pt/port%C3%A1til-lenovo-loq-gaming-15ahp9-148-156-r7-16gb-ssd-512gb-rtx-3050-cinza-0199276276148-83dx00fkpg",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Darty",
+      "right_title": "Computador Portátil Gaming Lenovo LOQ 15AHP9-202 | 15,6'' | NVIDIA GeForce RTX™3050 | AMD Ryzen™ 7 7445HS | 16GB | 512GB SSD",
+      "right_url": "https://darty.pt/products/computador-portatil-gaming-lenovo-loq-15ahp9-202-15-6-nvidia-geforce-rtx-3050-amd-ryzen-7-7445hs-16gb-512gb-ssd-0199276824202"
+    },
+    {
+      "fields": [],
+      "identifier": null,
+      "identifier_type": null,
+      "left_store": "UPTECHBOX",
+      "left_title": "Portátil Lenovo IdeaPad Slim 3 15ABR8 — AMD Ryzen 7 5825U | 16GB DDR4 | 512GB SSD | 15.6\" FHD | S/SO",
+      "left_url": "https://www.uptechbox.com/products/portatil-lenovo-ideapad-slim-3-amd-ryzen-7-5825u-16gb-ddr5-1tb-ssd-15-6fhd-s-so",
+      "level": "NAO_FUNDIR",
+      "reason": "EAN/GTIN diferente",
+      "right_store": "Darty",
+      "right_title": "Computador Portátil Lenovo IdeaPad Slim 3 15ABR8-205 | 15,6'' | AMD Ryzen™ 7 5825U | 16GB | 512GB SSD",
+      "right_url": "https://darty.pt/products/computador-portatil-lenovo-ideapad-slim-3-15abr8-205-15-6-amd-ryzen-7-5825u-16gb-512gb-ssd-0199276807205"
+    },
+    {
       "fields": [
         "cpu_modelo"
       ],
@@ -899,21 +1039,6 @@
       "right_store": "Darty",
       "right_title": "Computador Portátil HP OmniBook 3 AI 14-ht0005npx | 14\" | Intel® Core™ Ultra 5 225U | 24GB | 512GB SSD",
       "right_url": "https://darty.pt/products/computador-portatil-hp-omnibook-3-ai-14-ht0005npx-14-intel-core-ultra-5-225u-24gb-512gb-ssd-0881767371486"
-    },
-    {
-      "fields": [
-        "armazenamento_tb"
-      ],
-      "identifier": "00199276811479",
-      "identifier_type": "ean",
-      "left_store": "UPTECHBOX",
-      "left_title": "Portatil Lenovo IdeaPad Slim 3i 14IWC11 - Intel Core 7 350 | 16GB DDR5 | 512GB SSD | 14\" WUXGA | S/SO",
-      "left_url": "https://www.uptechbox.com/products/portatil-lenovo-ideapad-slim-3i-14iwc11-intel-core-7-350-16gb-ddr5-512gb-ssd-14-wuxga-s-so",
-      "level": "NAO_FUNDIR",
-      "reason": "identificador forte contradiz configuração técnica",
-      "right_store": "Tek4life",
-      "right_title": "Portátil Lenovo Ideapad Slim 3 14IWC11-479 14\" i7-350 16GB/512GB Cinzento s/ Sistema Operativo",
-      "right_url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-3-14iwc11-479-14-i7-350-16gb-512gb-cinzento-s-sistema-operativo"
     },
     {
       "fields": [],
@@ -932,32 +1057,6 @@
       "fields": [],
       "identifier": null,
       "identifier_type": null,
-      "left_store": "Tek4life",
-      "left_title": "Portátil Lenovo IdeaPad Slim 3 15Q8X10 15.3\" Snapdragon X X1-26-100 16GB/512GB Windows 11 Home Cinzento",
-      "left_url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-3-15q8x10-15-3-snapdragon-x-16gb-512gb-windows-11-home-cinzento",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "FNAC",
-      "right_title": "Computador Portátil Lenovo IdeaPad 5 2-in-1 14Q8X9-172 | Copilot+ PC | OLED 14\" | Snapdragon X1-26-100 | 16GB | 512GB SSD + Pen",
-      "right_url": "https://www.fnac.pt/LENOVO-IP5-OLED-X1-16-512-PEN-SC-Computador-Portatil-Computador-Portatil/a14832451"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
-      "left_store": "FNAC",
-      "left_title": "Computador Portátil Asus Vivobook S14 Flip TP5408QA-U2038W | Tátil OLED 14\" | Qualcomm® Snapdragon® X - X1-26-100 | 16GB | 256GB SSD",
-      "left_url": "https://www.fnac.pt/Computador-Portatil-Asus-Vivobook-S14-Flip-TP5408QA-U2038W-Tatil-OLED-14-Qualcomm-Snapdragon-X-X1-26-100-16GB-256GB-SSD-Computador-Portatil-Computador-Portatil/a14840280",
-      "level": "NAO_FUNDIR",
-      "reason": "EAN/GTIN diferente",
-      "right_store": "Darty",
-      "right_title": "Computador Portátil Asus Vivobook 16 F1607QA-X1ALHDAB1 Copilot+ | 16\" | Snapdragon® X1-26-100 | 16GB | 1TB SSD",
-      "right_url": "https://darty.pt/products/computador-portatil-asus-vivobook-16-f1607qa-x1alhdab1-copilot-16-snapdragon-x1-26-100-16gb-1tb-ssd-4711387955871"
-    },
-    {
-      "fields": [],
-      "identifier": null,
-      "identifier_type": null,
       "left_store": "FNAC",
       "left_title": "Computador Portátil Asus Vivobook S14 Flip TP5408QA-U2038W | Tátil OLED 14\" | Qualcomm® Snapdragon® X - X1-26-100 | 16GB | 256GB SSD",
       "left_url": "https://www.fnac.pt/Computador-Portatil-Asus-Vivobook-S14-Flip-TP5408QA-U2038W-Tatil-OLED-14-Qualcomm-Snapdragon-X-X1-26-100-16GB-256GB-SSD-Computador-Portatil-Computador-Portatil/a14840280",
@@ -972,8 +1071,8 @@
       "identifier": null,
       "identifier_type": null,
       "left_store": "FNAC",
-      "left_title": "Computador Portátil Asus Zenbook 14 UX3480QA-X1PCOHDGB01 | OLED 14\" | Qualcomm® Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
-      "left_url": "https://www.fnac.pt/ASUS-ZB-14-X1-16-512-BG-Computador-Portatil-Computador-Portatil/a14827589",
+      "left_title": "Computador Portátil Asus Vivobook S14 Flip TP5408QA-U2038W | Tátil OLED 14\" | Qualcomm® Snapdragon® X - X1-26-100 | 16GB | 256GB SSD",
+      "left_url": "https://www.fnac.pt/Computador-Portatil-Asus-Vivobook-S14-Flip-TP5408QA-U2038W-Tatil-OLED-14-Qualcomm-Snapdragon-X-X1-26-100-16GB-256GB-SSD-Computador-Portatil-Computador-Portatil/a14840280",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
       "right_store": "Darty",
@@ -994,47 +1093,17 @@
       "right_url": "https://darty.pt/products/asus-zb-a14-o-ux3407-x-x1-26-32-512"
     },
     {
-      "fields": [
-        "ram_gb"
-      ],
-      "identifier": "04711636629720",
-      "identifier_type": "ean",
-      "left_store": "Tek4life",
-      "left_title": "Portátil Asus VivoBook S16 M3607GA 16\" R7-445 AI 32GB/512GB Cinzento s/ Sistema Operativo",
-      "left_url": "https://www.tek4life.pt/products/portatil-asus-vivobook-s16-m3607ga-16-r7-445-ai-32gb-512gb-cinzento-s-sistema-operativo",
-      "level": "NAO_FUNDIR",
-      "reason": "identificador forte contradiz configuração técnica",
-      "right_store": "UPTECHBOX",
-      "right_title": "Portatil Asus Vivobook 16 OLED M3607GA - AMD Ryzen AI 7 | 32GB DDR5 | 512GB SSD | 16\" OLED | S/SO",
-      "right_url": "https://www.uptechbox.com/products/portatil-asus-vivobook-18-m3607ga-amd-ryzen-ai-7-32gb-ddr5-512gb-ssd-16oled-s-so"
-    },
-    {
       "fields": [],
       "identifier": null,
       "identifier_type": null,
       "left_store": "FNAC",
-      "left_title": "Computador Portátil Lenovo IdeaPad 5 2-in-1 14Q8X9-172 | Copilot+ PC | OLED 14\" | Snapdragon X1-26-100 | 16GB | 512GB SSD + Pen",
-      "left_url": "https://www.fnac.pt/LENOVO-IP5-OLED-X1-16-512-PEN-SC-Computador-Portatil-Computador-Portatil/a14832451",
+      "left_title": "Computador Portátil Asus Zenbook 14 UX3480QA-X1PCOHDGB01 | OLED 14\" | Qualcomm® Snapdragon® X X1-26-100 | 16GB | 512GB SSD",
+      "left_url": "https://www.fnac.pt/ASUS-ZB-14-X1-16-512-BG-Computador-Portatil-Computador-Portatil/a14827589",
       "level": "NAO_FUNDIR",
       "reason": "EAN/GTIN diferente",
       "right_store": "Darty",
-      "right_title": "Computador Portátil Lenovo IdeaPad Slim 3 15Q8X10-064 | 15,3'' | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB SSD",
-      "right_url": "https://darty.pt/products/computador-portatil-lenovo-ideapad-slim-3-15q8x10-064-15-3-qualcomm-snapdragon-x-x1-26-100-16gb-512gb-ssd-0199275205064"
-    },
-    {
-      "fields": [
-        "armazenamento_tb"
-      ],
-      "identifier": "00199276819635",
-      "identifier_type": "ean",
-      "left_store": "FNAC",
-      "left_title": "Computador Portátil Lenovo Yoga Slim 7 14AGP11-635 | OLED 14'' | AMD Ryzen™ AI 7 445 | 32GB | 1TB SSD + Rato + Sleeve",
-      "left_url": "https://www.fnac.pt/Computador-Portatil-Lenovo-Yoga-Slim-7-14AGP11-635-OLED-14-AMD-Ryzen-AI-7-445-32GB-1TB-SSD-Rato-Sleeve-Computador-Portatil-Computador-Portatil/a14603786",
-      "level": "NAO_FUNDIR",
-      "reason": "identificador forte contradiz configuração técnica",
-      "right_store": "UPTECHBOX",
-      "right_title": "Portátil Lenovo Yoga Slim 7 14AGP11 - AMD Ryzen AI 7 445 | 32GB LPDDR5X | 1TB SSD | 14\" 2.8K OLED 120Hz | Copilot+ PC | W11",
-      "right_url": "https://www.uptechbox.com/products/portatil-lenovo-yoga-slim-7-14agp11-amd-ryzen-ai-7-445-32gb-lpddr5x-1tb-ssd-14-2-8k-oled-120hz-copilot-pc-w11"
+      "right_title": "Computador Portátil Asus Vivobook 16 F1607QA-X1ALHDAB1 Copilot+ | 16\" | Snapdragon® X1-26-100 | 16GB | 1TB SSD",
+      "right_url": "https://darty.pt/products/computador-portatil-asus-vivobook-16-f1607qa-x1alhdab1-copilot-16-snapdragon-x1-26-100-16gb-1tb-ssd-4711387955871"
     },
     {
       "fields": [],
@@ -1095,7 +1164,7 @@
     {
       "best_price": 899.99,
       "best_store": "Radio Popular",
-      "configuration_key": "ean:00199275236563",
+      "configuration_key": "mpn:83uj001epg",
       "offers": [
         {
           "loja": "Radio Popular",
@@ -1130,6 +1199,14 @@
           "value_score": 96.3
         },
         {
+          "loja": "Novo Atalho",
+          "price": 1049.9,
+          "tier": "PRATA",
+          "titulo": "Portátil Lenovo IdeaPad 5a 14AHP11-563 14\" Touch R5 16GB SSD 512GB AMD Radeon Graphics W11 Home Cinza (NoCharger) + Pen",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-lenovo-ideapad-5a-14ahp11-563-14-touch-r5-16gb-ssd-512gb-amd-radeon-graphics-w11-home-cinza-nocharger-pen-0199275236563-83uj001epg",
+          "value_score": 97.4
+        },
+        {
           "loja": "Tek4life",
           "price": 1089.9,
           "tier": "PRATA",
@@ -1152,8 +1229,101 @@
         "Clickfiel",
         "Darty",
         "FNAC",
+        "Novo Atalho",
         "Radio Popular",
         "Tek4life"
+      ]
+    },
+    {
+      "best_price": 749.0,
+      "best_store": "Globaldata",
+      "configuration_key": "ean:4711636620826",
+      "offers": [
+        {
+          "loja": "Globaldata",
+          "price": 749.0,
+          "tier": "PRATA",
+          "titulo": "Portátil ASUS VivoBook 14 M1407GA-A73BLHDAS01 14\" Ryzen AI 7 445 16GB 512GB Radeon Graphics WUXGA (sem carregador)",
+          "url": "https://www.globaldata.pt/portatil-asus-vivobook-14-m1407ga-a73blhdas01-14-ryzen-ai-7-445-16gb-512gb-radeon-graphics-wuxga-sem-carregador/90NB1701-M003P0.html",
+          "value_score": 105.4
+        },
+        {
+          "loja": "Tek4life",
+          "price": 749.9,
+          "tier": "PRATA",
+          "titulo": "Portátil ASUS VivoBook 14 M1407GA 14\" R7 AI 16GB/512GB Preto s/ Sistema Operativo",
+          "url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-m1407ga-14-r7-ai-16gb-512gb-preto-s-sistema-operativo",
+          "value_score": 95.3
+        },
+        {
+          "loja": "Novo Atalho",
+          "price": 749.9,
+          "tier": "PRATA",
+          "titulo": "Portátil Asus VivoBook 14 M1407GA-A73BLHDAS01 14\" Ryzen AI 7 16GB SSD 512GB AMD Radeon Graphics Azul Escuro (NoCharger)",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-asus-vivobook-14-m1407ga-a73blhdas01-14-ryzen-ai-7-16gb-ssd-512gb-amd-radeon-graphics-azul-escuro-nocharger-4711636620826-90nb1701-m003p0",
+          "value_score": 95.8
+        },
+        {
+          "loja": "UPTECHBOX",
+          "price": 749.99,
+          "tier": "PRATA",
+          "titulo": "Portátil Asus VivoBook 14 M1407GA - AMD Ryzen AI 7 445 | 16GB DDR5 | 512GB SSD | 14\"FHD+ | S/SO",
+          "url": "https://www.uptechbox.com/products/portatil-asus-vivobook-14-m1407ga-amd-ryzen-ai-7-445-16gb-ddr5-512gb-ssd-14fhd-s-so",
+          "value_score": 95.4
+        }
+      ],
+      "spread_eur": 0.99,
+      "stores": [
+        "Globaldata",
+        "Novo Atalho",
+        "Tek4life",
+        "UPTECHBOX"
+      ]
+    },
+    {
+      "best_price": 798.9,
+      "best_store": "Tek4life",
+      "configuration_key": "ean:4711636530781",
+      "offers": [
+        {
+          "loja": "Tek4life",
+          "price": 798.9,
+          "tier": "PRATA",
+          "titulo": "Portátil Asus VivoBook 15 F1504MA 15.6\" i7-350 16GB/512GB Azul s/ Sistema Operativo",
+          "url": "https://www.tek4life.pt/products/portatil-asus-vivobook-15-f1504ma-15-6-i7-350-16gb-512gb-azul-s-sistema-operativo",
+          "value_score": 99.0
+        },
+        {
+          "loja": "Globaldata",
+          "price": 799.0,
+          "tier": "PRATA",
+          "titulo": "Portátil ASUS VivoBook 15 F1504MA-C73BLHDAS01 15.6\" Core 7 350 16GB 512GB UMA Graphics (sem carregador)",
+          "url": "https://www.globaldata.pt/portatil-asus-vivobook-15-f1504ma-c73blhdas01-15.6-core-7-350-16gb-512gb-uma-graphics-sem-carregador/90NB17I1-M00HT0.html",
+          "value_score": 96.0
+        },
+        {
+          "loja": "Novo Atalho",
+          "price": 799.9,
+          "tier": "PRATA",
+          "titulo": "Portátil Asus VivoBook 15 F1504MA-C73BLHDAS01 15.6\" Core 7 350 16GB SSD 512GB Intel Iris Xe Graphics Azul Escuro (NoCharger)",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-asus-vivobook-15-f1504ma-c73blhdas01-156-core-7-350-16gb-ssd-512gb-intel-iris-xe-graphics-azul-escuro-nocharger-4711636530781-90nb17i1-m00ht0",
+          "value_score": 94.0
+        },
+        {
+          "loja": "UPTECHBOX",
+          "price": 799.99,
+          "tier": "PRATA",
+          "titulo": "Portátil Asus VivoBook 15 F1504MA — Core 7 350 | 16GB DDR5 | 512GB SSD | 15.6\" FHD IPS | Numpad | Sem OS",
+          "url": "https://www.uptechbox.com/products/portatil-asus-vivobook-15-f1504ma-intel-core-7-16gb-ram-512gb-ssd-15-6-oled",
+          "value_score": 99.2
+        }
+      ],
+      "spread_eur": 1.09,
+      "stores": [
+        "Globaldata",
+        "Novo Atalho",
+        "Tek4life",
+        "UPTECHBOX"
       ]
     },
     {
@@ -1200,6 +1370,43 @@
         "Globaldata",
         "Tek4life",
         "UPTECHBOX"
+      ]
+    },
+    {
+      "best_price": 648.9,
+      "best_store": "Tek4life",
+      "configuration_key": "ean:4711636620833",
+      "offers": [
+        {
+          "loja": "Tek4life",
+          "price": 648.9,
+          "tier": "PRATA",
+          "titulo": "Portátil Asus Vivovook 15 F1504MA 15.6\" i5-320 16GB/512GB Azul s/ Sistema Operativo",
+          "url": "https://www.tek4life.pt/products/portatil-asus-vivovook-15-f1504ma-15-6-i5-320-16gb-512gb-azul-s-sistema-operativo",
+          "value_score": 96.6
+        },
+        {
+          "loja": "Novo Atalho",
+          "price": 649.9,
+          "tier": "PRATA",
+          "titulo": "Portátil Asus VivoBook 15 F1504MA-C53BLHDAS01 15.6\" Core 5 320 16GB SSD 512GB Intel Iris Xe Graphics Azul Escuro (NoCharger)",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-asus-vivobook-15-f1504ma-c53blhdas01-156-core-5-320-16gb-ssd-512gb-intel-iris-xe-graphics-azul-escuro-nocharger-4711636620833-90nb17i1-m00hn0",
+          "value_score": 91.6
+        },
+        {
+          "loja": "Clickfiel",
+          "price": 684.9,
+          "tier": "PRATA",
+          "titulo": "Portátil ASUS Vivobook 15 F1504MA 15.6\" FHD | Intel Core 5 320 | 16GB | 512GB | Intel UHD | FreeDos",
+          "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-15-F1504MA-15-6-FHD-Intel-Core-5-320-16GB-512GB-Intel-UHD-FreeDos-90NB17I1-M00HN0-4711636620833",
+          "value_score": 90.2
+        }
+      ],
+      "spread_eur": 36.0,
+      "stores": [
+        "Clickfiel",
+        "Novo Atalho",
+        "Tek4life"
       ]
     },
     {
@@ -1250,7 +1457,7 @@
           "tier": "PRATA",
           "titulo": "Portátil Lenovo IdeaPad Slim 3 15ABR8-548 15.6\" R7 5825U 16GB DDR4 512GB FHD Radeon Graphics (sem carregador)",
           "url": "https://www.globaldata.pt/portatil-lenovo-ideapad-slim-3-15abr8-548-15.6-r7-5825u-16gb-ddr4-512gb-fhd-radeon-graphics-sem-carregador/82XM01DAPG.html",
-          "value_score": 90.6
+          "value_score": 90.5
         },
         {
           "loja": "Tek4life",
@@ -1277,55 +1484,10 @@
       ]
     },
     {
-      "best_price": 749.0,
-      "best_store": "Globaldata",
-      "configuration_key": "ean:4711636620826",
-      "offers": [
-        {
-          "loja": "Globaldata",
-          "price": 749.0,
-          "tier": "PRATA",
-          "titulo": "Portátil ASUS VivoBook 14 M1407GA-A73BLHDAS01 14\" Ryzen AI 7 445 16GB 512GB Radeon Graphics WUXGA (sem carregador)",
-          "url": "https://www.globaldata.pt/portatil-asus-vivobook-14-m1407ga-a73blhdas01-14-ryzen-ai-7-445-16gb-512gb-radeon-graphics-wuxga-sem-carregador/90NB1701-M003P0.html",
-          "value_score": 105.4
-        },
-        {
-          "loja": "Tek4life",
-          "price": 749.9,
-          "tier": "PRATA",
-          "titulo": "Portátil ASUS VivoBook 14 M1407GA 14\" R7 AI 16GB/512GB Preto s/ Sistema Operativo",
-          "url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-m1407ga-14-r7-ai-16gb-512gb-preto-s-sistema-operativo",
-          "value_score": 95.8
-        },
-        {
-          "loja": "UPTECHBOX",
-          "price": 749.99,
-          "tier": "PRATA",
-          "titulo": "Portátil Asus VivoBook 14 M1407GA - AMD Ryzen AI 7 445 | 16GB DDR5 | 512GB SSD | 14\"FHD+ | S/SO",
-          "url": "https://www.uptechbox.com/products/portatil-asus-vivobook-14-m1407ga-amd-ryzen-ai-7-445-16gb-ddr5-512gb-ssd-14fhd-s-so",
-          "value_score": 95.9
-        }
-      ],
-      "spread_eur": 0.99,
-      "stores": [
-        "Globaldata",
-        "Tek4life",
-        "UPTECHBOX"
-      ]
-    },
-    {
       "best_price": 749.99,
-      "best_store": "FNAC",
+      "best_store": "Darty",
       "configuration_key": "ean:0199275205064",
       "offers": [
-        {
-          "loja": "FNAC",
-          "price": 749.99,
-          "tier": "BRONZE",
-          "titulo": "Computador Portátil Lenovo IdeaPad Slim 3 15Q8X10-064 | 15,3'' | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB SSD",
-          "url": "https://www.fnac.pt/LENOVO-IPS3X-15Q8X10-X1-16-512-SC-Computador-Portatil-Computador-Portatil/a14603783",
-          "value_score": 89.1
-        },
         {
           "loja": "Darty",
           "price": 749.99,
@@ -1333,6 +1495,14 @@
           "titulo": "Computador Portátil Lenovo IdeaPad Slim 3 15Q8X10-064 | 15,3'' | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB SSD",
           "url": "https://darty.pt/products/computador-portatil-lenovo-ideapad-slim-3-15q8x10-064-15-3-qualcomm-snapdragon-x-x1-26-100-16gb-512gb-ssd-0199275205064",
           "value_score": 88.8
+        },
+        {
+          "loja": "FNAC",
+          "price": 749.99,
+          "tier": "BRONZE",
+          "titulo": "Computador Portátil Lenovo IdeaPad Slim 3 15Q8X10-064 | 15,3'' | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB SSD",
+          "url": "https://www.fnac.pt/LENOVO-IPS3X-15Q8X10-X1-16-512-SC-Computador-Portatil-Computador-Portatil/a14603783",
+          "value_score": 89.1
         },
         {
           "loja": "Tek4life",
@@ -1348,43 +1518,6 @@
         "Darty",
         "FNAC",
         "Tek4life"
-      ]
-    },
-    {
-      "best_price": 798.9,
-      "best_store": "Tek4life",
-      "configuration_key": "ean:4711636530781",
-      "offers": [
-        {
-          "loja": "Tek4life",
-          "price": 798.9,
-          "tier": "PRATA",
-          "titulo": "Portátil Asus VivoBook 15 F1504MA 15.6\" i7-350 16GB/512GB Azul s/ Sistema Operativo",
-          "url": "https://www.tek4life.pt/products/portatil-asus-vivobook-15-f1504ma-15-6-i7-350-16gb-512gb-azul-s-sistema-operativo",
-          "value_score": 99.0
-        },
-        {
-          "loja": "Globaldata",
-          "price": 799.0,
-          "tier": "PRATA",
-          "titulo": "Portátil ASUS VivoBook 15 F1504MA-C73BLHDAS01 15.6\" Core 7 350 16GB 512GB UMA Graphics (sem carregador)",
-          "url": "https://www.globaldata.pt/portatil-asus-vivobook-15-f1504ma-c73blhdas01-15.6-core-7-350-16gb-512gb-uma-graphics-sem-carregador/90NB17I1-M00HT0.html",
-          "value_score": 96.0
-        },
-        {
-          "loja": "UPTECHBOX",
-          "price": 799.99,
-          "tier": "PRATA",
-          "titulo": "Portátil Asus VivoBook 15 F1504MA — Core 7 350 | 16GB DDR5 | 512GB SSD | 15.6\" FHD IPS | Numpad | Sem OS",
-          "url": "https://www.uptechbox.com/products/portatil-asus-vivobook-15-f1504ma-intel-core-7-16gb-ram-512gb-ssd-15-6-oled",
-          "value_score": 99.2
-        }
-      ],
-      "spread_eur": 1.09,
-      "stores": [
-        "Globaldata",
-        "Tek4life",
-        "UPTECHBOX"
       ]
     },
     {
@@ -1435,7 +1568,7 @@
           "tier": "PRATA",
           "titulo": "PC PORTÁTIL HP VICTUS 15-FB3054NP (AMD Ryzen 5, 512 GB, 16 GB, NVIDIA GeForce RTX  3050, Windows 11)",
           "url": "https://www.radiopopular.pt/produto/pc-portatil-gaming-hp-victus-15-fb3054np",
-          "value_score": 99.8
+          "value_score": 100.8
         },
         {
           "loja": "Auchan",
@@ -1463,17 +1596,9 @@
     },
     {
       "best_price": 899.99,
-      "best_store": "Auchan",
+      "best_store": "FNAC",
       "configuration_key": "ean:00199276807205",
       "offers": [
-        {
-          "loja": "Auchan",
-          "price": 899.99,
-          "tier": "PRATA",
-          "titulo": "PORTÁTIL LENOVO IDEAPAD SLIM 3 15ABR8-548 (15.6'' AMD RYZEN 7 RAM: 16GB 512GB)",
-          "url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-lenovo-ideapad-slim-3-15abr8-548-%2815.6-amd-ryzen-7-ram-16gb-512gb%29/4083526.html",
-          "value_score": 98.0
-        },
         {
           "loja": "FNAC",
           "price": 899.99,
@@ -1481,6 +1606,14 @@
           "titulo": "Computador Portátil Lenovo IdeaPad Slim 3 15ABR8-205 | 15,6'' | AMD Ryzen™ 7 5825U | 16GB | 512GB SSD",
           "url": "https://www.fnac.pt/LENOVO-IPS3-15ABR8-R7-16-512-SC-Computador-Portatil-Computador-Portatil/a14737473",
           "value_score": 98.1
+        },
+        {
+          "loja": "Auchan",
+          "price": 899.99,
+          "tier": "PRATA",
+          "titulo": "PORTÁTIL LENOVO IDEAPAD SLIM 3 15ABR8-548 (15.6'' AMD RYZEN 7 RAM: 16GB 512GB)",
+          "url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-lenovo-ideapad-slim-3-15abr8-548-%2815.6-amd-ryzen-7-ram-16gb-512gb%29/4083526.html",
+          "value_score": 98.0
         },
         {
           "loja": "Darty",
@@ -1536,6 +1669,43 @@
       ]
     },
     {
+      "best_price": 1049.9,
+      "best_store": "Tek4life",
+      "configuration_key": "ean:0199276276148",
+      "offers": [
+        {
+          "loja": "Tek4life",
+          "price": 1049.9,
+          "tier": "BRONZE",
+          "titulo": "Portátil Lenovo LOQ Gaming 15AHP9-148 15.6\" R7 16GB/512GB RTX 3050 Cinzento s/ Sistema Operativo",
+          "url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15ahp9-148-15-6-r7-16gb-512gb-rtx-3050-cinzento-s-sistema-operativo",
+          "value_score": 88.8
+        },
+        {
+          "loja": "Novo Atalho",
+          "price": 1099.0,
+          "tier": "PRATA",
+          "titulo": "Portátil Lenovo LOQ Gaming 15AHP9-148 15.6\" R7 16GB SSD 512GB RTX 3050 Cinza",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-lenovo-loq-gaming-15ahp9-148-156-r7-16gb-ssd-512gb-rtx-3050-cinza-0199276276148-83dx00fkpg",
+          "value_score": 95.3
+        },
+        {
+          "loja": "Clickfiel",
+          "price": 1099.9,
+          "tier": "PRATA",
+          "titulo": "Portátil Lenovo LOQ 15AHP9-148 15.6\" FHD 144Hz | AMD Ryzen 7 7445HS | 16GB | 512GB | RTX 3050 | FreeDos",
+          "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Lenovo-LOQ-15AHP9-148-15-6-FHD-144Hz-AMD-Ryzen-7-7445HS-16GB-512GB-RTX-3050-FreeDos-83DX00FKPG-0199276276148",
+          "value_score": 99.8
+        }
+      ],
+      "spread_eur": 50.0,
+      "stores": [
+        "Clickfiel",
+        "Novo Atalho",
+        "Tek4life"
+      ]
+    },
+    {
       "best_price": 1159.0,
       "best_store": "Darty",
       "configuration_key": "ean:4711387864982",
@@ -1546,7 +1716,7 @@
           "tier": "PRATA",
           "titulo": "Computador Portátil Asus Zenbook A14 UX3407QA-X1PAOHDGB1 | 14\" | Snapdragon® X X1-26-100 | 32GB | 512GB SSD",
           "url": "https://darty.pt/products/asus-zb-a14-o-ux3407-x-x1-26-32-512",
-          "value_score": 99.9
+          "value_score": 97.9
         },
         {
           "loja": "Globaldata",
@@ -1554,7 +1724,7 @@
           "tier": "PRATA",
           "titulo": "Portátil ASUS Vivobook A14 OLED UX3407QA 14\" Snapdragon X X1 26 100 32GB 512GB Adreno Graphics WUXGA W11",
           "url": "https://www.globaldata.pt/portatil-asus-vivobook-a14-oled-ux3407qa-14-snapdragon-x-x1-26-100-32gb-512gb-adreno-graphics-wuxga-w11/UX3407QA-X1PAOHDGB.html",
-          "value_score": 92.5
+          "value_score": 92.4
         },
         {
           "loja": "Clickfiel",
@@ -1620,7 +1790,7 @@
           "tier": "PRATA",
           "titulo": "Portátil ASUS Vivobook S16 OLED M3607GA-A73COHDCS02 16\" Ryzen AI 7 44 32GB 512GB Radeon Graphics WUXGA (sem carregador)",
           "url": "https://www.globaldata.pt/portatil-asus-vivobook-s16-oled-m3607ga-a73cohdcs02-16-ryzen-ai-7-44-32gb-512gb-radeon-graphics-wuxga-sem-carregador/90NB17M1-M00980.html",
-          "value_score": 91.4
+          "value_score": 91.6
         },
         {
           "loja": "Tek4life",
@@ -1628,7 +1798,7 @@
           "tier": "BRONZE",
           "titulo": "Portátil Asus VivoBook S16 M3607GA 16\" R7-445 AI 32GB/512GB Cinzento s/ Sistema Operativo",
           "url": "https://www.tek4life.pt/products/portatil-asus-vivobook-s16-m3607ga-16-r7-445-ai-32gb-512gb-cinzento-s-sistema-operativo",
-          "value_score": 77.7
+          "value_score": 77.9
         },
         {
           "loja": "Clickfiel",
@@ -1643,34 +1813,6 @@
       "stores": [
         "Clickfiel",
         "Globaldata",
-        "Tek4life"
-      ]
-    },
-    {
-      "best_price": 648.9,
-      "best_store": "Tek4life",
-      "configuration_key": "ean:4711636620833",
-      "offers": [
-        {
-          "loja": "Tek4life",
-          "price": 648.9,
-          "tier": "PRATA",
-          "titulo": "Portátil Asus Vivovook 15 F1504MA 15.6\" i5-320 16GB/512GB Azul s/ Sistema Operativo",
-          "url": "https://www.tek4life.pt/products/portatil-asus-vivovook-15-f1504ma-15-6-i5-320-16gb-512gb-azul-s-sistema-operativo",
-          "value_score": 96.6
-        },
-        {
-          "loja": "Clickfiel",
-          "price": 684.9,
-          "tier": "PRATA",
-          "titulo": "Portátil ASUS Vivobook 15 F1504MA 15.6\" FHD | Intel Core 5 320 | 16GB | 512GB | Intel UHD | FreeDos",
-          "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-15-F1504MA-15-6-FHD-Intel-Core-5-320-16GB-512GB-Intel-UHD-FreeDos-90NB17I1-M00HN0-4711636620833",
-          "value_score": 90.2
-        }
-      ],
-      "spread_eur": 36.0,
-      "stores": [
-        "Clickfiel",
         "Tek4life"
       ]
     },
@@ -1759,6 +1901,34 @@
       ]
     },
     {
+      "best_price": 799.99,
+      "best_store": "UPTECHBOX",
+      "configuration_key": "ean:4711387978917",
+      "offers": [
+        {
+          "loja": "UPTECHBOX",
+          "price": 799.99,
+          "tier": "PRATA",
+          "titulo": "Portátil Asus VivoBook 15 OLED M1505YA — Ryzen 7 7730U | OLED FHD 100% DCI-P3 | 16GB | Sem OS",
+          "url": "https://www.uptechbox.com/products/vivobook-15-oled-m1505ya-amd-ryzen-7-7730u-16gb-ddr4-512gb-ssd-156-oled-sso",
+          "value_score": 104.2
+        },
+        {
+          "loja": "Novo Atalho",
+          "price": 899.9,
+          "tier": "PRATA",
+          "titulo": "Portátil Asus VivoBook 15 OLED M1505YA-R77BOHDPS1 15.6\" R7 16GB SSD 1TB AMD Radeon Graphics Preto",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-asus-vivobook-15-oled-m1505ya-r77bohdps1-156-r7-16gb-ssd-1tb-amd-radeon-graphics-preto-4711387978917-90nb10q1-m00mk0",
+          "value_score": 98.2
+        }
+      ],
+      "spread_eur": 99.91,
+      "stores": [
+        "Novo Atalho",
+        "UPTECHBOX"
+      ]
+    },
+    {
       "best_price": 849.0,
       "best_store": "Globaldata",
       "configuration_key": "ean:0885981632804",
@@ -1797,7 +1967,7 @@
           "tier": "PRATA",
           "titulo": "Portátil Lenovo IdeaPad Slim 3 15IPH11-645 15.3\" i7-Ultra 16GB/1TB Cinzento s/ Sistema Operativo",
           "url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-3-15iph11-645-15-3-i7-ultra-16gb-1tb-cinzento-s-sistema-operativo",
-          "value_score": 90.5
+          "value_score": 104.4
         },
         {
           "loja": "UPTECHBOX",
@@ -1812,34 +1982,6 @@
       "stores": [
         "Tek4life",
         "UPTECHBOX"
-      ]
-    },
-    {
-      "best_price": 899.99,
-      "best_store": "FNAC",
-      "configuration_key": "ean:0826581281177",
-      "offers": [
-        {
-          "loja": "FNAC",
-          "price": 899.99,
-          "tier": "PRATA",
-          "titulo": "Computador Portátil HP AI 15-fd2004npx | 15,6'' | Intel® Core™ Ultra 5 225U | 24GB | 512GB SSD | Free DOS",
-          "url": "https://www.fnac.pt/Computador-Portatil-HP-AI-15-fd2004npx-15-6-Intel-Core-Ultra-5-225U-24GB-1TB-SSD-Free-DOS-Computador-Portatil-Computador-Portatil/a14231862",
-          "value_score": 91.8
-        },
-        {
-          "loja": "Darty",
-          "price": 899.99,
-          "tier": "PRATA",
-          "titulo": "Computador Portátil HP AI 15-fd2004npx | 15,6'' | Intel® Core™ Ultra 5 225U | 24GB | 512GB SSD | Free DOS",
-          "url": "https://darty.pt/products/computador-portatil-hp-ai-15-fd2004npx-15-6-intel-core-ultra-5-225u-24gb-512gb-ssd-free-dos-0826581281177",
-          "value_score": 91.4
-        }
-      ],
-      "spread_eur": 0.0,
-      "stores": [
-        "Darty",
-        "FNAC"
       ]
     },
     {
@@ -1862,6 +2004,34 @@
           "titulo": "Computador Portátil Asus Vivobook 15 F1504MA-C73CLHDAB01 | 15,6'' | Intel Core 7 350 | 16GB | 512GB SSD",
           "url": "https://darty.pt/products/computador-portatil-asus-vivobook-15-f1504ma-c73clhdab01-15-6-intel-core-7-350-16gb-512gb-ssd-4711636629744",
           "value_score": 93.0
+        }
+      ],
+      "spread_eur": 0.0,
+      "stores": [
+        "Darty",
+        "FNAC"
+      ]
+    },
+    {
+      "best_price": 899.99,
+      "best_store": "FNAC",
+      "configuration_key": "ean:0826581281177",
+      "offers": [
+        {
+          "loja": "FNAC",
+          "price": 899.99,
+          "tier": "PRATA",
+          "titulo": "Computador Portátil HP AI 15-fd2004npx | 15,6'' | Intel® Core™ Ultra 5 225U | 24GB | 512GB SSD | Free DOS",
+          "url": "https://www.fnac.pt/Computador-Portatil-HP-AI-15-fd2004npx-15-6-Intel-Core-Ultra-5-225U-24GB-1TB-SSD-Free-DOS-Computador-Portatil-Computador-Portatil/a14231862",
+          "value_score": 91.8
+        },
+        {
+          "loja": "Darty",
+          "price": 899.99,
+          "tier": "PRATA",
+          "titulo": "Computador Portátil HP AI 15-fd2004npx | 15,6'' | Intel® Core™ Ultra 5 225U | 24GB | 512GB SSD | Free DOS",
+          "url": "https://darty.pt/products/computador-portatil-hp-ai-15-fd2004npx-15-6-intel-core-ultra-5-225u-24gb-512gb-ssd-free-dos-0826581281177",
+          "value_score": 91.4
         }
       ],
       "spread_eur": 0.0,
@@ -1901,34 +2071,6 @@
     {
       "best_price": 999.99,
       "best_store": "FNAC",
-      "configuration_key": "ean:0826581362135",
-      "offers": [
-        {
-          "loja": "FNAC",
-          "price": 999.99,
-          "tier": "PRATA",
-          "titulo": "Computador Portátil HP OmniBook X Flip 2-in-1 Next Gen AI 14-fk0000npx | 14\" | AMD Ryzen™ AI 5 340 | 16GB | 512GB SSD",
-          "url": "https://www.fnac.pt/Computador-Portatil-HP-OmniBook-X-Flip-2-in-1-Next-Gen-AI-14-fk0000npx-14-AMD-Ryzen-AI-5-340-16GB-512GB-SSD-Computador-Portatil-Computador-Portatil/a14231861",
-          "value_score": 94.9
-        },
-        {
-          "loja": "Darty",
-          "price": 999.99,
-          "tier": "PRATA",
-          "titulo": "Computador Portátil HP OmniBook X Flip 2-in-1 Next Gen AI 14-fk0000npx | 14\" | AMD Ryzen™ AI 5 340 | 16GB | 512GB SSD",
-          "url": "https://darty.pt/products/computador-portatil-hp-omnibook-x-flip-2-in-1-next-gen-ai-14-fk0000npx-14-amd-ryzen-ai-5-340-16gb-512gb-ssd-0826581362135",
-          "value_score": 94.5
-        }
-      ],
-      "spread_eur": 0.0,
-      "stores": [
-        "Darty",
-        "FNAC"
-      ]
-    },
-    {
-      "best_price": 999.99,
-      "best_store": "FNAC",
       "configuration_key": "ean:0885981299236",
       "offers": [
         {
@@ -1956,6 +2098,34 @@
     },
     {
       "best_price": 999.99,
+      "best_store": "FNAC",
+      "configuration_key": "ean:0826581362135",
+      "offers": [
+        {
+          "loja": "FNAC",
+          "price": 999.99,
+          "tier": "PRATA",
+          "titulo": "Computador Portátil HP OmniBook X Flip 2-in-1 Next Gen AI 14-fk0000npx | 14\" | AMD Ryzen™ AI 5 340 | 16GB | 512GB SSD",
+          "url": "https://www.fnac.pt/Computador-Portatil-HP-OmniBook-X-Flip-2-in-1-Next-Gen-AI-14-fk0000npx-14-AMD-Ryzen-AI-5-340-16GB-512GB-SSD-Computador-Portatil-Computador-Portatil/a14231861",
+          "value_score": 94.9
+        },
+        {
+          "loja": "Darty",
+          "price": 999.99,
+          "tier": "PRATA",
+          "titulo": "Computador Portátil HP OmniBook X Flip 2-in-1 Next Gen AI 14-fk0000npx | 14\" | AMD Ryzen™ AI 5 340 | 16GB | 512GB SSD",
+          "url": "https://darty.pt/products/computador-portatil-hp-omnibook-x-flip-2-in-1-next-gen-ai-14-fk0000npx-14-amd-ryzen-ai-5-340-16gb-512gb-ssd-0826581362135",
+          "value_score": 94.5
+        }
+      ],
+      "spread_eur": 0.0,
+      "stores": [
+        "Darty",
+        "FNAC"
+      ]
+    },
+    {
+      "best_price": 999.99,
       "best_store": "Auchan",
       "configuration_key": "model:16-BY0010NPX|cpu:ryzen 7 160|gpu:radeon 680m|ram:24|ssd:1.0",
       "offers": [
@@ -1965,7 +2135,7 @@
           "tier": "PRATA",
           "titulo": "PORTÁTIL HP 16-BY0010NPX 16\"/R7/24/1TB",
           "url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-hp-16-by0010npx-16r7241tb/4089843.html",
-          "value_score": 97.0
+          "value_score": 100.0
         },
         {
           "loja": "Darty",
@@ -1973,41 +2143,13 @@
           "tier": "PRATA",
           "titulo": "Computador Portátil HP OmniBook 3 16-by0010npx | OLED 16\" | AMD Ryzen 7 160 | 24GB | 1TB SSD",
           "url": "https://darty.pt/products/computador-portatil-hp-omnibook-3-16-by0010npx-oled-16-amd-ryzen-7-160-24gb-1tb-ssd-0881767371264",
-          "value_score": 97.4
+          "value_score": 100.4
         }
       ],
       "spread_eur": 0.0,
       "stores": [
         "Auchan",
         "Darty"
-      ]
-    },
-    {
-      "best_price": 1049.9,
-      "best_store": "Tek4life",
-      "configuration_key": "ean:0199276276148",
-      "offers": [
-        {
-          "loja": "Tek4life",
-          "price": 1049.9,
-          "tier": "BRONZE",
-          "titulo": "Portátil Lenovo LOQ Gaming 15AHP9-148 15.6\" R7 16GB/512GB RTX 3050 Cinzento s/ Sistema Operativo",
-          "url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15ahp9-148-15-6-r7-16gb-512gb-rtx-3050-cinzento-s-sistema-operativo",
-          "value_score": 88.8
-        },
-        {
-          "loja": "Clickfiel",
-          "price": 1099.9,
-          "tier": "PRATA",
-          "titulo": "Portátil Lenovo LOQ 15AHP9-148 15.6“ FHD 144Hz | AMD Ryzen 7 7445HS | 16GB | 512GB | RTX 3050 | FreeDos",
-          "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Lenovo-LOQ-15AHP9-148-15-6-FHD-144Hz-AMD-Ryzen-7-7445HS-16GB-512GB-RTX-3050-FreeDos-83DX00FKPG-0199276276148",
-          "value_score": 99.8
-        }
-      ],
-      "spread_eur": 50.0,
-      "stores": [
-        "Clickfiel",
-        "Tek4life"
       ]
     },
     {
@@ -2065,38 +2207,10 @@
         "Auchan",
         "FNAC"
       ]
-    },
-    {
-      "best_price": 1159.9,
-      "best_store": "Tek4life",
-      "configuration_key": "ean:0199275936715",
-      "offers": [
-        {
-          "loja": "Tek4life",
-          "price": 1159.9,
-          "tier": "PRATA",
-          "titulo": "Portátil Lenovo IdeaPad Slim 5 15Q8Y11-715 15.3\" Snapdragon X2 Plus 16GB/1TB Windows 11 Cinzento",
-          "url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-5-15q8y11-715-15-3-snapdragon-x2-plus-16gb-1tb-windows-11-cinzento",
-          "value_score": 99.9
-        },
-        {
-          "loja": "Globaldata",
-          "price": 1199.0,
-          "tier": "PRATA",
-          "titulo": "Portátil Lenovo IdeaPad Slim 5x 15Q8Y11-715 15,3” Snapdragon X2P-42-100 16GB DDR5 1TB WQXGA OLED 165Hz W11 (Sem Carregador)",
-          "url": "https://www.globaldata.pt/portatil-lenovo-ideapad-slim-5x-15q8y11-715-15-3-snapdragon-x2p-42-100-16gb-ddr5-1tb-wqxga-oled-165hz-w11-sem-carregador/83RL000VPG.html",
-          "value_score": 100.1
-        }
-      ],
-      "spread_eur": 39.1,
-      "stores": [
-        "Globaldata",
-        "Tek4life"
-      ]
     }
   ],
-  "exact_pairs": 82,
-  "generated_at": "2026-12-29T23:26:38.891666Z",
+  "exact_pairs": 100,
+  "generated_at": "2026-12-30T05:55:13.976926Z",
   "identities": [
     {
       "best_price": 899.99,
@@ -2121,20 +2235,6 @@
           "cpu": "ryzen 5 230",
           "ean": "0199275236563",
           "gpu": "radeon 760m",
-          "mpn": null,
-          "price": 899.99,
-          "ram_gb": 16,
-          "refresh_hz": 60,
-          "resolution": "fhd+",
-          "storage_tb": 0.5,
-          "store": "Radio Popular",
-          "title": "PC PORTÁTIL LENOVO IDEAPAD 5 14AHP11-563 (AMD Ryzen 5, 512 GB, AMD Radeon 760M Graphics, Windows 11)",
-          "url": "https://www.radiopopular.pt/produto/pc-portatil-hibrido-lenovo-ideapad-5-14ahp11-563"
-        },
-        {
-          "cpu": "ryzen 5 230",
-          "ean": "0199275236563",
-          "gpu": "radeon 760m",
           "mpn": "83UJ001EPG",
           "price": 1089.9,
           "ram_gb": 16,
@@ -2144,6 +2244,20 @@
           "store": "Tek4life",
           "title": "Portátil Lenovo IdeaPad 5a 2 em 1 14AHP11-563 14\" Ryzen 5 230 16GB/512GB Windows 11 Cinzento + Caneta",
           "url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-5a-2-em-1-14ahp11-563-ryzen-5-230-16gb-512gb-cinzento"
+        },
+        {
+          "cpu": "ryzen 5 230",
+          "ean": "0199275236563",
+          "gpu": "radeon 760m",
+          "mpn": null,
+          "price": 899.99,
+          "ram_gb": 16,
+          "refresh_hz": 60,
+          "resolution": "fhd+",
+          "storage_tb": 0.5,
+          "store": "Radio Popular",
+          "title": "PC PORTÁTIL LENOVO IDEAPAD 5 14AHP11-563 (AMD Ryzen 5, 512 GB, AMD Radeon 760M Graphics, Windows 11)",
+          "url": "https://www.radiopopular.pt/produto/pc-portatil-hibrido-lenovo-ideapad-5-14ahp11-563"
         },
         {
           "cpu": "ryzen 5 230",
@@ -2163,6 +2277,20 @@
           "cpu": "ryzen 5 230",
           "ean": "0199275236563",
           "gpu": "radeon 760m",
+          "mpn": "83UJ001EPG",
+          "price": 1049.9,
+          "ram_gb": 16,
+          "refresh_hz": 60,
+          "resolution": "fhd+",
+          "storage_tb": 0.5,
+          "store": "Novo Atalho",
+          "title": "Portátil Lenovo IdeaPad 5a 14AHP11-563 14\" Touch R5 16GB SSD 512GB AMD Radeon Graphics W11 Home Cinza (NoCharger) + Pen",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-lenovo-ideapad-5a-14ahp11-563-14-touch-r5-16gb-ssd-512gb-amd-radeon-graphics-w11-home-cinza-nocharger-pen-0199275236563-83uj001epg"
+        },
+        {
+          "cpu": "ryzen 5 230",
+          "ean": "0199275236563",
+          "gpu": "radeon 760m",
           "mpn": null,
           "price": 999.99,
           "ram_gb": 16,
@@ -2174,15 +2302,160 @@
           "url": "https://darty.pt/products/computador-portatil-lenovo-ideapad-5-2-in-1-14ahp11-14-amd-ryzen-5-230-16gb-512gb-ssd-0199275236563"
         }
       ],
-      "peer_median_price": 999.99,
+      "peer_median_price": 1024.95,
       "spread_eur": 354.91,
       "spread_pct": 39.43,
       "stores": [
         "Clickfiel",
         "Darty",
         "FNAC",
+        "Novo Atalho",
         "Radio Popular",
         "Tek4life"
+      ]
+    },
+    {
+      "best_price": 798.9,
+      "best_store": "Tek4life",
+      "identity": "ean:4711636530781",
+      "offers": [
+        {
+          "cpu": "core 7 350",
+          "ean": "4711636530781",
+          "gpu": "desconhecida",
+          "mpn": "90NB17I1-M00HT0",
+          "price": 798.9,
+          "ram_gb": 16,
+          "refresh_hz": 60,
+          "resolution": "fhd",
+          "storage_tb": 0.5,
+          "store": "Tek4life",
+          "title": "Portátil Asus VivoBook 15 F1504MA 15.6\" i7-350 16GB/512GB Azul s/ Sistema Operativo",
+          "url": "https://www.tek4life.pt/products/portatil-asus-vivobook-15-f1504ma-15-6-i7-350-16gb-512gb-azul-s-sistema-operativo"
+        },
+        {
+          "cpu": "core 7 350",
+          "ean": "4711636530781",
+          "gpu": "desconhecida",
+          "mpn": null,
+          "price": 799.99,
+          "ram_gb": 16,
+          "refresh_hz": 60,
+          "resolution": "fhd",
+          "storage_tb": 0.5,
+          "store": "UPTECHBOX",
+          "title": "Portátil Asus VivoBook 15 F1504MA — Core 7 350 | 16GB DDR5 | 512GB SSD | 15.6\" FHD IPS | Numpad | Sem OS",
+          "url": "https://www.uptechbox.com/products/portatil-asus-vivobook-15-f1504ma-intel-core-7-16gb-ram-512gb-ssd-15-6-oled"
+        },
+        {
+          "cpu": "core 7 350",
+          "ean": "4711636530781",
+          "gpu": "integrada",
+          "mpn": "90NB17I1-M00HT0",
+          "price": 799.9,
+          "ram_gb": 16,
+          "refresh_hz": 60,
+          "resolution": "fhd",
+          "storage_tb": 0.5,
+          "store": "Novo Atalho",
+          "title": "Portátil Asus VivoBook 15 F1504MA-C73BLHDAS01 15.6\" Core 7 350 16GB SSD 512GB Intel Iris Xe Graphics Azul Escuro (NoCharger)",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-asus-vivobook-15-f1504ma-c73blhdas01-156-core-7-350-16gb-ssd-512gb-intel-iris-xe-graphics-azul-escuro-nocharger-4711636530781-90nb17i1-m00ht0"
+        },
+        {
+          "cpu": "core 7 350",
+          "ean": "4711636530781",
+          "gpu": "desconhecida",
+          "mpn": "90NB17I1-M00HT0",
+          "price": 799.0,
+          "ram_gb": 16,
+          "refresh_hz": 60,
+          "resolution": "fhd",
+          "storage_tb": 0.5,
+          "store": "Globaldata",
+          "title": "Portátil ASUS VivoBook 15 F1504MA-C73BLHDAS01 15.6\" Core 7 350 16GB 512GB UMA Graphics (sem carregador)",
+          "url": "https://www.globaldata.pt/portatil-asus-vivobook-15-f1504ma-c73blhdas01-15.6-core-7-350-16gb-512gb-uma-graphics-sem-carregador/90NB17I1-M00HT0.html"
+        }
+      ],
+      "peer_median_price": 799.45,
+      "spread_eur": 1.09,
+      "spread_pct": 0.14,
+      "stores": [
+        "Globaldata",
+        "Novo Atalho",
+        "Tek4life",
+        "UPTECHBOX"
+      ]
+    },
+    {
+      "best_price": 749.0,
+      "best_store": "Globaldata",
+      "identity": "ean:4711636620826",
+      "offers": [
+        {
+          "cpu": "ryzen ai 7 445",
+          "ean": "4711636620826",
+          "gpu": "radeon 840m",
+          "mpn": "90NB1701-M003P0",
+          "price": 749.9,
+          "ram_gb": 16,
+          "refresh_hz": 60,
+          "resolution": "fhd+",
+          "storage_tb": 0.5,
+          "store": "Tek4life",
+          "title": "Portátil ASUS VivoBook 14 M1407GA 14\" R7 AI 16GB/512GB Preto s/ Sistema Operativo",
+          "url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-m1407ga-14-r7-ai-16gb-512gb-preto-s-sistema-operativo"
+        },
+        {
+          "cpu": "ryzen ai 7 445",
+          "ean": "4711636620826",
+          "gpu": "radeon 840m",
+          "mpn": "90NB1701-M003P0",
+          "price": 749.0,
+          "ram_gb": 16,
+          "refresh_hz": 60,
+          "resolution": "fhd+",
+          "storage_tb": 0.5,
+          "store": "Globaldata",
+          "title": "Portátil ASUS VivoBook 14 M1407GA-A73BLHDAS01 14\" Ryzen AI 7 445 16GB 512GB Radeon Graphics WUXGA (sem carregador)",
+          "url": "https://www.globaldata.pt/portatil-asus-vivobook-14-m1407ga-a73blhdas01-14-ryzen-ai-7-445-16gb-512gb-radeon-graphics-wuxga-sem-carregador/90NB1701-M003P0.html"
+        },
+        {
+          "cpu": "ryzen ai 7 445",
+          "ean": "4711636620826",
+          "gpu": "radeon 840m",
+          "mpn": null,
+          "price": 749.99,
+          "ram_gb": 16,
+          "refresh_hz": 60,
+          "resolution": "fhd+",
+          "storage_tb": 0.5,
+          "store": "UPTECHBOX",
+          "title": "Portátil Asus VivoBook 14 M1407GA - AMD Ryzen AI 7 445 | 16GB DDR5 | 512GB SSD | 14\"FHD+ | S/SO",
+          "url": "https://www.uptechbox.com/products/portatil-asus-vivobook-14-m1407ga-amd-ryzen-ai-7-445-16gb-ddr5-512gb-ssd-14fhd-s-so"
+        },
+        {
+          "cpu": "ryzen ai 7 445",
+          "ean": "4711636620826",
+          "gpu": "radeon 840m",
+          "mpn": "90NB1701-M003P0",
+          "price": 749.9,
+          "ram_gb": 16,
+          "refresh_hz": 60,
+          "resolution": "fhd+",
+          "storage_tb": 0.5,
+          "store": "Novo Atalho",
+          "title": "Portátil Asus VivoBook 14 M1407GA-A73BLHDAS01 14\" Ryzen AI 7 16GB SSD 512GB AMD Radeon Graphics Azul Escuro (NoCharger)",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-asus-vivobook-14-m1407ga-a73blhdas01-14-ryzen-ai-7-16gb-ssd-512gb-amd-radeon-graphics-azul-escuro-nocharger-4711636620826-90nb1701-m003p0"
+        }
+      ],
+      "peer_median_price": 749.9,
+      "spread_eur": 0.99,
+      "spread_pct": 0.13,
+      "stores": [
+        "Globaldata",
+        "Novo Atalho",
+        "Tek4life",
+        "UPTECHBOX"
       ]
     },
     {
@@ -2190,6 +2463,20 @@
       "best_store": "Globaldata",
       "identity": "ean:4711636629720",
       "offers": [
+        {
+          "cpu": null,
+          "ean": "4711636629720",
+          "gpu": "desconhecida",
+          "mpn": "90NB17M1-M00980",
+          "price": 1399.9,
+          "ram_gb": 32,
+          "refresh_hz": null,
+          "resolution": null,
+          "storage_tb": 0.5,
+          "store": "Tek4life",
+          "title": "Portátil Asus VivoBook S16 M3607GA 16\" R7-445 AI 32GB/512GB Cinzento s/ Sistema Operativo",
+          "url": "https://www.tek4life.pt/products/portatil-asus-vivobook-s16-m3607ga-16-r7-445-ai-32gb-512gb-cinzento-s-sistema-operativo"
+        },
         {
           "cpu": null,
           "ean": "4711636629720",
@@ -2217,20 +2504,6 @@
           "store": "Clickfiel",
           "title": "Portátil ASUS Vivobook S16 OLED M3607GA 16\" WUXGA OLED | AMD Ryzen AI 7 445 | 32GB | 512GB | Radeon Graphics | FreeDos",
           "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-S16-OLED-M3607GA-16-WUXGA-OLED-AMD-Ryzen-AI-7-445-32GB-512GB-Radeon-Graphics-FreeDos-90NB17M1-M00980-4711636629720"
-        },
-        {
-          "cpu": null,
-          "ean": "4711636629720",
-          "gpu": "desconhecida",
-          "mpn": "90NB17M1-M00980",
-          "price": 1399.9,
-          "ram_gb": 32,
-          "refresh_hz": null,
-          "resolution": null,
-          "storage_tb": 0.5,
-          "store": "Tek4life",
-          "title": "Portátil Asus VivoBook S16 M3607GA 16\" R7-445 AI 32GB/512GB Cinzento s/ Sistema Operativo",
-          "url": "https://www.tek4life.pt/products/portatil-asus-vivobook-s16-m3607ga-16-r7-445-ai-32gb-512gb-cinzento-s-sistema-operativo"
         },
         {
           "cpu": null,
@@ -2265,20 +2538,6 @@
         {
           "cpu": null,
           "ean": "0199275205064",
-          "gpu": "integrada",
-          "mpn": null,
-          "price": 749.99,
-          "ram_gb": 16,
-          "refresh_hz": null,
-          "resolution": "fhd+",
-          "storage_tb": 0.5,
-          "store": "FNAC",
-          "title": "Computador Portátil Lenovo IdeaPad Slim 3 15Q8X10-064 | 15,3'' | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB SSD",
-          "url": "https://www.fnac.pt/LENOVO-IPS3X-15Q8X10-X1-16-512-SC-Computador-Portatil-Computador-Portatil/a14603783"
-        },
-        {
-          "cpu": null,
-          "ean": "0199275205064",
           "gpu": "desconhecida",
           "mpn": "83N3006UPG",
           "price": 939.9,
@@ -2303,6 +2562,20 @@
           "store": "Darty",
           "title": "Computador Portátil Lenovo IdeaPad Slim 3 15Q8X10-064 | 15,3'' | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB SSD",
           "url": "https://darty.pt/products/computador-portatil-lenovo-ideapad-slim-3-15q8x10-064-15-3-qualcomm-snapdragon-x-x1-26-100-16gb-512gb-ssd-0199275205064"
+        },
+        {
+          "cpu": null,
+          "ean": "0199275205064",
+          "gpu": "integrada",
+          "mpn": null,
+          "price": 749.99,
+          "ram_gb": 16,
+          "refresh_hz": null,
+          "resolution": "fhd+",
+          "storage_tb": 0.5,
+          "store": "FNAC",
+          "title": "Computador Portátil Lenovo IdeaPad Slim 3 15Q8X10-064 | 15,3'' | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB SSD",
+          "url": "https://www.fnac.pt/LENOVO-IPS3X-15Q8X10-X1-16-512-SC-Computador-Portatil-Computador-Portatil/a14603783"
         }
       ],
       "peer_median_price": 749.99,
@@ -2311,6 +2584,63 @@
       "stores": [
         "Darty",
         "FNAC",
+        "Tek4life"
+      ]
+    },
+    {
+      "best_price": 1049.9,
+      "best_store": "Tek4life",
+      "identity": "ean:0199276276148",
+      "offers": [
+        {
+          "cpu": "ryzen 7 7445hs",
+          "ean": "0199276276148",
+          "gpu": "rtx 3050",
+          "mpn": null,
+          "price": 1099.9,
+          "ram_gb": 16,
+          "refresh_hz": 144,
+          "resolution": "fhd",
+          "storage_tb": 0.5,
+          "store": "Clickfiel",
+          "title": "Portátil Lenovo LOQ 15AHP9-148 15.6\" FHD 144Hz | AMD Ryzen 7 7445HS | 16GB | 512GB | RTX 3050 | FreeDos",
+          "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Lenovo-LOQ-15AHP9-148-15-6-FHD-144Hz-AMD-Ryzen-7-7445HS-16GB-512GB-RTX-3050-FreeDos-83DX00FKPG-0199276276148"
+        },
+        {
+          "cpu": null,
+          "ean": "0199276276148",
+          "gpu": "rtx 3050",
+          "mpn": "83DX00FKPG",
+          "price": 1049.9,
+          "ram_gb": 16,
+          "refresh_hz": null,
+          "resolution": null,
+          "storage_tb": 0.5,
+          "store": "Tek4life",
+          "title": "Portátil Lenovo LOQ Gaming 15AHP9-148 15.6\" R7 16GB/512GB RTX 3050 Cinzento s/ Sistema Operativo",
+          "url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15ahp9-148-15-6-r7-16gb-512gb-rtx-3050-cinzento-s-sistema-operativo"
+        },
+        {
+          "cpu": null,
+          "ean": "0199276276148",
+          "gpu": "rtx 3050",
+          "mpn": "83DX00FKPG",
+          "price": 1099.0,
+          "ram_gb": 16,
+          "refresh_hz": 144,
+          "resolution": "fhd",
+          "storage_tb": 0.5,
+          "store": "Novo Atalho",
+          "title": "Portátil Lenovo LOQ Gaming 15AHP9-148 15.6\" R7 16GB SSD 512GB RTX 3050 Cinza",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-lenovo-loq-gaming-15ahp9-148-156-r7-16gb-ssd-512gb-rtx-3050-cinza-0199276276148-83dx00fkpg"
+        }
+      ],
+      "peer_median_price": 1099.0,
+      "spread_eur": 50.0,
+      "spread_pct": 4.76,
+      "stores": [
+        "Clickfiel",
+        "Novo Atalho",
         "Tek4life"
       ]
     },
@@ -2434,20 +2764,6 @@
       "identity": "ean:0199276818348",
       "offers": [
         {
-          "cpu": "ryzen 7 250",
-          "ean": "0199276818348",
-          "gpu": "rtx 5050",
-          "mpn": null,
-          "price": 1464.9,
-          "ram_gb": 16,
-          "refresh_hz": 144,
-          "resolution": "fhd",
-          "storage_tb": 0.5,
-          "store": "Clickfiel",
-          "title": "Portátil Lenovo LOQ 15AHP10-348 15.6\" FHD 144Hz | AMD Ryzen 7 250 | 16GB | 512GB | RTX 5050 | Sem SO",
-          "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Lenovo-LOQ-15AHP10-348-15-6-FHD-144Hz-AMD-Ryzen-7-250-16GB-512GB-RTX-5050-Sem-SO-83JG00H2PG-0199276818348"
-        },
-        {
           "cpu": null,
           "ean": "0199276818348",
           "gpu": "rtx 5050",
@@ -2460,6 +2776,20 @@
           "store": "Tek4life",
           "title": "Portátil Lenovo LOQ Gaming 15AHP10-348 15.6\" R7-250 16GB/512GB RTX5050 Cinzento s/ Sistema Operativo",
           "url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15ahp10-348-15-6-r7-250-16gb-512gb-rtx5050-cinzento-s-sistema-operativo"
+        },
+        {
+          "cpu": "ryzen 7 250",
+          "ean": "0199276818348",
+          "gpu": "rtx 5050",
+          "mpn": null,
+          "price": 1464.9,
+          "ram_gb": 16,
+          "refresh_hz": 144,
+          "resolution": "fhd",
+          "storage_tb": 0.5,
+          "store": "Clickfiel",
+          "title": "Portátil Lenovo LOQ 15AHP10-348 15.6\" FHD 144Hz | AMD Ryzen 7 250 | 16GB | 512GB | RTX 5050 | Sem SO",
+          "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Lenovo-LOQ-15AHP10-348-15-6-FHD-144Hz-AMD-Ryzen-7-250-16GB-512GB-RTX-5050-Sem-SO-83JG00H2PG-0199276818348"
         },
         {
           "cpu": null,
@@ -2572,7 +2902,7 @@
           "resolution": "fhd+",
           "storage_tb": 0.5,
           "store": "Clickfiel",
-          "title": "Portátil ASUS Vivobook 14 F1407QA 14“ WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+          "title": "Portátil ASUS Vivobook 14 F1407QA 14\" WUXGA | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
           "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-14-F1407QA-14-WUXGA-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB1601-M00A10-4711636514255"
         },
         {
@@ -2595,63 +2925,6 @@
       "spread_pct": 5.46,
       "stores": [
         "Clickfiel",
-        "Tek4life",
-        "UPTECHBOX"
-      ]
-    },
-    {
-      "best_price": 798.9,
-      "best_store": "Tek4life",
-      "identity": "ean:4711636530781",
-      "offers": [
-        {
-          "cpu": "core 7 350",
-          "ean": "4711636530781",
-          "gpu": "desconhecida",
-          "mpn": "90NB17I1-M00HT0",
-          "price": 798.9,
-          "ram_gb": 16,
-          "refresh_hz": 60,
-          "resolution": "fhd",
-          "storage_tb": 0.5,
-          "store": "Tek4life",
-          "title": "Portátil Asus VivoBook 15 F1504MA 15.6\" i7-350 16GB/512GB Azul s/ Sistema Operativo",
-          "url": "https://www.tek4life.pt/products/portatil-asus-vivobook-15-f1504ma-15-6-i7-350-16gb-512gb-azul-s-sistema-operativo"
-        },
-        {
-          "cpu": "core 7 350",
-          "ean": "4711636530781",
-          "gpu": "desconhecida",
-          "mpn": null,
-          "price": 799.99,
-          "ram_gb": 16,
-          "refresh_hz": 60,
-          "resolution": "fhd",
-          "storage_tb": 0.5,
-          "store": "UPTECHBOX",
-          "title": "Portátil Asus VivoBook 15 F1504MA — Core 7 350 | 16GB DDR5 | 512GB SSD | 15.6\" FHD IPS | Numpad | Sem OS",
-          "url": "https://www.uptechbox.com/products/portatil-asus-vivobook-15-f1504ma-intel-core-7-16gb-ram-512gb-ssd-15-6-oled"
-        },
-        {
-          "cpu": "core 7 350",
-          "ean": "4711636530781",
-          "gpu": "desconhecida",
-          "mpn": "90NB17I1-M00HT0",
-          "price": 799.0,
-          "ram_gb": 16,
-          "refresh_hz": 60,
-          "resolution": "fhd",
-          "storage_tb": 0.5,
-          "store": "Globaldata",
-          "title": "Portátil ASUS VivoBook 15 F1504MA-C73BLHDAS01 15.6\" Core 7 350 16GB 512GB UMA Graphics (sem carregador)",
-          "url": "https://www.globaldata.pt/portatil-asus-vivobook-15-f1504ma-c73blhdas01-15.6-core-7-350-16gb-512gb-uma-graphics-sem-carregador/90NB17I1-M00HT0.html"
-        }
-      ],
-      "peer_median_price": 799.0,
-      "spread_eur": 1.09,
-      "spread_pct": 0.14,
-      "stores": [
-        "Globaldata",
         "Tek4life",
         "UPTECHBOX"
       ]
@@ -2714,60 +2987,60 @@
       ]
     },
     {
-      "best_price": 749.0,
-      "best_store": "Globaldata",
-      "identity": "ean:4711636620826",
+      "best_price": 648.9,
+      "best_store": "Tek4life",
+      "identity": "ean:4711636620833",
       "offers": [
         {
-          "cpu": "ryzen ai 7 445",
-          "ean": "4711636620826",
-          "gpu": "radeon 840m",
-          "mpn": "90NB1701-M003P0",
-          "price": 749.0,
+          "cpu": "core 5 320",
+          "ean": "4711636620833",
+          "gpu": "desconhecida",
+          "mpn": "90NB17I1-M00HN0",
+          "price": 648.9,
           "ram_gb": 16,
           "refresh_hz": 60,
-          "resolution": "fhd+",
-          "storage_tb": 0.5,
-          "store": "Globaldata",
-          "title": "Portátil ASUS VivoBook 14 M1407GA-A73BLHDAS01 14\" Ryzen AI 7 445 16GB 512GB Radeon Graphics WUXGA (sem carregador)",
-          "url": "https://www.globaldata.pt/portatil-asus-vivobook-14-m1407ga-a73blhdas01-14-ryzen-ai-7-445-16gb-512gb-radeon-graphics-wuxga-sem-carregador/90NB1701-M003P0.html"
-        },
-        {
-          "cpu": "ryzen ai 7 445",
-          "ean": "4711636620826",
-          "gpu": "radeon 840m",
-          "mpn": "90NB1701-M003P0",
-          "price": 749.9,
-          "ram_gb": 16,
-          "refresh_hz": 60,
-          "resolution": "fhd+",
+          "resolution": "fhd",
           "storage_tb": 0.5,
           "store": "Tek4life",
-          "title": "Portátil ASUS VivoBook 14 M1407GA 14\" R7 AI 16GB/512GB Preto s/ Sistema Operativo",
-          "url": "https://www.tek4life.pt/products/portatil-asus-vivobook-14-m1407ga-14-r7-ai-16gb-512gb-preto-s-sistema-operativo"
+          "title": "Portátil Asus Vivovook 15 F1504MA 15.6\" i5-320 16GB/512GB Azul s/ Sistema Operativo",
+          "url": "https://www.tek4life.pt/products/portatil-asus-vivovook-15-f1504ma-15-6-i5-320-16gb-512gb-azul-s-sistema-operativo"
         },
         {
-          "cpu": "ryzen ai 7 445",
-          "ean": "4711636620826",
-          "gpu": "radeon 840m",
+          "cpu": "core 5 320",
+          "ean": "4711636620833",
+          "gpu": "integrada",
           "mpn": null,
-          "price": 749.99,
+          "price": 684.9,
           "ram_gb": 16,
           "refresh_hz": 60,
-          "resolution": "fhd+",
+          "resolution": "fhd",
           "storage_tb": 0.5,
-          "store": "UPTECHBOX",
-          "title": "Portátil Asus VivoBook 14 M1407GA - AMD Ryzen AI 7 445 | 16GB DDR5 | 512GB SSD | 14\"FHD+ | S/SO",
-          "url": "https://www.uptechbox.com/products/portatil-asus-vivobook-14-m1407ga-amd-ryzen-ai-7-445-16gb-ddr5-512gb-ssd-14fhd-s-so"
+          "store": "Clickfiel",
+          "title": "Portátil ASUS Vivobook 15 F1504MA 15.6\" FHD | Intel Core 5 320 | 16GB | 512GB | Intel UHD | FreeDos",
+          "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-15-F1504MA-15-6-FHD-Intel-Core-5-320-16GB-512GB-Intel-UHD-FreeDos-90NB17I1-M00HN0-4711636620833"
+        },
+        {
+          "cpu": "core 5 320",
+          "ean": "4711636620833",
+          "gpu": "integrada",
+          "mpn": "90NB17I1-M00HN0",
+          "price": 649.9,
+          "ram_gb": 16,
+          "refresh_hz": 60,
+          "resolution": "fhd",
+          "storage_tb": 0.5,
+          "store": "Novo Atalho",
+          "title": "Portátil Asus VivoBook 15 F1504MA-C53BLHDAS01 15.6\" Core 5 320 16GB SSD 512GB Intel Iris Xe Graphics Azul Escuro (NoCharger)",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-asus-vivobook-15-f1504ma-c53blhdas01-156-core-5-320-16gb-ssd-512gb-intel-iris-xe-graphics-azul-escuro-nocharger-4711636620833-90nb17i1-m00hn0"
         }
       ],
-      "peer_median_price": 749.9,
-      "spread_eur": 0.99,
-      "spread_pct": 0.13,
+      "peer_median_price": 649.9,
+      "spread_eur": 36.0,
+      "spread_pct": 5.55,
       "stores": [
-        "Globaldata",
-        "Tek4life",
-        "UPTECHBOX"
+        "Clickfiel",
+        "Novo Atalho",
+        "Tek4life"
       ]
     },
     {
@@ -2822,20 +3095,6 @@
           "ean": "0199275936715",
           "gpu": "desconhecida",
           "mpn": "83RL000VPG",
-          "price": 1159.9,
-          "ram_gb": 16,
-          "refresh_hz": 165,
-          "resolution": "qhd+",
-          "storage_tb": 1.0,
-          "store": "Tek4life",
-          "title": "Portátil Lenovo IdeaPad Slim 5 15Q8Y11-715 15.3\" Snapdragon X2 Plus 16GB/1TB Windows 11 Cinzento",
-          "url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-5-15q8y11-715-15-3-snapdragon-x2-plus-16gb-1tb-windows-11-cinzento"
-        },
-        {
-          "cpu": null,
-          "ean": "0199275936715",
-          "gpu": "desconhecida",
-          "mpn": "83RL000VPG",
           "price": 1199.0,
           "ram_gb": 16,
           "refresh_hz": 165,
@@ -2844,6 +3103,20 @@
           "store": "Globaldata",
           "title": "Portátil Lenovo IdeaPad Slim 5x 15Q8Y11-715 15,3” Snapdragon X2P-42-100 16GB DDR5 1TB WQXGA OLED 165Hz W11 (Sem Carregador)",
           "url": "https://www.globaldata.pt/portatil-lenovo-ideapad-slim-5x-15q8y11-715-15-3-snapdragon-x2p-42-100-16gb-ddr5-1tb-wqxga-oled-165hz-w11-sem-carregador/83RL000VPG.html"
+        },
+        {
+          "cpu": null,
+          "ean": "0199275936715",
+          "gpu": "desconhecida",
+          "mpn": "83RL000VPG",
+          "price": 1159.9,
+          "ram_gb": 16,
+          "refresh_hz": 165,
+          "resolution": "qhd+",
+          "storage_tb": 1.0,
+          "store": "Tek4life",
+          "title": "Portátil Lenovo IdeaPad Slim 5 15Q8Y11-715 15.3\" Snapdragon X2 Plus 16GB/1TB Windows 11 Cinzento",
+          "url": "https://www.tek4life.pt/products/portatil-lenovo-ideapad-slim-5-15q8y11-715-15-3-snapdragon-x2-plus-16gb-1tb-windows-11-cinzento"
         }
       ],
       "peer_median_price": 1179.45,
@@ -2851,48 +3124,6 @@
       "spread_pct": 3.37,
       "stores": [
         "Globaldata",
-        "Tek4life"
-      ]
-    },
-    {
-      "best_price": 1049.9,
-      "best_store": "Tek4life",
-      "identity": "ean:0199276276148",
-      "offers": [
-        {
-          "cpu": "ryzen 7 7445hs",
-          "ean": "0199276276148",
-          "gpu": "rtx 3050",
-          "mpn": null,
-          "price": 1099.9,
-          "ram_gb": 16,
-          "refresh_hz": 144,
-          "resolution": "fhd",
-          "storage_tb": 0.5,
-          "store": "Clickfiel",
-          "title": "Portátil Lenovo LOQ 15AHP9-148 15.6“ FHD 144Hz | AMD Ryzen 7 7445HS | 16GB | 512GB | RTX 3050 | FreeDos",
-          "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Lenovo-LOQ-15AHP9-148-15-6-FHD-144Hz-AMD-Ryzen-7-7445HS-16GB-512GB-RTX-3050-FreeDos-83DX00FKPG-0199276276148"
-        },
-        {
-          "cpu": null,
-          "ean": "0199276276148",
-          "gpu": "rtx 3050",
-          "mpn": "83DX00FKPG",
-          "price": 1049.9,
-          "ram_gb": 16,
-          "refresh_hz": null,
-          "resolution": null,
-          "storage_tb": 0.5,
-          "store": "Tek4life",
-          "title": "Portátil Lenovo LOQ Gaming 15AHP9-148 15.6\" R7 16GB/512GB RTX 3050 Cinzento s/ Sistema Operativo",
-          "url": "https://www.tek4life.pt/products/portatil-lenovo-loq-gaming-15ahp9-148-15-6-r7-16gb-512gb-rtx-3050-cinzento-s-sistema-operativo"
-        }
-      ],
-      "peer_median_price": 1074.9,
-      "spread_eur": 50.0,
-      "spread_pct": 4.76,
-      "stores": [
-        "Clickfiel",
         "Tek4life"
       ]
     },
@@ -3485,6 +3716,48 @@
       ]
     },
     {
+      "best_price": 799.99,
+      "best_store": "UPTECHBOX",
+      "identity": "ean:4711387978917",
+      "offers": [
+        {
+          "cpu": "ryzen 7 7730u",
+          "ean": "4711387978917",
+          "gpu": "desconhecida",
+          "mpn": null,
+          "price": 799.99,
+          "ram_gb": 16,
+          "refresh_hz": 60,
+          "resolution": "fhd",
+          "storage_tb": 1.0,
+          "store": "UPTECHBOX",
+          "title": "Portátil Asus VivoBook 15 OLED M1505YA — Ryzen 7 7730U | OLED FHD 100% DCI-P3 | 16GB | Sem OS",
+          "url": "https://www.uptechbox.com/products/vivobook-15-oled-m1505ya-amd-ryzen-7-7730u-16gb-ddr4-512gb-ssd-156-oled-sso"
+        },
+        {
+          "cpu": "ryzen 7 7730u",
+          "ean": "4711387978917",
+          "gpu": "integrada",
+          "mpn": "90NB10Q1-M00MK0",
+          "price": 899.9,
+          "ram_gb": 16,
+          "refresh_hz": 60,
+          "resolution": "fhd",
+          "storage_tb": 1.0,
+          "store": "Novo Atalho",
+          "title": "Portátil Asus VivoBook 15 OLED M1505YA-R77BOHDPS1 15.6\" R7 16GB SSD 1TB AMD Radeon Graphics Preto",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-asus-vivobook-15-oled-m1505ya-r77bohdps1-156-r7-16gb-ssd-1tb-amd-radeon-graphics-preto-4711387978917-90nb10q1-m00mk0"
+        }
+      ],
+      "peer_median_price": 849.94,
+      "spread_eur": 99.91,
+      "spread_pct": 12.49,
+      "stores": [
+        "Novo Atalho",
+        "UPTECHBOX"
+      ]
+    },
+    {
       "best_price": 1399.0,
       "best_store": "Globaldata",
       "identity": "ean:4711636540759",
@@ -3569,6 +3842,48 @@
       ]
     },
     {
+      "best_price": 1599.0,
+      "best_store": "Globaldata",
+      "identity": "ean:4711636591669",
+      "offers": [
+        {
+          "cpu": "ultra 7 355",
+          "ean": "4711636591669",
+          "gpu": "integrada",
+          "mpn": "90NB1762-M007D0",
+          "price": 1599.0,
+          "ram_gb": 32,
+          "refresh_hz": null,
+          "resolution": "fhd+",
+          "storage_tb": 0.5,
+          "store": "Globaldata",
+          "title": "Portátil ASUS Vivobook S14 OLED S3407AA-U73BOHDCS02 14\" Ultra 7 355 32GB 512GB Intel Graphics WUXGA OLED (sem carregador)",
+          "url": "https://www.globaldata.pt/portatil-asus-vivobook-s14-oled-s3407aa-u73bohdcs02-14-ultra-7-355-32gb-512gb-intel-graphics-wuxga-oled-sem-carregador/90NB1762-M007D0.html"
+        },
+        {
+          "cpu": "core ultra 7 355",
+          "ean": "4711636591669",
+          "gpu": "integrada",
+          "mpn": "90NB1762-M007D0",
+          "price": 1599.9,
+          "ram_gb": 32,
+          "refresh_hz": 60,
+          "resolution": "fhd+",
+          "storage_tb": 0.5,
+          "store": "Novo Atalho",
+          "title": "Portátil Asus VivoBook S14 OLED S3407AA-U73BOHDCS02 14\" Ultra 7 355 32GB SSD 512GB Intel Graphics Cinza (NoCharger)",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-asus-vivobook-s14-oled-s3407aa-u73bohdcs02-14-ultra-7-355-32gb-ssd-512gb-intel-graphics-cinza-nocharger-4711636591669-90nb1762-m007d0"
+        }
+      ],
+      "peer_median_price": 1599.45,
+      "spread_eur": 0.9,
+      "spread_pct": 0.06,
+      "stores": [
+        "Globaldata",
+        "Novo Atalho"
+      ]
+    },
+    {
       "best_price": 1499.99,
       "best_store": "Darty",
       "identity": "ean:4711636608909",
@@ -3608,48 +3923,6 @@
       "stores": [
         "Darty",
         "FNAC"
-      ]
-    },
-    {
-      "best_price": 648.9,
-      "best_store": "Tek4life",
-      "identity": "ean:4711636620833",
-      "offers": [
-        {
-          "cpu": "core 5 320",
-          "ean": "4711636620833",
-          "gpu": "integrada",
-          "mpn": null,
-          "price": 684.9,
-          "ram_gb": 16,
-          "refresh_hz": 60,
-          "resolution": "fhd",
-          "storage_tb": 0.5,
-          "store": "Clickfiel",
-          "title": "Portátil ASUS Vivobook 15 F1504MA 15.6\" FHD | Intel Core 5 320 | 16GB | 512GB | Intel UHD | FreeDos",
-          "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Vivobook-15-F1504MA-15-6-FHD-Intel-Core-5-320-16GB-512GB-Intel-UHD-FreeDos-90NB17I1-M00HN0-4711636620833"
-        },
-        {
-          "cpu": "core 5 320",
-          "ean": "4711636620833",
-          "gpu": "desconhecida",
-          "mpn": "90NB17I1-M00HN0",
-          "price": 648.9,
-          "ram_gb": 16,
-          "refresh_hz": 60,
-          "resolution": "fhd",
-          "storage_tb": 0.5,
-          "store": "Tek4life",
-          "title": "Portátil Asus Vivovook 15 F1504MA 15.6\" i5-320 16GB/512GB Azul s/ Sistema Operativo",
-          "url": "https://www.tek4life.pt/products/portatil-asus-vivovook-15-f1504ma-15-6-i5-320-16gb-512gb-azul-s-sistema-operativo"
-        }
-      ],
-      "peer_median_price": 666.9,
-      "spread_eur": 36.0,
-      "spread_pct": 5.55,
-      "stores": [
-        "Clickfiel",
-        "Tek4life"
       ]
     },
     {
@@ -3788,20 +4061,6 @@
           "ean": "4711636735308",
           "gpu": "radeon 840m",
           "mpn": "90NB17R1-M00L80",
-          "price": 1599.0,
-          "ram_gb": 32,
-          "refresh_hz": null,
-          "resolution": "fhd+",
-          "storage_tb": 0.5,
-          "store": "Globaldata",
-          "title": "Portátil ASUS Zenbook 14 UM3406GA-A73BOHDPB01 14\" Ryzen AI 7 445 32GB DDR5 512GB OLED Radeon Graphics WUXGA W11 (sem carregador)",
-          "url": "https://www.globaldata.pt/portatil-asus-zenbook-14-um3406ga-a73bohdpb01-14-ryzen-ai-7-445-32gb-ddr5-512gb-oled-radeon-graphics-wuxga-w11-sem-carregador/90NB17R1-M00L80.html"
-        },
-        {
-          "cpu": "ryzen ai 7 445",
-          "ean": "4711636735308",
-          "gpu": "radeon 840m",
-          "mpn": "90NB17R1-M00L80",
           "price": 1599.99,
           "ram_gb": 32,
           "refresh_hz": null,
@@ -3810,6 +4069,20 @@
           "store": "UPTECHBOX",
           "title": "Portátil Asus Zenbook 14 UM3406GA-A73BOHDPB01 - AMD Ryzen AI 7 445 | 32GB LPDDR5X | 512GB SSD | 14\" OLED | Windows 11 Home",
           "url": "https://www.uptechbox.com/products/portatil-asus-zenbook-14-um3406ga-amd-ryzen-ai-7-445-32gb-lpddr5x-512gb-ssd-14-oled-windows-11-home"
+        },
+        {
+          "cpu": "ryzen ai 7 445",
+          "ean": "4711636735308",
+          "gpu": "radeon 840m",
+          "mpn": "90NB17R1-M00L80",
+          "price": 1599.0,
+          "ram_gb": 32,
+          "refresh_hz": null,
+          "resolution": "fhd+",
+          "storage_tb": 0.5,
+          "store": "Globaldata",
+          "title": "Portátil ASUS Zenbook 14 UM3406GA-A73BOHDPB01 14\" Ryzen AI 7 445 32GB DDR5 512GB OLED Radeon Graphics WUXGA W11 (sem carregador)",
+          "url": "https://www.globaldata.pt/portatil-asus-zenbook-14-um3406ga-a73bohdpb01-14-ryzen-ai-7-445-32gb-ddr5-512gb-oled-radeon-graphics-wuxga-w11-sem-carregador/90NB17R1-M00L80.html"
         }
       ],
       "peer_median_price": 1599.49,
@@ -4108,14 +4381,14 @@
       "identity": "ean:0199275055645",
       "offers": [
         {
-          "cpu": null,
+          "cpu": "core ultra 7 355",
           "ean": "0199275055645",
           "gpu": "desconhecida",
           "mpn": "83UR007PPG",
           "price": 869.9,
           "ram_gb": 16,
-          "refresh_hz": null,
-          "resolution": null,
+          "refresh_hz": 60,
+          "resolution": "fhd+",
           "storage_tb": 1.0,
           "store": "Tek4life",
           "title": "Portátil Lenovo IdeaPad Slim 3 15IPH11-645 15.3\" i7-Ultra 16GB/1TB Cinzento s/ Sistema Operativo",
@@ -4146,6 +4419,28 @@
       ],
       "stores": [
         "Globaldata"
+      ]
+    },
+    {
+      "identity": "ean:0199275234675",
+      "offers": [
+        {
+          "cpu": "ryzen 7 170",
+          "ean": "0199275234675",
+          "gpu": "rtx 5060",
+          "mpn": "83VA001UPG",
+          "price": 1299.9,
+          "ram_gb": 16,
+          "refresh_hz": 144,
+          "resolution": "fhd",
+          "storage_tb": 1.0,
+          "store": "Novo Atalho",
+          "title": "Portátil Lenovo LOQ Gaming Essential 15ARP11-675 15.6\" R7 16GB SSD 1TB RTX 5060 Cinza",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-lenovo-loq-gaming-essential-15arp11-675-156-r7-16gb-ssd-1tb-rtx-5060-cinza-0199275234675-83va001upg"
+        }
+      ],
+      "stores": [
+        "Novo Atalho"
       ]
     },
     {
@@ -4633,6 +4928,28 @@
       ]
     },
     {
+      "identity": "ean:0828143115135",
+      "offers": [
+        {
+          "cpu": "core 7 230h",
+          "ean": "0828143115135",
+          "gpu": "rtx 3050",
+          "mpn": "83Y9007GPG",
+          "price": 1299.9,
+          "ram_gb": 16,
+          "refresh_hz": null,
+          "resolution": "fhd+",
+          "storage_tb": 0.5,
+          "store": "Novo Atalho",
+          "title": "Portátil Lenovo LOQ Gaming Essential 15IRH11E-135 15.3\" Core 7 230H 16GB SSD 512GB RTX 3050 W11 Home Cinza",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-lenovo-loq-gaming-essential-15irh11e-135-153-core-7-230h-16gb-ssd-512gb-rtx-3050-w11-home-cinza-0828143115135-83y9007gpg"
+        }
+      ],
+      "stores": [
+        "Novo Atalho"
+      ]
+    },
+    {
       "identity": "ean:0828143145088",
       "offers": [
         {
@@ -4674,6 +4991,28 @@
       ],
       "stores": [
         "FNAC"
+      ]
+    },
+    {
+      "identity": "ean:0828143720537",
+      "offers": [
+        {
+          "cpu": "core 5 205h",
+          "ean": "0828143720537",
+          "gpu": "rtx 3050",
+          "mpn": "83Y900A9PG",
+          "price": 1299.9,
+          "ram_gb": 16,
+          "refresh_hz": null,
+          "resolution": "fhd+",
+          "storage_tb": 0.5,
+          "store": "Novo Atalho",
+          "title": "Portátil Lenovo LOQ Gaming Essential 15IRH11E-537 15.3\" Core 5 205H 16GB SSD 512GB RTX 3050 W11 Home Cinza",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-lenovo-loq-gaming-essential-15irh11e-537-153-core-5-205h-16gb-ssd-512gb-rtx-3050-w11-home-cinza-0828143720537-83y900a9pg"
+        }
+      ],
+      "stores": [
+        "Novo Atalho"
       ]
     },
     {
@@ -5026,28 +5365,6 @@
       ],
       "stores": [
         "UPTECHBOX"
-      ]
-    },
-    {
-      "identity": "ean:199276180803",
-      "offers": [
-        {
-          "cpu": null,
-          "ean": "199276180803",
-          "gpu": "desconhecida",
-          "mpn": null,
-          "price": 799.99,
-          "ram_gb": null,
-          "refresh_hz": null,
-          "resolution": null,
-          "storage_tb": 0.5,
-          "store": "Auchan",
-          "title": "PORTATIL LENOVO 15AMN8-803 15.6\" R5/8/512GB",
-          "url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-lenovo-15amn8-803-15.6-r58512gb/4099056.html"
-        }
-      ],
-      "stores": [
-        "Auchan"
       ]
     },
     {
@@ -5491,28 +5808,6 @@
       ]
     },
     {
-      "identity": "ean:4711387978917",
-      "offers": [
-        {
-          "cpu": "ryzen 7 7730u",
-          "ean": "4711387978917",
-          "gpu": "desconhecida",
-          "mpn": null,
-          "price": 799.99,
-          "ram_gb": 16,
-          "refresh_hz": 60,
-          "resolution": "fhd",
-          "storage_tb": 1.0,
-          "store": "UPTECHBOX",
-          "title": "Portátil Asus VivoBook 15 OLED M1505YA — Ryzen 7 7730U | OLED FHD 100% DCI-P3 | 16GB | Sem OS",
-          "url": "https://www.uptechbox.com/products/vivobook-15-oled-m1505ya-amd-ryzen-7-7730u-16gb-ddr4-512gb-ssd-156-oled-sso"
-        }
-      ],
-      "stores": [
-        "UPTECHBOX"
-      ]
-    },
-    {
       "identity": "ean:4711474912602",
       "offers": [
         {
@@ -5689,6 +5984,28 @@
       ]
     },
     {
+      "identity": "ean:4711636428262",
+      "offers": [
+        {
+          "cpu": "ryzen 7 170",
+          "ean": "4711636428262",
+          "gpu": "integrada",
+          "mpn": "90NB1841-M00J30",
+          "price": 779.9,
+          "ram_gb": 24,
+          "refresh_hz": 60,
+          "resolution": "fhd",
+          "storage_tb": 0.5,
+          "store": "Novo Atalho",
+          "title": "Portátil Asus VivoBook 15 M1502NAQ-R71BLHDAS1 15.6\" R7 24GB SSD 512GB AMD Radeon Graphics Azul Escuro",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-asus-vivobook-15-m1502naq-r71blhdas1-156-r7-24gb-ssd-512gb-amd-radeon-graphics-azul-escuro-4711636428262-90nb1841-m00j30"
+        }
+      ],
+      "stores": [
+        "Novo Atalho"
+      ]
+    },
+    {
       "identity": "ean:4711636477062",
       "offers": [
         {
@@ -5856,34 +6173,12 @@
           "resolution": "fhd",
           "storage_tb": 0.5,
           "store": "Clickfiel",
-          "title": "Portátil Asus VivoBook Go E1504FA 15.6“ FHD | AMD Ryzen 5 40 | 16GB | 512GB | Radeon | FreeDos",
+          "title": "Portátil Asus VivoBook Go E1504FA 15.6\" FHD | AMD Ryzen 5 40 | 16GB | 512GB | Radeon | FreeDos",
           "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-Asus-VivoBook-Go-E1504FA-15-6-FHD-AMD-Ryzen-5-40-16GB-512GB-Radeon-FreeDos-90NB0ZR2-M07XE0-4711636591638"
         }
       ],
       "stores": [
         "Clickfiel"
-      ]
-    },
-    {
-      "identity": "ean:4711636591669",
-      "offers": [
-        {
-          "cpu": "ultra 7 355",
-          "ean": "4711636591669",
-          "gpu": "integrada",
-          "mpn": "90NB1762-M007D0",
-          "price": 1599.0,
-          "ram_gb": 32,
-          "refresh_hz": null,
-          "resolution": "fhd+",
-          "storage_tb": 0.5,
-          "store": "Globaldata",
-          "title": "Portátil ASUS Vivobook S14 OLED S3407AA-U73BOHDCS02 14\" Ultra 7 355 32GB 512GB Intel Graphics WUXGA OLED (sem carregador)",
-          "url": "https://www.globaldata.pt/portatil-asus-vivobook-s14-oled-s3407aa-u73bohdcs02-14-ultra-7-355-32gb-512gb-intel-graphics-wuxga-oled-sem-carregador/90NB1762-M007D0.html"
-        }
-      ],
-      "stores": [
-        "Globaldata"
       ]
     },
     {
@@ -5922,7 +6217,7 @@
           "resolution": "fhd+",
           "storage_tb": 0.5,
           "store": "Clickfiel",
-          "title": "Portátil ASUS Zenbook A16 UX3607QA 16“ WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
+          "title": "Portátil ASUS Zenbook A16 UX3607QA 16\" WUXGA OLED | Qualcomm Snapdragon X X1-26-100 | 16GB | 512GB | Adreno | W11 Home",
           "url": "https://www.clickfiel.pt/categorias/computadores/portateis/portateis/Portatil-ASUS-Zenbook-A16-UX3607QA-16-WUXGA-OLED-Qualcomm-Snapdragon-X-X1-26-100-16GB-512GB-Adreno-W11-Home-90NB18L1-M004T0-4711636605144"
         }
       ],
@@ -5950,6 +6245,28 @@
       ],
       "stores": [
         "FNAC"
+      ]
+    },
+    {
+      "identity": "ean:4711636719995",
+      "offers": [
+        {
+          "cpu": "ryzen 5 125",
+          "ean": "4711636719995",
+          "gpu": "integrada",
+          "mpn": "90NB1AU1-M004U0",
+          "price": 899.9,
+          "ram_gb": 16,
+          "refresh_hz": 60,
+          "resolution": "fhd+",
+          "storage_tb": 0.5,
+          "store": "Novo Atalho",
+          "title": "Portátil Asus VivoBook 16 OLED M1605UA-R52BOHDPS01 16\" R5 16GB SSD 512GB AMD Radeon Graphics Preto (NoCharger)",
+          "url": "https://www.novoatalho.pt/port%C3%A1til-asus-vivobook-16-oled-m1605ua-r52bohdps01-16-r5-16gb-ssd-512gb-amd-radeon-graphics-preto-nocharger-4711636719995-90nb1au1-m004u0"
+        }
+      ],
+      "stores": [
+        "Novo Atalho"
       ]
     },
     {
@@ -6173,28 +6490,6 @@
       ]
     },
     {
-      "identity": "ean:828143115173",
-      "offers": [
-        {
-          "cpu": null,
-          "ean": "828143115173",
-          "gpu": "desconhecida",
-          "mpn": null,
-          "price": 699.99,
-          "ram_gb": null,
-          "refresh_hz": null,
-          "resolution": null,
-          "storage_tb": 0.25,
-          "store": "Auchan",
-          "title": "PORTÁTIL LENOVO 15AMN8-173 15.6 R3/8/256GB",
-          "url": "https://www.auchan.pt/pt/tecnologia/informatica/computadores-portateis/portatil-lenovo-15amn8-173-15.6-r38256gb/4093744.html"
-        }
-      ],
-      "stores": [
-        "Auchan"
-      ]
-    },
-    {
       "identity": "ean:828143200336",
       "offers": [
         {
@@ -6349,7 +6644,7 @@
       ]
     }
   ],
-  "identity_count": 150,
+  "identity_count": 153,
   "probable_pairs": 4,
   "probable_review": [
     {
@@ -6381,7 +6676,7 @@
       "right_url": "https://darty.pt/products/computador-portatil-acer-aspire-lite-15-al15-54p-7311-15-6-intel-core-ultra-7-155u-16gb-512gb-ssd-4711474953988"
     }
   ],
-  "records_considered": 201,
+  "records_considered": 211,
   "schema_version": 1,
   "source": "current_run_records",
   "strong_pairs": 2,
