@@ -309,10 +309,13 @@ install_availability_guard(tracker)
 
 main = tracker.main
 merge_cli = tracker.merge_cli
+flush_alerts_cli = tracker.flush_alerts_cli
 
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "merge-state":
         merge_cli(sys.argv[2:])
+    elif len(sys.argv) > 1 and sys.argv[1] == "flush-alerts":
+        flush_alerts_cli(sys.argv[2:])
     else:
         main()

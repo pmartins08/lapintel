@@ -114,9 +114,12 @@ def mark_unresolved_market_disagreements(records: list[dict], settings: dict) ->
         for field in fields:
             spec.pop(field, None)
 
+    failed_sources = {"price_refresh_failed", "identity_refresh_failed"}
     grouped: dict[str, list[dict]] = defaultdict(list)
     for record in records:
         item = record.get("item") or {}
+        if str(item.get("detail_source") or "") in failed_sources:
+            continue
         key = _exact_key(item)
         if key and item.get("preco") is not None:
             grouped[key].append(record)

@@ -82,7 +82,19 @@ def promotion_priority_band(attempts: int, yield_score: float) -> int:
 
 def _discovery_attempts(tracker_module, store: str, method_key: str) -> int:
     try:
-        stats = tracker_module.bucket(store).get("discovery", {}).get(method_key, {})
+        norm_fn = getattr(tracker_module, "normalize_discovery_key", None)
+        if callable(norm_fn):
+            key = norm_fn(method_key)
+        else:
+            raw = str(method_key or "")
+            key = (
+                "segment:auto_promo"
+                if raw.startswith("segment:auto_")
+                else "campaign:auto_promo"
+                if raw.startswith("campaign:auto_")
+                else raw
+            )
+        stats = tracker_module.bucket(store).get("discovery", {}).get(key, {})
         return int(stats.get("attempts", 0))
     except Exception:
         return 0

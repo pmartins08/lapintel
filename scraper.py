@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from urllib.parse import urljoin, urlparse, urlunparse
+from urllib.parse import unquote, urljoin, urlparse, urlunparse
 
 from bs4 import BeautifulSoup
 
@@ -85,6 +85,9 @@ SNO = [
     "notificacao de stock",
     "alerta de stock",
     "sem stock",
+    "sem previsao de entrega",
+    "indisponivel online",
+    "esgotado online",
     "unavailable",
     "not available",
     "sold out",
@@ -379,9 +382,81 @@ def brand(text: str) -> tuple[str | None, str | None]:
     return None, None
 
 
+_EXCLUDED_URL_RE = re.compile(
+    r"(?:^|[/?&=_.,-])(?:refurbished|recondicionados?|outlet|open[-_]?box|seminovos?|segunda[-_]?mao|usados?)(?:$|[/?&=_.,-])"
+)
+_NON_LAPTOP_URL_RE = re.compile(
+    r"(?:/collections/(?:componentes[^/]*|computadores-desktop[^/]*|monitores[^/]*|perifericos[^/]*|cadeiras[^/]*|tablets[^/]*)/"
+    r"|/(?:placas-graficas|motherboards|computadores-desktop|computadores-secretaria|desktops-pcs|monitores|cadeiras-gaming|water-cooler[^/]*|consola-portatil[^/]*|tablet-[^/]*)(?:/|$|-))"
+)
+_LAPTOP_EXPLICIT_RE = re.compile(
+    r"\b(?:portatil|portateis|portatitl|laptop|laptops|notebook|notebooks|ultrabook|chromebook|"
+    r"vivobook|zenbook|expertbook|proart|thinkpad|thinkbook|ideapad|loq|"
+    r"omnibook|elitebook|probook|envy|pavilion|victus|swift|aspire|travelmate|"
+    r"rog\s+(?:strix\s+(?:g1[45678]|scar\s*1[5678])|zephyrus|flow)|tuf\s+(?:gaming\s+)?[af]1[45678]|"
+    r"legion\s+(?:[579]|pro|slim)|omen\s+1[567]|nitro\s+(?:v\s*)?1[4567]|"
+    r"predator\s+(?:helios|triton))\b"
+)
+_GPU_CARD_RE = re.compile(r"\b(?:placa\s+grafica|placas\s+graficas|graphics\s+card|video\s+card)\b")
+_HARD_NON_LAPTOP_RE = re.compile(
+    r"\b(?:placa[- ]mae|motherboard|water\s*cooler|liquid\s*cooler|cooler\s+cpu|cpu\s+cooler|"
+    r"fonte\s+de\s+alimentacao|power\s+supply|caixa\s+(?:atx|pc|mid\s*tower)|"
+    r"computador\s+(?:desktop|secretaria|de\s+secretaria|fixo|torre|bios)|"
+    r"pc\s+(?:desktop|secretaria|torre|fixo)|bundle\s+pc\s+completo|"
+    r"all[- ]in[- ]one|\baio\b|mini[- ]?pc|\bnuc\b|"
+    r"expertcenter|thinkcentre|ideacentre|veriton|prodesk|elitedesk|omnidesk|"
+    r"consola(?:\s+portatil)?|rog\s+(?:xbox\s+)?ally|legion\s+go|"
+    r"ideatab|idea\s+tab|tab\s+m\d+|tab\s+p\d+|tab\s+one|\btb\d{3,4}[a-z]*\b|galaxy\s+tab|\bipad\b|"
+    r"cadeira(?:\s+gaming|\s+de\s+escritorio|\s+escritorio)?|secretaria\s+gaming)\b"
+    r"|^\s*(?:desktop|torre|tabl(?:et)?|capa\s+tablet)\b"
+)
+_LEADING_PERIPHERAL_RE = re.compile(
+    r"^\s*(?:monitor|monitores|rato|mouse|teclado|mochila|mala|bolsa|capa|caneta|stylus|"
+    r"dvd[- ]?rom|gravador|auscultadores|headset|auriculares|colunas?|webcam|dock(?:ing)?|"
+    r"hub|carregador|adaptador|transformador|router|switch|impressora|scanner|smartphone|telemovel)\b"
+)
+_SHARED_BRAND_PERIPHERAL_RE = re.compile(
+    r"\b(?:monitor(?:\s+gaming|\s+curvo|\s+led|\s+ips|\s+oled|\s+\d{2})|"
+    r"rato\s+(?:gaming|wireless|sem\s+fios|optico)|"
+    r"teclado\s+(?:gaming|mecanico|wireless|sem\s+fios)|"
+    r"auscultadores|headset|tapete\s+de\s+rato|router\s+(?:gaming|wifi|wi-fi))\b"
+)
+
+
+def is_non_laptop_title(text: str) -> bool:
+    """Identifica componentes desktop, consolas, tablets, cadeiras e periféricos isolados."""
+    value = norm(text)
+    if not value:
+        return False
+    if _HARD_NON_LAPTOP_RE.search(value) or _LEADING_PERIPHERAL_RE.search(value):
+        return True
+    gpu_match = _GPU_CARD_RE.search(value)
+    if gpu_match and not _LAPTOP_EXPLICIT_RE.search(value[:gpu_match.start()]):
+        return True
+    primary_segment = value.split("+", 1)[0].strip()
+    if not _LAPTOP_EXPLICIT_RE.search(primary_segment) and _SHARED_BRAND_PERIPHERAL_RE.search(primary_segment):
+        return True
+    return False
+
+
+def url_is_excluded(url: str) -> bool:
+    """Rejeita URLs de usados/recondicionados/outlet e categorias inequívocas não-portáteis."""
+    raw = str(url or "").strip()
+    if not raw:
+        return False
+    parsed = urlparse(raw)
+    decoded_path = norm(unquote(parsed.path))
+    target = norm(unquote(f"{parsed.path}?{parsed.query}" if parsed.query else parsed.path))
+    return bool(_EXCLUDED_URL_RE.search(target) or _NON_LAPTOP_URL_RE.search(decoded_path))
+
+
 def eligible(text: str) -> bool:
     value = norm(text)
-    return not any(marker in value for marker in EXCLUDE) and brand(value)[0] in BRANDS
+    return (
+        not any(marker in value for marker in EXCLUDE)
+        and not is_non_laptop_title(value)
+        and brand(value)[0] in BRANDS
+    )
 
 
 def gp(model: str) -> str:
@@ -507,9 +582,15 @@ def best(values: list[tuple]) -> tuple | None:
 
 def nram(text: str) -> int | None:
     value = norm(text)
-    if re.search(r"vram|memoria grafica|graphics memory|video memory", value):
+    cleaned = re.sub(r"\b\d{1,2}\s*gb\s*gddr\d+[a-z]*\b", " ", value)
+    cleaned = re.sub(
+        r"\b(?:vram|memoria\s+grafica|graphics\s+memory|video\s+memory)\s*[:=-]?\s*\d{1,2}\s*gb\b",
+        " ",
+        cleaned,
+    )
+    if re.search(r"\b(?:vram|memoria\s+grafica|graphics\s+memory|video\s+memory)\b", cleaned):
         return None
-    match = re.search(r"\b(4|8|12|16|24|32|48|64|96|128)\s*gb\b", value)
+    match = re.search(r"\b(4|8|12|16|24|32|48|64|96|128)\s*gb\b", cleaned)
     return int(match.group(1)) if match else None
 
 
@@ -699,8 +780,10 @@ def apply_pair(out: dict, key: str, value: str, source: str) -> None:
 
 def extract(title: str, soup: BeautifulSoup) -> dict:
     out = specs(title)
+    fallback = dict(out)
+    extracted_pairs = pairs(soup)
     by: dict[str, list[tuple]] = {}
-    for item in pairs(soup):
+    for item in extracted_pairs:
         by.setdefault(item[0], []).append(item)
 
     for key in [
@@ -736,7 +819,6 @@ def extract(title: str, soup: BeautifulSoup) -> dict:
                 out["ssd_expansivel"] = True
 
     page_text = soup.get_text(" ", strip=True)
-    fallback = specs(title)
     for field in [
         "gpu_modelo",
         "gpu_tipo",
@@ -774,7 +856,7 @@ def extract(title: str, soup: BeautifulSoup) -> dict:
             out["teclado_pt"] = "nao_pt"
             out["fontes"]["teclado_pt"] = "contexto_texto"
     from purchase_policy import enrich_purchase_specs
-    enrich_purchase_specs(out, title, pairs(soup), norm)
+    enrich_purchase_specs(out, title, extracted_pairs, norm)
     return out
 
 
@@ -790,7 +872,7 @@ def quality(spec: dict) -> tuple[float, str]:
     if spec.get("ram_gb"):
         score_value += (
             0.20
-            if spec.get("fontes", {}).get("ram") in {"table", "dl", "label_value"}
+            if spec.get("fontes", {}).get("ram") in {"table", "dl", "label_value", "li_strong"}
             else 0.14
         )
     for field, weight in [
@@ -828,8 +910,9 @@ def value_score(ranking: float, price_value: float, settings: dict) -> float:
 
 def score(spec: dict, price_value: float, weights: dict, settings: dict) -> dict:
     # Layout do teclado é apenas informativo; preservar a evidência do parser.
-    if spec.get("ram_gb") == 8:
-        return {"status": "REJEITADO", "alertas": ["8GB RAM confirmado - insuficiente."]}
+    if spec.get("ram_gb") is not None and spec["ram_gb"] <= 8:
+        ram_msg = "8GB RAM confirmado - insuficiente." if spec["ram_gb"] == 8 else "<=8GB RAM confirmado - insuficiente."
+        return {"status": "REJEITADO", "alertas": [ram_msg]}
     if spec.get("peso_kg") and spec["peso_kg"] > 2.8:
         return {"status": "REJEITADO", "alertas": ["Excede limite de peso (>2.8kg)."]}
 
@@ -1168,7 +1251,7 @@ def canonical_product_url(url: str) -> str:
 
 def _add_candidate(out: list[dict], seen: set[str], item: dict, limit: int) -> None:
     url = canonical_product_url(item.get("url") or "")
-    if not url or url in seen or len(out) >= limit:
+    if not url or url in seen or len(out) >= limit or url_is_excluded(url):
         return
     if item.get("url") != url:
         item = dict(item, url=url)

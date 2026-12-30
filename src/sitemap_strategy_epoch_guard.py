@@ -112,19 +112,18 @@ _RESIDENTIAL_RECOVERY = {
     },
     "Worten": {
         # O sitemap da Worten tem 500 ficheiros / ~12,5M SKUs de marketplace.
-        # Em IP residencial usamos search_index + validação live JSON-LD das fichas.
-        "version": "worten-residential-search-v1",
+        # Em IP residencial usamos search_index (DuckDuckGo primeiro) + validação live JSON-LD das fichas.
+        "version": "worten-residential-search-v2",
         "sitemap_enabled": False,
         "replace_extra_routes": [],
         "search_index_enabled": True,
         "search_index_queries": [
-            "portatil RTX 5070",
             "portatil RTX 5060",
+            "portatil RTX 5070",
             "portatil RTX 4060 16GB",
-            "portatil RTX 5050 16GB",
         ],
-        "search_index_engines": ["brave", "duckduckgo"],
-        "search_index_max_queries": 4,
+        "search_index_engines": ["duckduckgo", "brave"],
+        "search_index_max_queries": 3,
         "search_index_trigger_below": 12,
     },
 }

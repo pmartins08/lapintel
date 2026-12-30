@@ -100,8 +100,8 @@ def _prune_auto_learning_keys(data: dict) -> dict:
     stores = data.get("stores") if isinstance(data, dict) else None
     if not isinstance(stores, dict):
         return data
-    prefixes = ("category_variant:auto_", "segment:auto_")
-    keep = {"category_variant:auto_promo", "segment:auto_promo"}
+    prefixes = ("category_variant:auto_", "segment:auto_", "campaign:auto_")
+    keep = {"category_variant:auto_promo", "segment:auto_promo", "campaign:auto_promo"}
     for store_data in stores.values():
         if not isinstance(store_data, dict):
             continue
@@ -136,7 +136,8 @@ def load_learning() -> dict:
 
 
 def bucket(store: str) -> dict:
-    return LEARNING.setdefault("stores", {}).setdefault(store, new_bucket())
+    with LOCK:
+        return LEARNING.setdefault("stores", {}).setdefault(store, new_bucket())
 
 
 def context(store: str, method: str, profile: str) -> dict:
@@ -208,8 +209,20 @@ def record_discovery_yield(store: str, method: str, requests_spent: int, new_can
         stats["last_updated"] = now_iso()
 
 
+def normalize_discovery_key(method_key: str) -> str:
+    """Agrupa chaves dinâmicas auto_* para evitar crescimento ilimitado e manter leitura consistente."""
+    key = str(method_key or "")
+    if key.startswith("segment:auto_"):
+        return "segment:auto_promo"
+    if key.startswith("campaign:auto_"):
+        return "campaign:auto_promo"
+    return key
+
+
 def discovery_score(store: str, method: str) -> float:
-    stats = bucket(store).get("discovery", {}).get(method, {})
+    key = normalize_discovery_key(method)
+    with LOCK:
+        stats = dict(bucket(store).get("discovery", {}).get(key, {}))
     attempts = int(stats.get("attempts", 0))
     if attempts <= 0:
         return 1.0  # exploração inicial
@@ -257,9 +270,10 @@ def _rate(stats: dict) -> tuple[float, int]:
 
 
 def profile_score(store: str, method: str, profile: str) -> tuple[float, int]:
-    b = bucket(store)
-    local = b.get("contexts", {}).get(method, {}).get(profile, {})
-    global_stats = b.get("profiles", {}).get(profile, {})
+    with LOCK:
+        b = bucket(store)
+        local = dict(b.get("contexts", {}).get(method, {}).get(profile, {}))
+        global_stats = dict(b.get("profiles", {}).get(profile, {}))
     local_score, local_attempts = _rate(local)
     global_score, global_attempts = _rate(global_stats)
 
@@ -275,10 +289,12 @@ def profile_score(store: str, method: str, profile: str) -> tuple[float, int]:
 
 def _method_totals(store: str, method: str) -> tuple[int, int, int]:
     attempts = successes = blocks = 0
-    for stats in bucket(store).get("contexts", {}).get(method, {}).values():
-        attempts += int(stats.get("attempts", 0))
-        successes += int(stats.get("successes", 0))
-        blocks += int(stats.get("blocks", 0))
+    with LOCK:
+        ctx_values = list(bucket(store).get("contexts", {}).get(method, {}).values())
+        for stats in ctx_values:
+            attempts += int(stats.get("attempts", 0))
+            successes += int(stats.get("successes", 0))
+            blocks += int(stats.get("blocks", 0))
     return attempts, successes, blocks
 
 
@@ -297,10 +313,11 @@ def access_mode(store: str, method: str) -> str:
     if attempts == 0:
         return "normal"
 
-    b = bucket(store)
-    total_attempts = int(b.get("attempts", 0))
-    total_successes = int(b.get("successes", 0))
-    total_blocks = int(b.get("blocks", 0))
+    with LOCK:
+        b = bucket(store)
+        total_attempts = int(b.get("attempts", 0))
+        total_successes = int(b.get("successes", 0))
+        total_blocks = int(b.get("blocks", 0))
     if (
         total_attempts >= 30
         and total_successes == 0
@@ -320,7 +337,8 @@ def profile_order(store: str, method: str) -> list[str]:
         key=lambda item: (-item[0][0], -item[0][1], item[1]),
     )
     if access_mode(store, method) == "probe":
-        probe_index = int(bucket(store).get("methods", {}).get(method, 0)) % len(ranked)
+        with LOCK:
+            probe_index = int(bucket(store).get("methods", {}).get(method, 0)) % len(ranked)
         return [ranked[probe_index][2]]
 
     selected = [profile for score, _, profile in ranked if score[1] > 0][:3]
@@ -433,8 +451,8 @@ def classify(response) -> tuple[str, bool]:
                 )
                 if any(marker in title or marker in visible for marker in markers) or "cf-chl-" in title:
                     return "challenge", True
-            except Exception:
-                pass
+            except Exception as exc:
+                LOGGER.debug("Falha ao classificar challenge HTML: %s", exc)
     return (f"http_{code}", False) if code >= 400 else ("http_success", False)
 
 
@@ -482,7 +500,10 @@ def adaptive_fetch(
     last_profile = None
     last_outcome = "no_response"
 
-    for index, profile in enumerate(profile_order(store, method)):
+    profiles = profile_order(store, method)
+    if method.startswith("product_fallback:"):
+        profiles = profiles[:1]
+    for index, profile in enumerate(profiles):
         max_attempts = 1 if mode == "probe" else (2 if index == 0 else 1)
         for attempt in range(max_attempts):
             if not consume_request(store):
@@ -515,6 +536,8 @@ def adaptive_fetch(
                 last_outcome = "request_error"
                 record_learning(store, profile, "request_error", method)
                 LOGGER.warning("Acesso falhou | %s | %s | %s | %s", store, method, profile, exc)
+                if method.startswith("product"):
+                    break
 
             if attempt + 1 < max_attempts:
                 time.sleep(0.4 + random.random() * 0.5)
@@ -899,6 +922,61 @@ def _product_fetch_urls(item: dict, config: dict) -> list[tuple[str, str]]:
     return out
 
 
+def _scoped_product_stock(soup: BeautifulSoup, h1) -> bool | None:
+    """Avalia stock no contentor primário do produto, ignorando footer/carrosséis."""
+    scope = None
+    if h1 is not None:
+        scope = h1.find_parent(id=re.compile(r"^ProductInfo-"))
+        if scope is None:
+            scope = h1.find_parent(attrs={"itemtype": re.compile(r"schema\.org/Product", re.I)})
+    if scope is None:
+        scope = soup.select_one(
+            "[itemtype*='schema.org/Product'], [class*='product-main'], "
+            "[class*='product-info'], [class*='product-detail'], "
+            "[class*='product-essential'], main"
+        )
+    if scope is None:
+        scope = soup
+
+    clone = BeautifulSoup(str(scope), "html.parser")
+    noise_selector = (
+        "footer, nav, aside, [class*='related'], [class*='recommend'], "
+        "[class*='carousel'], [class*='upsell'], [class*='cross-sell']"
+    )
+    for noise in clone.select(noise_selector):
+        noise.decompose()
+    result = scraper.stock(clone.get_text(" ", strip=True))
+    if result is not None or scope is soup:
+        return result
+
+    # Fallback para controlos de disponibilidade irmãos fora do primeiro contentor
+    # (ex.: .product-info só com <h1> e .availability adjacente), mantendo exclusão de ruído.
+    noise_tags = {"footer", "nav", "aside"}
+    noise_tokens = ("related", "recommend", "carousel", "upsell", "cross-sell")
+    availability_selector = (
+        "[class*='availab'], [class*='stock'], [class*='disponib'], "
+        "[id*='availab'], [id*='stock'], [class*='buybox'], [class*='buy-box'], "
+        "[class*='add-to-cart'], [class*='addtocart']"
+    )
+    fragments: list[str] = []
+    for node in soup.select(availability_selector):
+        excluded = False
+        parent = node
+        while parent is not None and getattr(parent, "name", None) not in {None, "[document]"}:
+            name = str(parent.name or "").lower()
+            classes = " ".join(parent.get("class", []) or []).lower()
+            node_id = str(parent.get("id") or "").lower()
+            if name in noise_tags or any(tok in classes or tok in node_id for tok in noise_tokens):
+                excluded = True
+                break
+            parent = parent.parent
+        if not excluded:
+            text = node.get_text(" ", strip=True)
+            if text:
+                fragments.append(text)
+    return scraper.stock(" ".join(fragments)) if fragments else None
+
+
 def enrich(item: dict, config: dict) -> tuple[dict, dict]:
     store = item["loja"]
     response = None
@@ -921,7 +999,6 @@ def enrich(item: dict, config: dict) -> tuple[dict, dict]:
         setattr(response, "_parsed_soup", soup)
     except Exception:
         pass
-    text = soup.get_text(" ", strip=True)
     structured = jsonld_primary_product(soup, str(response.url), item.get("titulo", ""))
     price_ld = float(structured["preco"]) if structured.get("preco") is not None else None
     title_ld = structured.get("titulo")
@@ -960,13 +1037,13 @@ def enrich(item: dict, config: dict) -> tuple[dict, dict]:
         result["preco"] = float(price)
 
     stock_ld = structured.get("stock")
-    stock_text = scraper.stock(text)
+    stock_text = _scoped_product_stock(soup, h1)
     if stock_ld is False or stock_text is False:
         stock_value = False
-    elif stock_text is not None:
-        stock_value = stock_text
+    elif stock_ld is True:
+        stock_value = True
     else:
-        stock_value = stock_ld
+        stock_value = stock_text
     if stock_value is not None:
         result["stock"] = stock_value
 
@@ -1087,12 +1164,7 @@ def scan_store(cat: dict, config: dict, settings: dict) -> tuple[list[dict], dic
                 "Segmento | %s | %s | +%d | candidatos=%d | acesso=%s | yield_hist=%.2f",
                 store, route["label"], gained, len(candidates), segment_access, route["yield_score"],
             )
-        method_key = str(route.get("method_key") or "")
-        discovery_key = (
-            "segment:auto_promo"
-            if method_key.startswith("segment:auto_")
-            else method_key
-        )
+        discovery_key = normalize_discovery_key(str(route.get("method_key") or ""))
         _record_discovery_stat(
             stat, store, discovery_key, before_requests, before_candidates, len(candidates)
         )
@@ -1159,11 +1231,16 @@ def scan_store(cat: dict, config: dict, settings: dict) -> tuple[list[dict], dic
                 }
                 futures.append(executor.submit(enrich, seed, config))
             for future in as_completed(futures):
-                item, error = future.result()
+                try:
+                    item, error = future.result()
+                except Exception as exc:
+                    LOGGER.warning("Falha inesperada no sitemap worker | %s | %s", store, exc)
+                    continue
                 if (
                     not error.get("error")
                     and item.get("preco") is not None
                     and scraper.eligible(item.get("titulo", ""))
+                    and not scraper.url_is_excluded(item.get("url", ""))
                 ):
                     if _merge_candidate(candidates, item, "sitemap"):
                         stat["fontes_descoberta"]["sitemap"] += 1
@@ -1289,7 +1366,7 @@ def _title_tokens(title: str) -> set[str]:
     stop = {
         "portatil", "computador", "laptop", "gaming", "intel", "amd", "nvidia",
         "geforce", "radeon", "graphics", "windows", "sem", "ssd", "ddr4", "ddr5",
-        "oled", "ips", "core", "ultra", "ryzen", "asus", "lenovo", "hp", "inc",
+        "oled", "ips", "core", "ultra", "ryzen", "asus", "lenovo", "hp", "acer", "gigabyte", "inc",
         "preto", "cinzento", "silver", "black", "grey", "gray", "polegadas",
     }
     out = set()
@@ -1459,6 +1536,16 @@ def build_cross_store_matches(records: list[dict]) -> dict:
                     "price": float(member["item"]["preco"]),
                     "tier": member.get("tier"),
                     "value_score": member.get("assessment", {}).get("value_score"),
+                    "diamond_alert_trusted": bool(
+                        member.get("assessment", {}).get("diamond_alert_trusted")
+                        if "diamond_alert_trusted" in (member.get("assessment") or {})
+                        else diamond_alert_trust_check(
+                            member["item"],
+                            member.get("spec") or {},
+                            member.get("assessment") or {},
+                            member.get("tier"),
+                        )[0]
+                    ),
                 }
                 for member in members
             ],
@@ -1517,6 +1604,8 @@ def apply_exact_market_price_evidence(records: list[dict], settings: dict) -> di
     groups: dict[str, list[dict]] = defaultdict(list)
     for record in records:
         item = record.get("item") or {}
+        if item.get("detail_source") in {"price_refresh_failed", "identity_refresh_failed"}:
+            continue
         key = _exact_market_key(item)
         if key and item.get("preco") is not None:
             groups[key].append(record)
@@ -1730,23 +1819,8 @@ def score_allow_unknown(spec: dict, price: float, weights: dict, settings: dict)
 # ---------------------------------------------------------------------------
 
 
-def ntfy_send(
-    title: str,
-    message: str,
-    *,
-    priority: int = 3,
-    tags: list[str] | None = None,
-) -> bool:
-    topic = os.getenv("NTFY_TOPIC", "").strip()
-    if not topic:
-        return False
-    payload = {
-        "topic": topic,
-        "title": title[:180],
-        "message": message,
-        "tags": tags or ["computer"],
-        "priority": priority,
-    }
+def _deliver_ntfy_payload(topic: str, payload_body: dict) -> bool:
+    payload = {"topic": topic, **payload_body}
     for attempt in range(2):
         try:
             response = requests.post("https://ntfy.sh", json=payload, timeout=8)
@@ -1757,6 +1831,118 @@ def ntfy_send(
             if attempt == 0:
                 time.sleep(0.5 + random.random() * 0.5)
     return False
+
+
+def ntfy_send(
+    title: str,
+    message: str,
+    *,
+    priority: int = 3,
+    tags: list[str] | None = None,
+) -> bool:
+    topic = os.getenv("NTFY_TOPIC", "").strip()
+    if not topic:
+        return False
+    payload_body = {
+        "title": title[:180],
+        "message": message,
+        "tags": tags or ["computer"],
+        "priority": priority,
+    }
+    outbox_raw = os.getenv("NTFY_OUTBOX_PATH", "").strip()
+    if outbox_raw:
+        outbox_path = Path(outbox_raw)
+        try:
+            items = json.loads(outbox_path.read_text(encoding="utf-8")) if outbox_path.is_file() else []
+            if not isinstance(items, list):
+                items = []
+        except (OSError, json.JSONDecodeError):
+            items = []
+        items.append(payload_body)
+        outbox_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = outbox_path.with_suffix(outbox_path.suffix + ".tmp")
+        tmp.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(outbox_path)
+        return True
+    return _deliver_ntfy_payload(topic, payload_body)
+
+
+def flush_ntfy_outbox(outbox_path: Path) -> int:
+    """Envia alertas enfileirados no outbox e retém apenas os não entregues para retry."""
+    topic = os.getenv("NTFY_TOPIC", "").strip()
+    if not outbox_path.is_file():
+        return 0
+    try:
+        items = json.loads(outbox_path.read_text(encoding="utf-8"))
+        if not isinstance(items, list):
+            items = []
+    except (OSError, json.JSONDecodeError):
+        items = []
+
+    sent = 0
+    remaining: list[dict] = []
+    for body in items:
+        if not isinstance(body, dict):
+            continue
+        if topic and _deliver_ntfy_payload(topic, body):
+            sent += 1
+        else:
+            remaining.append(body)
+
+    if remaining:
+        outbox_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = outbox_path.with_suffix(outbox_path.suffix + ".tmp")
+        tmp.write_text(json.dumps(remaining, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(outbox_path)
+    else:
+        try:
+            outbox_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+    LOGGER.info(
+        "NTFY outbox drenado | enviados=%d | pendentes=%d | total=%d",
+        sent, len(remaining), len(remaining) + sent,
+    )
+    return sent
+
+
+def diamond_alert_trust_check(
+    item: dict,
+    spec: dict,
+    assessment: dict,
+    tier: str | None,
+    settings: dict | None = None,
+) -> tuple[bool, str | None]:
+    """Trust Gate para alertas DIAMANTE: preço HIGH, SO confirmado e ficha >= MEDIA."""
+    del item, settings
+    if str(tier or "").upper() != "DIAMANTE":
+        return True, None
+
+    spec = spec if isinstance(spec, dict) else {}
+    assessment = assessment if isinstance(assessment, dict) else {}
+
+    has_price_meta = (
+        "price_confidence" in assessment
+        or "price_page_confidence" in spec
+        or "market_price_confidence" in spec
+    )
+    if has_price_meta:
+        assess_conf = str(assessment.get("price_confidence") or "").upper()
+        page_conf = str(spec.get("price_page_confidence") or "").upper()
+        market_conf = str(spec.get("market_price_confidence") or "").upper()
+        market_ok = market_conf == "HIGH" and not bool(spec.get("market_price_conflict"))
+        price_trusted = (assess_conf == "HIGH") or (page_conf == "HIGH") or market_ok
+        if not price_trusted:
+            return False, "price_confidence_not_high"
+
+    os_status = spec.get("os_status")
+    if os_status in {"unknown", "conflict"}:
+        return False, f"os_status_{os_status}"
+
+    if str(assessment.get("qualidade_dados") or "").upper() == "BAIXA":
+        return False, "spec_quality_low"
+
+    return True, None
 
 
 def finalize_run(run: dict) -> None:
@@ -1955,6 +2141,19 @@ def maybe_alert(
     if not can_push:
         return False, True
 
+    if str(tier).upper() == "DIAMANTE":
+        trusted, hold_reason = diamond_alert_trust_check(item, spec, assessment, tier, settings)
+        assessment["diamond_alert_trusted"] = trusted
+        if not trusted:
+            assessment["diamond_alert_hold_reason"] = hold_reason
+            LOGGER.info(
+                "Alerta DIAMANTE retido pelo Trust Gate | %s | motivo=%s | %s",
+                item.get("loja"),
+                hold_reason,
+                item.get("url"),
+            )
+            return False, True
+
     emoji = {"DIAMANTE": "💎", "OURO": "🥇"}.get(tier, "💻")
     title = f"{emoji} {tier}: {item['titulo']}"
     message = (
@@ -2002,6 +2201,8 @@ def maybe_alert_cross_store(history: dict, group: dict, settings: dict) -> bool:
     order = {"BRONZE": 1, "PRATA": 2, "OURO": 3, "DIAMANTE": 4}
     min_notify = str(settings.get("alerta_min_tier", "OURO")).upper()
     if order.get(str(best.get("tier") or ""), 0) < max(3, order.get(min_notify, 3)):
+        return False
+    if str(best.get("tier") or "").upper() == "DIAMANTE" and best.get("diamond_alert_trusted") is False:
         return False
 
     key = f"cross_store:{group['configuration_key']}"
@@ -2067,6 +2268,44 @@ def _title_explicitly_low_ram(title: str) -> bool:
     return False
 
 
+def _select_balanced_new_fetches(items: list[dict], limit: int) -> list[dict]:
+    """Reparte vagas de novos detail fetches por loja em round-robin preservando prioridade interna."""
+    if limit <= 0 or not items:
+        return []
+    buckets: dict[str, deque] = {}
+    for item in items:
+        store = str((item or {}).get("loja") or "")
+        if store not in buckets:
+            buckets[store] = deque()
+        buckets[store].append(item)
+
+    selected: list[dict] = []
+    active = list(buckets.values())
+    while active and len(selected) < limit:
+        next_active: list[deque] = []
+        for queue in active:
+            if len(selected) >= limit:
+                break
+            if queue:
+                selected.append(queue.popleft())
+            if queue:
+                next_active.append(queue)
+        active = next_active
+    return selected
+
+
+def _hydrate_cached_item(item: dict, cached: dict, previous_meta: dict, settings: dict) -> dict:
+    """Cria uma cópia do item com specs copiadas da cache sem mutar o dicionário original."""
+    cached_item = dict(item)
+    cached_item["specs"] = dict(cached)
+    cached_item["detail_source"] = "history_cache"
+    cached_item["specs"].update(reusable_price_evidence(previous_meta, item, settings))
+    for field in ("ean", "mpn", "sku", "identity_checked_at"):
+        if previous_meta.get(field) and not cached_item.get(field):
+            cached_item[field] = previous_meta[field]
+    return cached_item
+
+
 def _allocate_detail_slots(
     uncached_new: list[dict],
     price_candidates: list[tuple],
@@ -2083,9 +2322,10 @@ def _allocate_detail_slots(
     price_reserve = min(len(price_candidates), max(0, max_price_refreshes), max(0, reserved_price_slots))
     new_detail_cap = max(0, int(remaining_slots_fn()) - price_reserve)
 
+    ordered_new = _select_balanced_new_fetches(uncached_new, len(uncached_new))
     to_fetch: list[dict] = []
     uncached_overflow: list[dict] = []
-    for item in uncached_new:
+    for item in ordered_new:
         if len(to_fetch) < new_detail_cap and reserve_slot_fn():
             to_fetch.append(item)
         else:
@@ -2194,6 +2434,7 @@ def main() -> dict:
                 and price is not None
                 and min_price <= float(price) <= hard
                 and scraper.eligible(item.get("titulo", ""))
+                and not scraper.url_is_excluded(url)
             ):
                 seen.add(url)
                 clean.append(item)
@@ -2216,7 +2457,8 @@ def main() -> dict:
         unique.setdefault((item["loja"], item["url"]), item)
     selected = select_with_cache(list(unique.values()), spec_cache, max_evaluated, weights, settings)
     LOGGER.info(
-        "Pré-ranking V8.8.1 | descobertos=%d | selecionados=%d | limite=%d | detalhe_max=%d",
+        "Pré-ranking V%s | descobertos=%d | selecionados=%d | limite=%d | detalhe_max=%d",
+        VERSION,
         len(unique),
         len(selected),
         max_evaluated,
@@ -2247,13 +2489,7 @@ def main() -> dict:
                 or (current_mpn and cached_mpn and current_mpn != cached_mpn)
             )
             if not variant_conflict:
-                cached_item = dict(item)
-                cached_item["specs"] = cached
-                cached_item["detail_source"] = "history_cache"
-                cached_item["specs"].update(reusable_price_evidence(previous_meta, item, settings))
-                for field in ("ean", "mpn", "sku", "identity_checked_at"):
-                    if previous_meta.get(field) and not cached_item.get(field):
-                        cached_item[field] = previous_meta[field]
+                cached_item = _hydrate_cached_item(item, cached, previous_meta, settings)
                 cached_pending.append((item, cached_item, previous_meta))
                 continue
 
@@ -2313,19 +2549,34 @@ def main() -> dict:
         stats[store]["cache_reutilizada"] += 1
 
     detail_workers = max(2, min(16, int(settings.get("detail_fetch_workers", 8))))
+    from itertools import zip_longest
     with ThreadPoolExecutor(max_workers=detail_workers) as executor:
         futures = {}
-        # Submete price_fetch primeiro para que timeouts em novos não esgotem RUN_DEADLINE antes das confirmações de preço.
-        for item, cached_item in price_fetch:
-            futures[executor.submit(enrich, item, config)] = ("price", cached_item)
-        for item in to_fetch:
-            futures[executor.submit(enrich, item, config)] = ("new", None)
+        # Intercala price_fetch e to_fetch para que lojas sem cache (ex.: Worten, PcComponentes, You Get)
+        # não fiquem famintas atrás de timeouts lentos em price_fetch.
+        for price_pair, new_item in zip_longest(price_fetch, to_fetch):
+            if price_pair is not None:
+                item, cached_item = price_pair
+                futures[executor.submit(enrich, item, config)] = ("price", cached_item)
+            if new_item is not None:
+                futures[executor.submit(enrich, new_item, config)] = ("new", None)
         for item, cached_item in identity_fetch:
             futures[executor.submit(enrich, item, config)] = ("identity", cached_item)
 
         for future in as_completed(futures):
             mode, cached_fallback = futures[future]
-            item, error = future.result()
+            try:
+                item, error = future.result()
+            except Exception as exc:
+                LOGGER.warning("Falha inesperada no detail worker | mode=%s | %s", mode, exc)
+                if mode in {"identity", "price"} and cached_fallback is not None:
+                    fallback = dict(cached_fallback)
+                    fallback["detail_source"] = "price_refresh_failed" if mode == "price" else "identity_refresh_failed"
+                    evaluated.append(fallback)
+                    store = fallback["loja"]
+                    stats[store]["avaliados"] += 1
+                    stats[store]["cache_reutilizada"] += 1
+                continue
             if error.get("error"):
                 if mode in {"identity", "price"} and cached_fallback is not None:
                     # Falha de rede/acesso nao conta como identidade verificada; pode
@@ -2448,8 +2699,9 @@ def main() -> dict:
     save_json(LEARNING_PATH, LEARNING)
 
     LOGGER.info(
-        "V8.8.1 | Lojas=%d | Descobertos=%d | Avaliados=%d | Aceites=%d | Pedidos=%d | "
+        "V%s | Lojas=%d | Descobertos=%d | Avaliados=%d | Aceites=%d | Pedidos=%d | "
         "Detalhes=%d | Cache=%d | Tempo=%.1fs | Heartbeat=%s | D=%d O=%d P=%d B=%d",
+        VERSION,
         len(stats),
         run["total_candidates"],
         run["total_evaluated"],
@@ -2626,8 +2878,20 @@ def merge_cli(argv: list[str]) -> None:
     )
 
 
+def flush_alerts_cli(argv: list[str]) -> None:
+    parser = argparse.ArgumentParser(description="Envia alertas NTFY enfileirados após persistência.")
+    parser.add_argument("--outbox", required=True, type=Path)
+    args = parser.parse_args(argv)
+    flush_ntfy_outbox(args.outbox)
+    if args.outbox.is_file():
+        LOGGER.error("NTFY outbox ainda tem alertas por entregar: %s", args.outbox)
+        raise SystemExit(1)
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "merge-state":
         merge_cli(sys.argv[2:])
+    elif len(sys.argv) > 1 and sys.argv[1] == "flush-alerts":
+        flush_alerts_cli(sys.argv[2:])
     else:
         main()
