@@ -4,10 +4,16 @@ import argparse
 import json
 import math
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
+_ROOT = Path(__file__).resolve().parents[1]
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
 import historical_guard
+import scraper
 
 
 # Casos auditados contra o fabricante/retalhistas independentes. A página RP
@@ -46,6 +52,12 @@ def _price_conflict_references(spec: dict) -> list[float]:
 
 
 def corruption_reason(url: str, record: dict) -> str | None:
+    if scraper.url_is_excluded(str(url)):
+        return "excluded_or_non_laptop_url"
+    title = str(record.get("titulo") or "").strip()
+    if title and not scraper.eligible(title):
+        return "ineligible_or_non_laptop_title"
+
     known = KNOWN_INVALID_TECHNICAL_OFFERS.get(str(url))
     if known:
         expected = "".join(ch for ch in str(known.get("ean") or "") if ch.isdigit())

@@ -911,6 +911,31 @@ def _product_fetch_urls(item: dict, config: dict) -> list[tuple[str, str]]:
     return out
 
 
+def _scoped_product_stock(soup: BeautifulSoup, h1) -> bool | None:
+    """Avalia stock no contentor primário do produto, ignorando footer/carrosséis."""
+    scope = None
+    if h1 is not None:
+        scope = h1.find_parent(id=re.compile(r"^ProductInfo-"))
+        if scope is None:
+            scope = h1.find_parent(attrs={"itemtype": re.compile(r"schema\.org/Product", re.I)})
+    if scope is None:
+        scope = soup.select_one(
+            "[itemtype*='schema.org/Product'], [class*='product-main'], "
+            "[class*='product-info'], [class*='product-detail'], "
+            "[class*='product-essential'], main"
+        )
+    if scope is None:
+        scope = soup
+
+    clone = BeautifulSoup(str(scope), "html.parser")
+    for noise in clone.select(
+        "footer, nav, aside, [class*='related'], [class*='recommend'], "
+        "[class*='carousel'], [class*='upsell'], [class*='cross-sell']"
+    ):
+        noise.decompose()
+    return scraper.stock(clone.get_text(" ", strip=True))
+
+
 def enrich(item: dict, config: dict) -> tuple[dict, dict]:
     store = item["loja"]
     response = None
@@ -933,7 +958,6 @@ def enrich(item: dict, config: dict) -> tuple[dict, dict]:
         setattr(response, "_parsed_soup", soup)
     except Exception:
         pass
-    text = soup.get_text(" ", strip=True)
     structured = jsonld_primary_product(soup, str(response.url), item.get("titulo", ""))
     price_ld = float(structured["preco"]) if structured.get("preco") is not None else None
     title_ld = structured.get("titulo")
@@ -972,13 +996,13 @@ def enrich(item: dict, config: dict) -> tuple[dict, dict]:
         result["preco"] = float(price)
 
     stock_ld = structured.get("stock")
-    stock_text = scraper.stock(text)
+    stock_text = _scoped_product_stock(soup, h1)
     if stock_ld is False or stock_text is False:
         stock_value = False
-    elif stock_text is not None:
-        stock_value = stock_text
+    elif stock_ld is True:
+        stock_value = True
     else:
-        stock_value = stock_ld
+        stock_value = stock_text
     if stock_value is not None:
         result["stock"] = stock_value
 
@@ -1478,6 +1502,16 @@ def build_cross_store_matches(records: list[dict]) -> dict:
                     "price": float(member["item"]["preco"]),
                     "tier": member.get("tier"),
                     "value_score": member.get("assessment", {}).get("value_score"),
+                    "diamond_alert_trusted": bool(
+                        member.get("assessment", {}).get("diamond_alert_trusted")
+                        if "diamond_alert_trusted" in (member.get("assessment") or {})
+                        else diamond_alert_trust_check(
+                            member["item"],
+                            member.get("spec") or {},
+                            member.get("assessment") or {},
+                            member.get("tier"),
+                        )[0]
+                    ),
                 }
                 for member in members
             ],
@@ -1751,23 +1785,8 @@ def score_allow_unknown(spec: dict, price: float, weights: dict, settings: dict)
 # ---------------------------------------------------------------------------
 
 
-def ntfy_send(
-    title: str,
-    message: str,
-    *,
-    priority: int = 3,
-    tags: list[str] | None = None,
-) -> bool:
-    topic = os.getenv("NTFY_TOPIC", "").strip()
-    if not topic:
-        return False
-    payload = {
-        "topic": topic,
-        "title": title[:180],
-        "message": message,
-        "tags": tags or ["computer"],
-        "priority": priority,
-    }
+def _deliver_ntfy_payload(topic: str, payload_body: dict) -> bool:
+    payload = {"topic": topic, **payload_body}
     for attempt in range(2):
         try:
             response = requests.post("https://ntfy.sh", json=payload, timeout=8)
@@ -1778,6 +1797,103 @@ def ntfy_send(
             if attempt == 0:
                 time.sleep(0.5 + random.random() * 0.5)
     return False
+
+
+def ntfy_send(
+    title: str,
+    message: str,
+    *,
+    priority: int = 3,
+    tags: list[str] | None = None,
+) -> bool:
+    topic = os.getenv("NTFY_TOPIC", "").strip()
+    if not topic:
+        return False
+    payload_body = {
+        "title": title[:180],
+        "message": message,
+        "tags": tags or ["computer"],
+        "priority": priority,
+    }
+    outbox_raw = os.getenv("NTFY_OUTBOX_PATH", "").strip()
+    if outbox_raw:
+        outbox_path = Path(outbox_raw)
+        try:
+            items = json.loads(outbox_path.read_text(encoding="utf-8")) if outbox_path.is_file() else []
+            if not isinstance(items, list):
+                items = []
+        except (OSError, json.JSONDecodeError):
+            items = []
+        items.append(payload_body)
+        outbox_path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = outbox_path.with_suffix(outbox_path.suffix + ".tmp")
+        tmp.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(outbox_path)
+        return True
+    return _deliver_ntfy_payload(topic, payload_body)
+
+
+def flush_ntfy_outbox(outbox_path: Path) -> int:
+    """Envia alertas enfileirados no outbox e remove o ficheiro temporário."""
+    topic = os.getenv("NTFY_TOPIC", "").strip()
+    if not outbox_path.is_file():
+        return 0
+    try:
+        items = json.loads(outbox_path.read_text(encoding="utf-8"))
+        if not isinstance(items, list):
+            items = []
+    except (OSError, json.JSONDecodeError):
+        items = []
+    sent = 0
+    if topic:
+        for body in items:
+            if isinstance(body, dict) and _deliver_ntfy_payload(topic, body):
+                sent += 1
+    try:
+        outbox_path.unlink(missing_ok=True)
+    except OSError:
+        pass
+    LOGGER.info("NTFY outbox drenado | enviados=%d | total=%d", sent, len(items))
+    return sent
+
+
+def diamond_alert_trust_check(
+    item: dict,
+    spec: dict,
+    assessment: dict,
+    tier: str | None,
+    settings: dict | None = None,
+) -> tuple[bool, str | None]:
+    """Trust Gate para alertas DIAMANTE: preço HIGH, SO confirmado e ficha >= MEDIA."""
+    del item, settings
+    if str(tier or "").upper() != "DIAMANTE":
+        return True, None
+
+    spec = spec if isinstance(spec, dict) else {}
+    assessment = assessment if isinstance(assessment, dict) else {}
+
+    has_price_meta = (
+        "price_confidence" in assessment
+        or "price_page_confidence" in spec
+        or "market_price_confidence" in spec
+    )
+    if has_price_meta:
+        assess_conf = str(assessment.get("price_confidence") or "").upper()
+        page_conf = str(spec.get("price_page_confidence") or "").upper()
+        market_conf = str(spec.get("market_price_confidence") or "").upper()
+        market_ok = market_conf == "HIGH" and not bool(spec.get("market_price_conflict"))
+        price_trusted = (assess_conf == "HIGH") or (page_conf == "HIGH") or market_ok
+        if not price_trusted:
+            return False, "price_confidence_not_high"
+
+    os_status = spec.get("os_status")
+    if os_status in {"unknown", "conflict"}:
+        return False, f"os_status_{os_status}"
+
+    if str(assessment.get("qualidade_dados") or "").upper() == "BAIXA":
+        return False, "spec_quality_low"
+
+    return True, None
 
 
 def finalize_run(run: dict) -> None:
@@ -1976,6 +2092,19 @@ def maybe_alert(
     if not can_push:
         return False, True
 
+    if str(tier).upper() == "DIAMANTE":
+        trusted, hold_reason = diamond_alert_trust_check(item, spec, assessment, tier, settings)
+        assessment["diamond_alert_trusted"] = trusted
+        if not trusted:
+            assessment["diamond_alert_hold_reason"] = hold_reason
+            LOGGER.info(
+                "Alerta DIAMANTE retido pelo Trust Gate | %s | motivo=%s | %s",
+                item.get("loja"),
+                hold_reason,
+                item.get("url"),
+            )
+            return False, True
+
     emoji = {"DIAMANTE": "💎", "OURO": "🥇"}.get(tier, "💻")
     title = f"{emoji} {tier}: {item['titulo']}"
     message = (
@@ -2023,6 +2152,8 @@ def maybe_alert_cross_store(history: dict, group: dict, settings: dict) -> bool:
     order = {"BRONZE": 1, "PRATA": 2, "OURO": 3, "DIAMANTE": 4}
     min_notify = str(settings.get("alerta_min_tier", "OURO")).upper()
     if order.get(str(best.get("tier") or ""), 0) < max(3, order.get(min_notify, 3)):
+        return False
+    if str(best.get("tier") or "").upper() == "DIAMANTE" and best.get("diamond_alert_trusted") is False:
         return False
 
     key = f"cross_store:{group['configuration_key']}"
@@ -2692,8 +2823,17 @@ def merge_cli(argv: list[str]) -> None:
     )
 
 
+def flush_alerts_cli(argv: list[str]) -> None:
+    parser = argparse.ArgumentParser(description="Envia alertas NTFY enfileirados após persistência.")
+    parser.add_argument("--outbox", required=True, type=Path)
+    args = parser.parse_args(argv)
+    flush_ntfy_outbox(args.outbox)
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "merge-state":
         merge_cli(sys.argv[2:])
+    elif len(sys.argv) > 1 and sys.argv[1] == "flush-alerts":
+        flush_alerts_cli(sys.argv[2:])
     else:
         main()

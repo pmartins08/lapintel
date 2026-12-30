@@ -108,6 +108,67 @@ def audit_pillar_1_laptop_focus(config: dict[str, Any], repo_root: Path) -> Pill
         else:
             details.append("Marcadores de exclusão de não-portáteis presentes em search_index_guard.py.")
 
+    # Verificações comportamentais em scraper e integridade do histórico
+    try:
+        import history_integrity_guard
+        import scraper
+
+        forbidden_titles = [
+            "Placa Gráfica Asus RTX 5070 Ti 16GB GDDR7",
+            "Placa Mãe Asus ROG Strix B850-F Gaming WiFi",
+            "Water Cooler CPU ASUS ROG Ryuo IV SLC 360mm ARGB Preto",
+            "Cadeira Gaming ASUS ROG Courser | Preto",
+            "Consola Portátil Asus ROG Ally X",
+            "Consola Lenovo Legion Go",
+            "TABLET LENOVO IDEATAB 11 128GB PACK",
+            "TABL LENOVO YOGA TB710FU PACK",
+            "Desktop Profissional Asus ExpertCenter P500MV",
+            "RATO HP 100",
+        ]
+        for bad_title in forbidden_titles:
+            if scraper.eligible(bad_title):
+                violations.append(f"scraper.eligible aceitou artigo não-portátil: {bad_title}")
+
+        allowed_titles = [
+            "Portátil Gaming ASUS TUF F16 RTX 5060",
+            'ASUS ExpertBook P1 (15,6" FHD, 16GB) + Rato',
+        ]
+        for good_title in allowed_titles:
+            if not scraper.eligible(good_title):
+                violations.append(f"scraper.eligible rejeitou portátil/bundle legítimo: {good_title}")
+
+        if scraper.nram("16GB GDDR7") is not None:
+            violations.append("scraper.nram('16GB GDDR7') confundiu VRAM com RAM do sistema.")
+        if scraper.nram("RTX 5060 8GB GDDR7 16GB DDR5") != 16:
+            violations.append("scraper.nram('RTX 5060 8GB GDDR7 16GB DDR5') não extraiu 16 GB.")
+        else:
+            details.append("Filtros não-portáteis, bundles legítimos e isolamento VRAM/RAM validados.")
+
+        history_path = repo_root / "data" / "history.json"
+        if history_path.is_file():
+            raw_history = json.loads(history_path.read_text(encoding="utf-8"))
+            repaired, removed = history_integrity_guard.repair_history_data(raw_history)
+            remaining = []
+            for offer_url, entries in (repaired.get("offers") or {}).items():
+                if not isinstance(entries, list):
+                    continue
+                for rec in entries:
+                    if not isinstance(rec, dict):
+                        continue
+                    rec_title = str(rec.get("titulo") or "")
+                    if scraper.url_is_excluded(str(offer_url)) or (rec_title and not scraper.eligible(rec_title)):
+                        remaining.append(str(offer_url))
+            if remaining:
+                violations.append(
+                    f"Restam {len(set(remaining))} URLs não-portáteis após repair_history_data."
+                )
+            else:
+                details.append(
+                    f"Histórico auditável sem não-portáteis após repair_history_data (removidos={len(removed)} registos legados)."
+                )
+    except Exception as exc:
+        violations.append(f"Erro ao validar filtros comportamentais do Pilar 1: {exc}")
+
     details.append(f"{len(category_urls)} lojas validadas para foco estrito em portáteis.")
     passed = len(violations) == 0
     return PillarResult(

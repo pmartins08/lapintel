@@ -313,6 +313,21 @@ def install(tracker_module) -> None:
             and (newly_eligible or checkout_improved)
             and eligibility_alerts_sent < cap
         ):
+            if str(promo_tier or "").upper() == "DIAMANTE":
+                trust_fn = getattr(tracker_module, "diamond_alert_trust_check", None)
+                if callable(trust_fn):
+                    trusted, hold_reason = trust_fn(item, spec, promo_assessment, promo_tier, settings)
+                    promo_assessment["diamond_alert_trusted"] = trusted
+                    if not trusted:
+                        promo_assessment["diamond_alert_hold_reason"] = hold_reason
+                        tracker_module.LOGGER.info(
+                            "Alerta PROMO DIAMANTE retido pelo Trust Gate | %s | motivo=%s | %s",
+                            item.get("loja"),
+                            hold_reason,
+                            item.get("url"),
+                        )
+                        return False, True
+
             labels = [
                 str(promo.get("title") or promo.get("kind"))
                 for promo in promotions

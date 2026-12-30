@@ -1,6 +1,14 @@
 name: Validar LapIntel V9
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'data/**'
+      - 'README.md'
+      - 'CHANGELOG.md'
+      - 'docs/**'
+      - '.gitignore'
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -20,10 +28,10 @@ jobs:
       PYTHONPATH: src
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Python 3.11
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -39,6 +47,12 @@ jobs:
 
       - name: Testes unitários
         run: python -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Sanitizar integridade histórica no workspace de CI
+        run: >-
+          python src/history_integrity_guard.py
+          --history data/history.json
+          --price-history data/price_history.json
 
       - name: Auditar histórico e distribuição de Value
         run: >-

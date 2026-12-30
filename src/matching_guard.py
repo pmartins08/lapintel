@@ -129,6 +129,80 @@ def ambiguous_market_identifiers(tracker_module, records: list[dict]) -> dict[st
     return ambiguous
 
 
+def propagate_exact_os_evidence(
+    tracker_module,
+    records: list[dict],
+    *,
+    ambiguous: dict[str, list[str]] | None = None,
+) -> dict:
+    """Propaga os_status confirmado (windows/none) apenas entre EAN/MPN exatos sem conflito."""
+    from purchase_policy import enrich_purchase_specs
+
+    blocked = ambiguous or {}
+    grouped: dict[str, list[dict]] = {}
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        item = record.get("item") or {}
+        spec = record.get("spec")
+        if not isinstance(spec, dict):
+            continue
+        key = _market_key(item)
+        if not key or key in blocked:
+            continue
+        grouped.setdefault(key, []).append(record)
+
+    propagated = 0
+    conflicts = 0
+    failed_sources = {"price_refresh_failed", "identity_refresh_failed"}
+    for key, members in grouped.items():
+        stores = {str((m.get("item") or {}).get("loja") or "") for m in members}
+        stores.discard("")
+        if len(stores) < 2:
+            continue
+
+        norm_fn = getattr(getattr(tracker_module, "scraper", None), "norm", None)
+        if not callable(norm_fn):
+            import scraper as _scraper
+            norm_fn = _scraper.norm
+
+        for member in members:
+            spec = member["spec"]
+            if "os_status" not in spec:
+                enrich_purchase_specs(
+                    spec,
+                    (member.get("item") or {}).get("titulo", ""),
+                    [],
+                    norm_fn,
+                )
+
+        confirmed_statuses = {
+            member["spec"].get("os_status")
+            for member in members
+            if member["spec"].get("os_status") in {"windows", "none"}
+            and (member.get("item") or {}).get("detail_source") not in failed_sources
+            and member["spec"].get("os_source") != "cross_store_exact_id"
+        }
+        if len(confirmed_statuses) == 1:
+            agreed_os = next(iter(confirmed_statuses))
+            for member in members:
+                spec = member["spec"]
+                if spec.get("os_status") in {None, "unknown"}:
+                    spec["os_status"] = agreed_os
+                    spec["os_source"] = "cross_store_exact_id"
+                    spec["os_propagated_from_identifier"] = key
+                    propagated += 1
+        elif len(confirmed_statuses) > 1:
+            for member in members:
+                spec = member["spec"]
+                if spec.get("os_status") in {None, "unknown"}:
+                    spec["os_status"] = "conflict"
+                    spec["os_source"] = "cross_store_conflict"
+                    conflicts += 1
+
+    return {"propagated": propagated, "conflicts": conflicts}
+
+
 def _conflict_row(left_item: dict, right_item: dict, result: dict) -> dict:
     return {
         "level": result.get("level"),
@@ -365,7 +439,11 @@ def install(tracker_module) -> None:
 
         if not ambiguous:
             summary = base_market_evidence(records, settings)
+            os_summary = propagate_exact_os_evidence(tracker_module, records, ambiguous=ambiguous)
             evaluate_cross_store_dispersion(tracker_module, records, settings=settings)
+            if isinstance(summary, dict):
+                summary["os_propagated_offers"] = os_summary["propagated"]
+                summary["os_conflict_offers"] = os_summary["conflicts"]
             return summary
 
         sentinel = object()
@@ -398,10 +476,13 @@ def install(tracker_module) -> None:
                 else:
                     item["mpn"] = mpn
 
+        os_summary = propagate_exact_os_evidence(tracker_module, records, ambiguous=ambiguous)
         evaluate_cross_store_dispersion(tracker_module, records, settings=settings)
         summary = dict(summary or {})
         summary["identity_conflicts"] = len(ambiguous)
         summary["identity_conflict_offers"] = affected
+        summary["os_propagated_offers"] = os_summary["propagated"]
+        summary["os_conflict_offers"] = os_summary["conflicts"]
         tracker_module.LOGGER.warning(
             "Identidade cross-store contraditória | ids=%d | ofertas=%d | evidência de mercado bloqueada",
             len(ambiguous), affected,
