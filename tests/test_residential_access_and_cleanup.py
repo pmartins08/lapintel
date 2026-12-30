@@ -164,8 +164,9 @@ class CleanupAndResidentialAccessTests(unittest.TestCase):
 
             module.scan_store({"loja": "Worten", "sitemap_enabled": True}, {}, {})
             self.assertFalse(module.last_cat["sitemap_enabled"])
-            self.assertEqual(module.last_cat["search_index_max_queries"], 4)
-            self.assertEqual(module.last_cat["sitemap_strategy_version"], "worten-residential-search-v1")
+            self.assertEqual(module.last_cat["search_index_engines"], ["duckduckgo", "brave"])
+            self.assertEqual(module.last_cat["search_index_max_queries"], 3)
+            self.assertEqual(module.last_cat["sitemap_strategy_version"], "worten-residential-search-v2")
 
     def test_manufacturer_guard_is_thread_safe_and_resets_per_run(self):
         calls = []

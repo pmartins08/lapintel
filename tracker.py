@@ -100,8 +100,8 @@ def _prune_auto_learning_keys(data: dict) -> dict:
     stores = data.get("stores") if isinstance(data, dict) else None
     if not isinstance(stores, dict):
         return data
-    prefixes = ("category_variant:auto_", "segment:auto_")
-    keep = {"category_variant:auto_promo", "segment:auto_promo"}
+    prefixes = ("category_variant:auto_", "segment:auto_", "campaign:auto_")
+    keep = {"category_variant:auto_promo", "segment:auto_promo", "campaign:auto_promo"}
     for store_data in stores.values():
         if not isinstance(store_data, dict):
             continue
@@ -482,7 +482,10 @@ def adaptive_fetch(
     last_profile = None
     last_outcome = "no_response"
 
-    for index, profile in enumerate(profile_order(store, method)):
+    profiles = profile_order(store, method)
+    if method.startswith("product_fallback:"):
+        profiles = profiles[:1]
+    for index, profile in enumerate(profiles):
         max_attempts = 1 if mode == "probe" else (2 if index == 0 else 1)
         for attempt in range(max_attempts):
             if not consume_request(store):
@@ -515,6 +518,8 @@ def adaptive_fetch(
                 last_outcome = "request_error"
                 record_learning(store, profile, "request_error", method)
                 LOGGER.warning("Acesso falhou | %s | %s | %s | %s", store, method, profile, exc)
+                if method.startswith("product"):
+                    break
 
             if attempt + 1 < max_attempts:
                 time.sleep(0.4 + random.random() * 0.5)
@@ -1091,6 +1096,8 @@ def scan_store(cat: dict, config: dict, settings: dict) -> tuple[list[dict], dic
         discovery_key = (
             "segment:auto_promo"
             if method_key.startswith("segment:auto_")
+            else "campaign:auto_promo"
+            if method_key.startswith("campaign:auto_")
             else method_key
         )
         _record_discovery_stat(
@@ -2067,6 +2074,32 @@ def _title_explicitly_low_ram(title: str) -> bool:
     return False
 
 
+def _select_balanced_new_fetches(items: list[dict], limit: int) -> list[dict]:
+    """Reparte vagas de novos detail fetches por loja em round-robin preservando prioridade interna."""
+    if limit <= 0 or not items:
+        return []
+    buckets: dict[str, deque] = {}
+    for item in items:
+        store = str((item or {}).get("loja") or "")
+        if store not in buckets:
+            buckets[store] = deque()
+        buckets[store].append(item)
+
+    selected: list[dict] = []
+    active = list(buckets.values())
+    while active and len(selected) < limit:
+        next_active: list[deque] = []
+        for queue in active:
+            if len(selected) >= limit:
+                break
+            if queue:
+                selected.append(queue.popleft())
+            if queue:
+                next_active.append(queue)
+        active = next_active
+    return selected
+
+
 def _allocate_detail_slots(
     uncached_new: list[dict],
     price_candidates: list[tuple],
@@ -2083,9 +2116,10 @@ def _allocate_detail_slots(
     price_reserve = min(len(price_candidates), max(0, max_price_refreshes), max(0, reserved_price_slots))
     new_detail_cap = max(0, int(remaining_slots_fn()) - price_reserve)
 
+    ordered_new = _select_balanced_new_fetches(uncached_new, len(uncached_new))
     to_fetch: list[dict] = []
     uncached_overflow: list[dict] = []
-    for item in uncached_new:
+    for item in ordered_new:
         if len(to_fetch) < new_detail_cap and reserve_slot_fn():
             to_fetch.append(item)
         else:
@@ -2313,13 +2347,17 @@ def main() -> dict:
         stats[store]["cache_reutilizada"] += 1
 
     detail_workers = max(2, min(16, int(settings.get("detail_fetch_workers", 8))))
+    from itertools import zip_longest
     with ThreadPoolExecutor(max_workers=detail_workers) as executor:
         futures = {}
-        # Submete price_fetch primeiro para que timeouts em novos não esgotem RUN_DEADLINE antes das confirmações de preço.
-        for item, cached_item in price_fetch:
-            futures[executor.submit(enrich, item, config)] = ("price", cached_item)
-        for item in to_fetch:
-            futures[executor.submit(enrich, item, config)] = ("new", None)
+        # Intercala price_fetch e to_fetch para que lojas sem cache (ex.: Worten, PcComponentes, You Get)
+        # não fiquem famintas atrás de timeouts lentos em price_fetch.
+        for price_pair, new_item in zip_longest(price_fetch, to_fetch):
+            if price_pair is not None:
+                item, cached_item = price_pair
+                futures[executor.submit(enrich, item, config)] = ("price", cached_item)
+            if new_item is not None:
+                futures[executor.submit(enrich, new_item, config)] = ("new", None)
         for item, cached_item in identity_fetch:
             futures[executor.submit(enrich, item, config)] = ("identity", cached_item)
 

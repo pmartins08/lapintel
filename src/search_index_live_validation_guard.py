@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 from bs4 import BeautifulSoup
 
 from price_guard import page_price_evidence
@@ -8,6 +10,7 @@ from price_guard import page_price_evidence
 _STRONG_IDENTITIES = {
     "STRONG_URL_EAN": "ean",
     "STRONG_URL_MPN": "mpn",
+    "STRONG_URL_SKU": "sku",
 }
 
 
@@ -61,7 +64,16 @@ def _validate_row(row: dict, *, store: str, tracker_module, settings: dict) -> t
         identifiers = tracker_module.page_identifiers(soup) or {}
     except Exception:
         identifiers = {}
-    live_identity = str(identifiers.get(identity_field) or "").strip()
+    structured = {}
+    jl_fn = getattr(tracker_module, "jsonld_primary_product", None)
+    if callable(jl_fn):
+        try:
+            structured = jl_fn(soup, url, str(row.get("title") or "")) or {}
+        except Exception:
+            structured = {}
+    live_identity = str(
+        identifiers.get(identity_field) or structured.get(identity_field) or ""
+    ).strip()
     if identity_field == "mpn":
         live_identity = live_identity.upper()
         expected_identity = expected_identity.upper()
@@ -81,9 +93,10 @@ def _validate_row(row: dict, *, store: str, tracker_module, settings: dict) -> t
         except (TypeError, ValueError):
             return None, "invalid_hint"
 
+    title = str(structured.get("titulo") or row.get("title") or "")[:260]
     candidate = {
         "loja": store,
-        "titulo": str(row.get("title") or "")[:260],
+        "titulo": title,
         "preco": live_price,
         "url": url,
         identity_field: expected_identity,
@@ -94,6 +107,12 @@ def _validate_row(row: dict, *, store: str, tracker_module, settings: dict) -> t
         "price_validation_sources": list(evidence.get("sources") or []),
         "price_page_confidence": "HIGH",
     }
+    if structured.get("stock") is not None:
+        candidate["stock"] = structured["stock"]
+    for extra_field in ("ean", "mpn", "sku"):
+        value = structured.get(extra_field) or identifiers.get(extra_field)
+        if value and not candidate.get(extra_field):
+            candidate[extra_field] = str(value).strip()
     return candidate, "validated"
 
 
@@ -116,7 +135,9 @@ def install(tracker_module) -> None:
             return items, stat
 
         known = {str(item.get("url") or "") for item in items if isinstance(item, dict)}
-        limit = max(0, int(settings.get("search_index_live_validation_limit", 3)))
+        base_limit = max(0, int(settings.get("search_index_live_validation_limit", 3)))
+        residential = os.getenv("LAPINTEL_RESIDENTIAL_ACCESS", "").strip().lower() in {"1", "true", "yes"}
+        limit = max(12, base_limit) if residential else base_limit
         attempts = 0
         validated = 0
         outcomes: dict[str, int] = {}

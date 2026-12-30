@@ -26,8 +26,18 @@ def _strong_url_identity(url: str, tracker_module) -> dict:
     try:
         parsed = urlparse(raw_url)
         host = parsed.netloc.lower().removeprefix("www.")
-        slug = unquote(parsed.path.rstrip("/").split("/")[-1]).upper()
+        path = parsed.path or ""
+        slug = unquote(path.rstrip("/").split("/")[-1]).upper()
     except Exception:
+        return {}
+    if host == "worten.pt" and path.lower().startswith("/produtos/"):
+        match = re.search(r"-(\d{6,9})/?$", path)
+        if match:
+            return {
+                "sku": match.group(1),
+                "identity_status": "STRONG_URL_SKU",
+                "identity_source": "product_url",
+            }
         return {}
     if host != "chip7.pt":
         return {}
@@ -75,7 +85,7 @@ def _annotate_search_index(items: list[dict], stat: dict, tracker_module) -> Non
         identity = identities_by_url.get(str(item.get("url") or ""))
         if not identity:
             continue
-        for field in ("ean", "mpn"):
+        for field in ("ean", "mpn", "sku"):
             if identity.get(field) and not item.get(field):
                 item[field] = identity[field]
         if identity.get("identity_source"):
