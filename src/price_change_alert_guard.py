@@ -176,7 +176,12 @@ def install(tracker_module) -> None:
             )
         )
         if not material_price_change(old_price, new_price, threshold):
-            return sent, suppressed
+            prior_alert = (history.get("alert_state") or {}).get(alert_key)
+            alert_price = _previous_effective_price(prior_alert)
+            if material_price_change(alert_price, new_price, threshold):
+                old_price = alert_price
+            else:
+                return sent, suppressed
 
         current_tier = current.get("tier")
         current_value = _number(current.get("value_score"))

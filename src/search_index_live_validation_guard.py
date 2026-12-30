@@ -119,7 +119,10 @@ def _validate_row(row: dict, *, store: str, tracker_module, settings: dict) -> t
     if structured_matches and structured.get("stock") is not None:
         candidate["stock"] = structured["stock"]
     for extra_field in ("ean", "mpn", "sku"):
-        value = (structured.get(extra_field) if structured_matches else None) or identifiers.get(extra_field)
+        value = (
+            (structured.get(extra_field) if structured_matches else None)
+            or (identifiers.get(extra_field) if visible_matches else None)
+        )
         if value and not candidate.get(extra_field):
             candidate[extra_field] = str(value).strip()
     return candidate, "validated"

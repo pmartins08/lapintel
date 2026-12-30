@@ -62,6 +62,9 @@ class P0NonLaptopAndVramTests(unittest.TestCase):
                 self.assertTrue(scraper.eligible(title))
         self.assertFalse(scraper.eligible("Rato Gaming ASUS ROG"))
         self.assertFalse(scraper.eligible("ASUS ROG Gladius III Rato Gaming"))
+        self.assertFalse(scraper.eligible("ASUS ROG Strix Scope II Teclado Mecânico"))
+        self.assertFalse(scraper.eligible("ASUS ROG Strix GeForce RTX 4070 Placa Gráfica"))
+        self.assertTrue(scraper.eligible("ASUS ROG Strix SCAR 18 RTX 5080 + Rato Gaming"))
 
     def test_rejects_non_laptop_urls(self):
         self.assertTrue(
@@ -438,6 +441,31 @@ class CodeRabbitPR68RegressionTests(unittest.TestCase):
         self.assertIsNone(cand2)
         self.assertEqual(status2, "structured_price_conflict")
 
+        # Structured-only SKU match must NOT copy unrelated visible EAN from another product
+        html_unrelated_visible = """
+        <html><body>
+          <meta property="product:price:amount" content="1199.00" />
+          <span class="current-price">1199,00 €</span>
+          <aside>SKU: 9999999 EAN: 4711636569217</aside>
+        </body></html>
+        """
+        fake_tracker.requests = SimpleNamespace(
+            get=lambda *_a, **_kw: SimpleNamespace(status_code=200, text=html_unrelated_visible)
+        )
+        fake_tracker.page_identifiers = lambda _soup: {"sku": "9999999", "ean": "4711636569217"}
+        fake_tracker.jsonld_primary_product = lambda *_a: {
+            "titulo": "Portátil ASUS V16",
+            "sku": "8676209",
+            "preco": 1199.0,
+            "stock": True,
+        }
+        cand3, status3 = search_index_live_validation_guard._validate_row(
+            sku_row, store="Worten", tracker_module=fake_tracker, settings={}
+        )
+        self.assertEqual(status3, "validated")
+        self.assertEqual(cand3["sku"], "8676209")
+        self.assertNotIn("ean", cand3)
+
     def test_flush_outbox_retains_undelivered_and_cli_exits_nonzero(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             outbox = Path(tmpdir) / "outbox.json"
@@ -493,6 +521,25 @@ class CodeRabbitPR68RegressionTests(unittest.TestCase):
         self.assertEqual(records_now_agree[1]["spec"]["os_status"], "windows")
         self.assertEqual(records_now_agree[1]["spec"]["os_source"], "cross_store_exact_id")
 
+        records_local_conflict = [
+            {
+                "item": {"loja": "StoreA", "ean": "4711636569217", "detail_source": "live", "titulo": "LOQ Windows"},
+                "spec": {"os_status": "windows"},
+            },
+            {
+                "item": {"loja": "StoreB", "ean": "4711636569217", "detail_source": "live", "titulo": "LOQ Misto"},
+                "spec": {"os_status": "conflict"},
+            },
+            {
+                "item": {"loja": "StoreC", "ean": "4711636569217", "detail_source": "live", "titulo": "LOQ"},
+                "spec": {"os_status": "unknown"},
+            },
+        ]
+        res3 = matching_guard.propagate_exact_os_evidence(tracker, records_local_conflict)
+        self.assertEqual(res3, {"propagated": 0, "conflicts": 1})
+        self.assertEqual(records_local_conflict[2]["spec"]["os_status"], "conflict")
+        self.assertEqual(records_local_conflict[2]["spec"]["os_source"], "cross_store_conflict")
+
     def test_price_change_alert_guard_respects_diamond_trust_gate(self):
         fake = SimpleNamespace(
             maybe_alert=lambda *_a, **_kw: (False, True),
@@ -525,6 +572,55 @@ class CodeRabbitPR68RegressionTests(unittest.TestCase):
         self.assertFalse(sent)
         self.assertTrue(suppressed)
         send_mock.assert_not_called()
+
+        # Held rise (1000 -> 1010) must retry and send once trust recovers, even if history advanced to 1010
+        history_retry = {
+            "alert_state": {item["url"]: {"price": 1000.0, "effective_price": 1000.0, "tier": "DIAMANTE"}},
+            "offers": {},
+        }
+        item_rise = dict(item, preco=1010.0)
+        with patch.object(fake, "ntfy_send", return_value=True) as send_mock2:
+            sent1, sup1 = fake.maybe_alert(
+                history_retry,
+                item_rise,
+                {"os_status": "unknown", "price_page_confidence": "HIGH"},
+                assessment,
+                "DIAMANTE",
+                {"price": 1000.0},
+                item["url"],
+                settings,
+            )
+            self.assertFalse(sent1)
+            self.assertTrue(sup1)
+            send_mock2.assert_not_called()
+
+            sent2, sup2 = fake.maybe_alert(
+                history_retry,
+                item_rise,
+                {"os_status": "windows", "price_page_confidence": "HIGH"},
+                assessment,
+                "DIAMANTE",
+                {"price": 1010.0},
+                item["url"],
+                settings,
+            )
+            self.assertTrue(sent2)
+            self.assertFalse(sup2)
+            send_mock2.assert_called_once()
+
+            sent3, sup3 = fake.maybe_alert(
+                history_retry,
+                item_rise,
+                {"os_status": "windows", "price_page_confidence": "HIGH"},
+                assessment,
+                "DIAMANTE",
+                {"price": 1010.0},
+                item["url"],
+                settings,
+            )
+            self.assertFalse(sent3)
+            self.assertTrue(sup3)
+            send_mock2.assert_called_once()
 
     def test_campaign_auto_keys_normalized_on_read(self):
         fake_learning = {"schema_version": 2, "stores": {}}

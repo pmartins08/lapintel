@@ -185,6 +185,12 @@ def propagate_exact_os_evidence(
                     norm_fn,
                 )
 
+        has_local_conflict = any(
+            member["spec"].get("os_status") == "conflict"
+            and (member.get("item") or {}).get("detail_source") not in failed_sources
+            and member["spec"].get("os_source") != "cross_store_conflict"
+            for member in members
+        )
         confirmed_statuses = {
             member["spec"].get("os_status")
             for member in members
@@ -192,7 +198,7 @@ def propagate_exact_os_evidence(
             and (member.get("item") or {}).get("detail_source") not in failed_sources
             and member["spec"].get("os_source") != "cross_store_exact_id"
         }
-        if len(confirmed_statuses) == 1:
+        if not has_local_conflict and len(confirmed_statuses) == 1:
             agreed_os = next(iter(confirmed_statuses))
             for member in members:
                 spec = member["spec"]
@@ -201,7 +207,7 @@ def propagate_exact_os_evidence(
                     spec["os_source"] = "cross_store_exact_id"
                     spec["os_propagated_from_identifier"] = key
                     propagated += 1
-        elif len(confirmed_statuses) > 1:
+        elif has_local_conflict or len(confirmed_statuses) > 1:
             for member in members:
                 spec = member["spec"]
                 if spec.get("os_status") in {None, "unknown"}:
