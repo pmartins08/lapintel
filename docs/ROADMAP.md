@@ -1,22 +1,29 @@
-# Roadmap — manutenção após a compra
+# Roadmap — Evolução Híbrida (V9 → V10)
 
-**9.0.0 Estável · ciclo de desenvolvimento concluído em outubro de 2026 (consolidado a partir da 9.0.0-beta.12).**
+**9.1.0 · Direção estratégica D — Evolução Híbrida (`2026-12-31`).**
 
-O desenvolvimento ativo fica em pausa. A monitorização mantém a cadência de seis horas e comunica apenas Diamantes. A revisão das decisões anteriores está em [CLOSEOUT.md](CLOSEOUT.md).
+O LapIntel PT evolui numa sequência disciplinada: primeiro uma ferramenta pessoal em que se pode confiar, depois um projeto open-source credível e reproduzível, e só mais tarde a base para uma eventual plataforma independente (sem desenvolvimento comercial prematuro).
 
-## Concluído
+## Fase 0 (`9.0.1`, PR `#68`) — CONCLUÍDA
+- Hardening de segurança nos workflows (execução exclusiva em `ubuntu-latest`, actions SHA-pinned, `permissions` mínimas, remoção de runner pessoal auto-alojado e CI em `push`).
+- Integridade de dados: exclusão de não-portáteis, correção da confusão `GDDR*/VRAM → RAM`, limpeza histórica via `src/history_integrity_guard.py`, stock limitado ao contentor do produto e propagação exata de SO por `EAN`/`MPN`.
+- **Diamond Alert Trust Gate** e padrão **outbox NTFY pós-persistência** (`runner.py flush-alerts`).
 
-- Unificação Value/Opportunity, preço progressivo, eliminação do bónus duplicado e limiar Diamante ≥120.
-- Disponibilidade obrigatória e ponderação técnica de ecrã/TGP/bateria/peso.
-- Custo de instalação, exclusão de espanhol explícito, alertas deduplicados e métricas independentes de heartbeat.
-- Quinze lojas configuradas, matching conservador e contexto histórico 30/60/90 dias.
-- Limpeza dos envios extraordinários e documentação do estado real.
+## Fase 1 (`9.1.0`, PR `#69`) — CONCLUÍDA
+- Cobertura ponderada interna $C_w$ (denominador `32`) e deteção automática de degradação silenciosa (`TIER1_CONSECUTIVE_ZERO`, etc.).
+- Auditoria reproduzível `scripts/golden_sample_audit.py` (Top 30 + 10 aleatórias com seed fixa).
+- Mitigação de oscilação no `Novo Atalho` (`history_fallback` com confirmação live obrigatória).
+- Validada em `3` runs consecutivas verdes em `main` (`#608`–`#610`, `10/15` lojas ativas, $C_w = 62,5\%$, `0` não-portáteis, `5/5` Diamantes legados retidos pelo Trust Gate, `541` testes OK e `8/8` pilares íntegros).
 
-## Retoma opcional
+## Fase 2 (`9.2.0`) — PRÓXIMA
+1. **2.1 — Documentação e versionamento:** alinhar README, OPERATIONS, STORE_ACCESS, ROADMAP, CHANGELOG, EVOLUCAO_LAPINTEL e política SemVer em `version.py` (`9.1.0`).
+2. **2.2 — Auditoria técnica dos Blocos 2–4:** discovery/acesso/disponibilidade, scoring/preços/matching/histórico, promoções/fontes oficiais/scripts/workflows.
+3. **2.3 — Histórico e persistência:** compactação segura e política de retenção de `data/history.json` (`24,8 MB` atual, sem reescrita destrutiva do histórico Git).
+4. **2.4 — Observabilidade e *Golden Sample* estratificada:** estratificação determinística por loja, tier e confiança de preço, e diagnóstico claro de falhas de acesso vs. sem stock vs. sem elegíveis.
 
-1. Conseguir fontes públicas/autorizadas sustentáveis para lojas ainda bloqueadas; validar várias runs comparáveis.
-2. Aumentar cobertura de specs de SO/ecrã/TGP no SKU exato e reduzir cache incompleta.
-3. Melhorar rendimento por request e cobertura de catálogos sem baixar confiança.
-4. Recolher amostras suficientes para validar a calibração do Value e qualquer novo sinal histórico.
+## Fase 3 (`V10`) — FUTURA (após consolidação V9)
+- Desacoplamento arquitetural entre recolha, normalização, avaliação, persistência e notificação.
+- Avaliação e integração de feeds oficiais autorizados (Awin / TradeTracker PT) para cobertura sustentável sem contornar restrições.
+- Preparação gradual para configuração independente por utilizador e camada opcional de agentes IA estritamente consultivos (o motor V9 determinístico permanece a autoridade final).
 
-A versão de produção de referência é a V9.0.0 Estável. A estabilidade decorre de testes e operação consistentes, mantendo a disciplina operacional e a calibração rigorosa sem prometer cobertura fictícia de todo o mercado.
+*Nenhuma alteração a thresholds, scoring ou serviços pagos é realizada sem justificação factual e aprovação explícita.*

@@ -223,20 +223,26 @@ A partir da baseline `beta.12`, iniciou-se uma nova etapa focada em qualidade de
 - **Resultados verificados:**
   - **Benchmark local isolado (IP residencial PT, sem NTFY):** **novo recorde histórico absoluto** — **`556` descobertos · `427` avaliados · `220` aceites em `744,52 s` (`12m 24s` < `15 min`)**, **`14/15` lojas com candidatos (`15/15` sem bloqueio)**, `CHIP7` desbloqueada (`11/11/2`), `PCDiga` expandida (`21/16/5`), `PcComponentes` (`72` cand.) e `You Get` (`16` cand.) à espera de reserva de *detail slots* e `Worten` com `0` URLs via `search_index` nesta tentativa.
   - **GitHub Actions Run `#586` (`ubuntu-latest`, fallback automático):** **`completed / success` em `10m 10s` workflow (`541,54 s` tracker — `-17,5%` mais rápida que a `#584`)**, **`394` descobertos / `394` avaliados / `205` aceites (`7` OURO)** em `9/15` lojas (`UPTECHBOX 39`, `Darty 34`, `Tek4life 30`, `FNAC 27`, `Auchan 23`, `Globaldata 18`, `Clickfiel 16`, `MEO 10`, `Radio Popular 8`), `selectolax==1.0.2` validado em Linux Python 3.11 e `data/history.json` reduzido para `25.465,9 KB`.
-- **Caminhos futuros `0 €` para regresso 100% à cloud:** Oracle Cloud Always Free (VM Linux gratuita com o mesmo `self-hosted` runner), datafeeds oficiais gratuitos (TradeTracker PT `0 €` / Awin líquido `0 €`) e outras clouds free-tier testadas via `scripts/store_access_probe.py`.
+- *Nota posterior:* no `PR #68`, o mecanismo de runner pessoal auto-alojado (`choose-runner` / `self-hosted`) foi removido do repositório público por segurança.
+
+### Fases 0 e 1 — Segurança, Trust Gate e Observabilidade (`9.0.1` e `9.1.0`, Dezembro 2026)
+- **Fase 0 (`9.0.1`, PR `#68`, merge `11fdfaa`):** consolidação do `PR #67` + `5666c82`; execução 100% em `ubuntu-latest` com actions fixadas por SHA-40 e `permissions` mínimas; eliminação de não-portáteis e confusão `GDDR*/VRAM → RAM` (`non_laptop_hist: 61 → 0`, `ram_vram_equal: 11 → 0`); deteção de stock limitada ao contentor do produto; **Diamond Alert Trust Gate**; padrão **outbox NTFY pós-persistência** (`runner.py flush-alerts`).
+- **Fase 1 (`9.1.0`, PR `#69`, merge `f4cfd59`):** cobertura ponderada interna **$C_w$** (denominador `32`) e deteção automática de degradação silenciosa (`TIER1_CONSECUTIVE_ZERO`); auditoria reproduzível `scripts/golden_sample_audit.py`; `history_fallback` com confirmação live no `Novo Atalho`; propagação union-find de SO por `EAN`/`MPN` sem conflitos transitivos nem pontes ambíguas; contagem deduplicada de retenções Trust Gate.
+- **Resultados verificados em produção (`#608`–`#610`, `2026-12-31`):** `3/3` runs consecutivas verdes em `main` (`560s`–`734s`, `200 / 197 / 167` aceites, **`10/15` lojas ativas**, **$C_w = 62,5\%$ (`20/32`)**), `0` não-portáteis no histórico e no Top 30, `5/5` ofertas `DIAMANTE` legadas retidas pelo Trust Gate, **`541` testes unitários** e **`8/8` pilares** do System Guardian.
 
 ---
 
 ## V9 — O que já foi alcançado vs. o que falta
 
-A V9 já não é uma promessa futura: a **V9.0.0 Estável** está em operação contínua e madura, mas o projeto mantém total transparência sobre os limites reais do mercado:
+A **V9.1.0** está em operação contínua sob a direção **Opção D — Evolução Híbrida**, mantendo total transparência sobre os limites reais do mercado:
 
-### O que já foi alcançado na V9.0.0 Estável
-- **Motor económico e técnico completo:** fórmula unificada do Value, penalização real de +110 € sem SO, TGP e ecrã no cérebro (reforçados pela Fase 4.3), veto a teclados `ES` e usados, deteção de falsos saldos, comparador cross-store e auditoria local `--audit-history` no formato V10.
-- **Operação resiliente e auditável:** **501 testes unitários** em 64 ficheiros, auditoria automática do **System Guardian** no CI, workflow híbrido com fallback automático (`choose-runner` → `ubuntu-latest`), **Run `#586`** em **`10m 10s` (`394` eval / `205` acc)** com `access_learning.json` reduzido em `-31,3%`, e **benchmark local residencial recorde de `556` descobertos / `427` avaliados / `220` aceites em `12m 24s` (`14/15` lojas com candidatos)**, com alertas silenciosos de alta precisão (NTFY apenas Diamante ≥ 120).
+### O que já foi alcançado na V9.1.0
+- **Motor económico e confiança reforçada:** fórmula unificada do Value, penalização real de +110 € sem SO, TGP e ecrã no cérebro, veto a teclados `ES` e usados/recondicionados, **Diamond Alert Trust Gate** e **outbox NTFY pós-persistência**.
+- **Operação segura, resiliente e auditável:** **`541+` testes unitários**, **System Guardian** (`8/8` pilares), workflows 100% `ubuntu-latest` com SHA-40 e `permissions` mínimas, cobertura ponderada **$C_w = 62,5\%$ (`20/32`)** em `10/15` lojas (`#608`–`#610`), `scripts/golden_sample_audit.py` e `access_learning.json` em `527,3 KB`.
 
 ### O que ainda falta resolver
-1. **As 5 lojas bloqueadas por Cloudflare/WAF no GitHub Actions:** **PCDiga, PcComponentes, CHIP7, Worten e You Get** continuam bloqueadas no IP Azure da cloud (enquanto em IP residencial PT já estão ativas `PcComponentes`, `You Get` e `PCDiga`). A política mantém-se firme: sem bypass de CAPTCHA nem anti-bot; a cobertura sustentável na cloud depende de feeds oficiais autorizados (como **Awin** assim que exista `AWIN_DATAFEED_API_KEY`).
+1. **As 5 lojas bloqueadas por Cloudflare/WAF no GitHub Actions:** **PCDiga, PcComponentes, CHIP7, Worten e You Get** continuam bloqueadas no IP Azure da cloud. A política mantém-se firme: sem bypass de CAPTCHA nem anti-bot nem uso de IP residencial para contornar restrições; a cobertura sustentável na cloud depende de feeds oficiais autorizados (como **Awin** / **TradeTracker PT**) devidamente avaliados.
+2. **Dívida técnica da Fase 2 (`V9.2`):** auditoria técnica dos Blocos 2–4, compactação segura de `data/history.json` (`24,8 MB`, sem reescrita destrutiva do Git) e evolução da `golden_sample_audit.py` para estratificação completa por loja, tier e confiança de preço.
 
 ---
 
@@ -250,9 +256,9 @@ A **V10 (Autonomous Market Intelligence Engine)** deixou de ser apenas uma ideia
 - **Protótipo executável (`scripts/v10_agent_prototype.py`):** já funcional com o **Google Antigravity SDK** (e modo `--dry-run` offline coberto por testes unitários), integrando falsos saldos e competitividade cross-store e suportando execução híbrida: **Gemini Cloud**, **LiteRT on-device gratuito** (ex.: Gemma 4 em GPU/NPU) ou servidor local compatível OpenAI (**Ollama / LM Studio**).
 
 ### O que falta para a V10 completa
-1. **Execução live multi-agente em produção:** ligar os subagentes ao ciclo real de recolha e interpretação de campanhas complexas em linguagem natural, com memória persistente entre sessões e auditoria direta do histórico real (`--audit-history`).
-2. **Migração de ficheiros JSON para Base de Dados:** substituir `history.json` e `price_history.json` por armazenamento relacional/analítico (ex.: PostgreSQL via Supabase) para séries temporais longas e consultas rápidas sem conflitos de merge.
-3. **Dashboard visual final:** interface leve (ex.: Cloudflare Pages / aplicação web) para explorar o histórico de 30/60/90 dias, dispersão cross-store, alertas de falsos saldos e decomposição do Value.
+1. **Execução live multi-agente em modo consultivo (*shadow mode*):** ligar os subagentes à interpretação de campanhas e deteção de anomalias mantendo o motor V9 determinístico como autoridade final sobre Value, tiers, stock e alertas.
+2. **Migração opcional de ficheiros JSON para Base de Dados:** substituir `history.json` e `price_history.json` apenas quando justificado por concorrência, retenção longa ou consultas (ex.: PostgreSQL via Supabase).
+3. **Dashboard visual final:** interface leve para explorar histórico, dispersão cross-store, alertas de falsos saldos e decomposição do Value.
 
 ---
 
@@ -268,8 +274,8 @@ V1 (1 ASUS TUF)
             → V8.8–V8.8.4 (Price Guard, Market Guard, Brain Guard & Verified Outlier)
               → V8.8.5–V8.8.9 (Promo 90d, iGPU Intelligence, src/ & 325 testes)
                 → V9 beta.1–beta.12 (15 lojas, TGP/ecrã, +110 € SO & compra do ASUS TUF A16)
-                  → V9.0.0 Estável + Fases 1–4.8 (System Guardian, limpeza Code Review, RTX™/PCDiga, fallback híbrido → Run #586: 541s / 205 acc; local residencial: 556 desc / 220 acc / 14/15 lojas)
-                    → V10 (protótipo Google Antigravity SDK → motor autónomo, BD & dashboard)
+                  → V9.0.0–V9.1.0 (System Guardian, hardening SHA-40/ubuntu-latest, Trust Gate, Outbox, C_w=62,5% & Golden Sample → 541+ testes)
+                    → V9.2 (consolidação técnica & compactação history.json) → V10 (desacoplamento, BD & IA consultiva)
 ```
 
 ---
@@ -285,19 +291,19 @@ V1 (1 ASUS TUF)
    │
   [V9 beta] Expandir para 15 lojas, provar stock, incluir SO/TGP/ecrã e comprar o portátil
    │
-  [V9.0.0]  Consolidar a verdade económica:
-            • System Guardian (8 pilares no CI)
-            • Recuperação da Darty e disponibilidade Clickfiel/RP/Auchan
-            • Deteção de falsos saldos e volatilidade histórica
-            • Comparador cross-store, DOM/promoções otimizados, enriquecimento SKU & --audit-history
-            • Fase 4.6–4.7: Clickfiel recuperada, deduplicação Shopify, SSR Next.js, pré-filtro 8GB & reserva price_refresh → Run #584 (442 eval / 210 acc / 11m 32s, 494 testes)
+  [V9.0–9.1] Segurança e verdade verificável:
+            • System Guardian (8 pilares no CI) e 541+ testes
+            • Hardening CI/workflows (ubuntu-latest, SHA-40, permissions mínimas)
+            • Diamond Alert Trust Gate + outbox NTFY pós-persistência
+            • 0 não-portáteis no histórico/Top 30, RAM≠VRAM e stock scoped
+            • Cobertura ponderada C_w=62,5% (10/15 lojas nas Runs #608–#610) e Golden Sample
    │
-  [V10]     Motor autónomo multi-agente (Google Antigravity SDK),
-            inferência híbrida Cloud/On-Device, base de dados dedicada e dashboard
+  [V9.2→V10] Compactação segura, auditoria Blocos 2–4, desacoplamento,
+            feeds oficiais, eventual BD dedicada e IA estritamente consultiva
 ```
 
 ---
 
 ## Em uma frase
 
-O **LapIntel PT** começou por perguntar *"onde está mais barato este ASUS TUF?"*, evoluiu até descobrir, validar e apoiar uma compra real em Portugal com rigor económico e 501 testes de salvaguarda, atingiu o recorde local residencial de **556 descobertos e 220 aceites em `12m 24s` (`14/15` lojas com candidatos)** e **205 aceites em `10m 10s` na cloud (Run `#586`, fallback automático + `selectolax`)**, e prepara agora a transição para a operação híbrida estável (**V9.0.0**) e futura arquitetura autónoma multi-agente (**V10**).
+O **LapIntel PT** começou por perguntar *"onde está mais barato este ASUS TUF?"*, evoluiu até descobrir, validar e apoiar uma compra real em Portugal com rigor económico, **`541+` testes** e **`8/8` pilares íntegros**, alcançou na **V9.1.0** segurança reforçada em `ubuntu-latest`, **Diamond Alert Trust Gate**, **outbox NTFY**, **`10/15` lojas ativas ($C_w = 62,5\%$)** e **`0` não-portáteis** nas Runs `#608`–`#610`, e avança agora para a consolidação estrutural da **Fase 2 (`V9.2`)**.

@@ -1,11 +1,17 @@
 """Metadados públicos de versão, compatibilidade e época de estado.
 
+Política SemVer adotada a partir da V9.1:
+- `MAJOR`: mudança arquitetural ou de contrato incompatível (ex.: V10).
+- `MINOR`: fase funcional/observabilidade compatível concluída na linha V9.
+- `PATCH`: hotfix isolado sem mudança de fase (ex.: `9.0.1`).
+
 `VERSION` é a única versão exposta pelo runtime e workflows. `STATE_EPOCH`
-identifica a geração do estado persistente; quando muda, o runtime faz uma
-migração/refresh controlado sem perder a aprendizagem de acesso às lojas.
+identifica a geração do estado persistente; só muda quando existe migração ou
+reset controlado de estado (mantém-se inalterado em `9.1.0` para preservar
+histórico e aprendizagem de acesso).
 """
 
-VERSION = "9.0.0"
+VERSION = "9.1.0"
 STATE_EPOCH = "8.8.8-refresh-1"
 
 COMPATIBLE_STATE_VERSIONS = frozenset(
@@ -38,5 +44,7 @@ COMPATIBLE_STATE_VERSIONS = frozenset(
         "9.0.0-beta.11",
         "9.0.0-beta.12",
         "9.0.0",
+        "9.0.1",
+        "9.1.0",
     }
 )

@@ -2,7 +2,7 @@ import logging
 import unittest
 
 import version_guard
-from version import COMPATIBLE_STATE_VERSIONS, VERSION
+from version import COMPATIBLE_STATE_VERSIONS, STATE_EPOCH, VERSION
 
 
 class DummyTracker:
@@ -36,6 +36,11 @@ class VersioningTests(unittest.TestCase):
         version_guard.RuntimeVersionFilter().filter(record)
         self.assertIn(f"V{VERSION}", record.msg)
         self.assertNotIn("V8.8.1", record.msg)
+
+    def test_semver_version_and_state_epoch_policy(self):
+        self.assertEqual(VERSION, "9.1.0")
+        self.assertEqual(STATE_EPOCH, "8.8.8-refresh-1")
+        self.assertTrue({"9.0.0", "9.0.1", "9.1.0"}.issubset(COMPATIBLE_STATE_VERSIONS))
 
 
 if __name__ == "__main__":

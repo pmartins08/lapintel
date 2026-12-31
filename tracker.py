@@ -33,8 +33,8 @@ try:
     from version import COMPATIBLE_STATE_VERSIONS as _COMPATIBLE_STATE_VERSIONS, VERSION
     COMPATIBLE_STATE_VERSIONS = set(_COMPATIBLE_STATE_VERSIONS)
 except ImportError:
-    VERSION = "9.0.0"
-    COMPATIBLE_STATE_VERSIONS = {"8.5", "8.6", "8.6.1", "8.7", "8.7.1", "8.8", "8.8.1", "9.0.0"}
+    VERSION = "9.1.0"
+    COMPATIBLE_STATE_VERSIONS = {"8.5", "8.6", "8.6.1", "8.7", "8.7.1", "8.8", "8.8.1", "9.0.0", "9.0.1", "9.1.0"}
 BASE = Path(__file__).resolve().parent
 CONFIG_PATH = BASE / "config" / "config.json"
 HISTORY_PATH = BASE / "data" / "history.json"
