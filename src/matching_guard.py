@@ -189,44 +189,21 @@ def propagate_exact_os_evidence(
         if mpn:
             by_mpn.setdefault(mpn, []).append(idx)
 
-    conflicting_roots: set[int] = set()
-    conflict_pairs: list[tuple[int, int]] = []
-
-    def _try_pair(i: int, j: int, *, check_ean_mismatch: bool) -> None:
-        li = eligible_records[i].get("item") or {}
-        ri = eligible_records[j].get("item") or {}
-        if check_ean_mismatch:
-            le, re_id = _normal_id(li.get("ean")), _normal_id(ri.get("ean"))
-            if le and re_id and le != re_id:
-                return
-        if configuration_conflicts(
-            tracker_module,
-            eligible_records[i].get("spec") or {},
-            eligible_records[j].get("spec") or {},
-        ):
-            conflict_pairs.append((i, j))
-            return
-        union(i, j)
-
     for indices in by_ean.values():
-        for a in range(len(indices)):
-            for b in range(a + 1, len(indices)):
-                _try_pair(indices[a], indices[b], check_ean_mismatch=False)
-    for indices in by_mpn.values():
-        for a in range(len(indices)):
-            for b in range(a + 1, len(indices)):
-                _try_pair(indices[a], indices[b], check_ean_mismatch=True)
+        for idx in indices[1:]:
+            union(indices[0], idx)
 
-    for i, j in conflict_pairs:
-        conflicting_roots.add(find(i))
-        conflicting_roots.add(find(j))
+    for indices in by_mpn.values():
+        eans_in_mpn = {_normal_id((eligible_records[idx].get("item") or {}).get("ean")) for idx in indices}
+        eans_in_mpn.discard("")
+        if len(eans_in_mpn) > 1:
+            continue
+        for idx in indices[1:]:
+            union(indices[0], idx)
 
     grouped: dict[int, list[dict]] = {}
     for idx, rec in enumerate(eligible_records):
-        root = find(idx)
-        if root in conflicting_roots:
-            continue
-        grouped.setdefault(root, []).append(rec)
+        grouped.setdefault(find(idx), []).append(rec)
 
     propagated = 0
     conflicts = 0
@@ -246,6 +223,21 @@ def propagate_exact_os_evidence(
         distinct_eans = {_normal_id((m.get("item") or {}).get("ean")) for m in members}
         distinct_eans.discard("")
         if len(distinct_eans) > 1:
+            continue
+
+        has_tech_conflict = False
+        for a in range(len(members)):
+            for b in range(a + 1, len(members)):
+                if configuration_conflicts(
+                    tracker_module,
+                    members[a].get("spec") or {},
+                    members[b].get("spec") or {},
+                ):
+                    has_tech_conflict = True
+                    break
+            if has_tech_conflict:
+                break
+        if has_tech_conflict:
             continue
 
         group_key = next(

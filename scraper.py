@@ -399,7 +399,7 @@ _LAPTOP_EXPLICIT_RE = re.compile(
 )
 _GPU_CARD_RE = re.compile(r"\b(?:placa\s+grafica|placas\s+graficas|graphics\s+card|video\s+card)\b")
 _HARD_NON_LAPTOP_RE = re.compile(
-    r"\b(?:placa[- ]mae|motherboard|water\s*cooler|liquid\s*cooler|cooler\s+cpu|cpu\s+cooler|"
+    r"\b(?:desktop|placa[- ]mae|motherboard|water\s*cooler|liquid\s*cooler|cooler\s+cpu|cpu\s+cooler|"
     r"fonte\s+de\s+alimentacao|power\s+supply|caixa\s+(?:atx|pc|mid\s*tower)|"
     r"computador\s+(?:desktop|secretaria|de\s+secretaria|fixo|torre|bios)|"
     r"pc\s+(?:desktop|secretaria|torre|fixo)|bundle\s+pc\s+completo|"
@@ -408,7 +408,7 @@ _HARD_NON_LAPTOP_RE = re.compile(
     r"consola(?:\s+portatil)?|rog\s+(?:xbox\s+)?ally|legion\s+go|"
     r"ideatab|idea\s+tab|tab\s+m\d+|tab\s+p\d+|tab\s+one|\btb\d{3,4}[a-z]*\b|galaxy\s+tab|\bipad\b|"
     r"cadeira(?:\s+gaming|\s+de\s+escritorio|\s+escritorio)?|secretaria\s+gaming)\b"
-    r"|^\s*(?:desktop|torre|tabl(?:et)?|capa\s+tablet)\b"
+    r"|^\s*(?:torre|tabl(?:et)?|capa\s+tablet)\b"
 )
 _LEADING_PERIPHERAL_RE = re.compile(
     r"^\s*(?:monitor|monitores|rato|mouse|teclado|mochila|mala|bolsa|capa|caneta|stylus|"

@@ -204,6 +204,10 @@ def install(tracker_module) -> None:
                     if not trusted:
                         effective_assessment["diamond_alert_hold_reason"] = hold_reason
                 if not trusted:
+                    if isinstance(assessment, dict):
+                        assessment["diamond_alert_trusted"] = False
+                        assessment["diamond_alert_hold_reason"] = hold_reason
+                    item["_diamond_alert_trusted"] = False
                     tracker_module.LOGGER.info(
                         "Alerta PREÇO DIAMANTE retido pelo Trust Gate | %s | motivo=%s | %s",
                         item.get("loja"),

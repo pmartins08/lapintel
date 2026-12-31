@@ -320,6 +320,10 @@ def install(tracker_module) -> None:
                     promo_assessment["diamond_alert_trusted"] = trusted
                     if not trusted:
                         promo_assessment["diamond_alert_hold_reason"] = hold_reason
+                        if isinstance(assessment, dict):
+                            assessment["diamond_alert_trusted"] = False
+                            assessment["diamond_alert_hold_reason"] = hold_reason
+                        item["_diamond_alert_trusted"] = False
                         tracker_module.LOGGER.info(
                             "Alerta PROMO DIAMANTE retido pelo Trust Gate | %s | motivo=%s | %s",
                             item.get("loja"),

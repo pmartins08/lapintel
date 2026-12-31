@@ -2146,6 +2146,7 @@ def maybe_alert(
         assessment["diamond_alert_trusted"] = trusted
         if not trusted:
             assessment["diamond_alert_hold_reason"] = hold_reason
+            item["_diamond_alert_trusted"] = False
             LOGGER.info(
                 "Alerta DIAMANTE retido pelo Trust Gate | %s | motivo=%s | %s",
                 item.get("loja"),
@@ -2656,7 +2657,10 @@ def main() -> dict:
     identity_refreshes = sum(row.get("identity_refreshes", 0) for row in stats.values())
     price_refreshes = sum(row.get("price_refreshes", 0) for row in stats.values())
     diamond_held = sum(
-        1 for rec in match_records if (rec.get("assessment") or {}).get("diamond_alert_trusted") is False
+        1
+        for rec in match_records
+        if (rec.get("assessment") or {}).get("diamond_alert_trusted") is False
+        or (rec.get("item") or {}).get("_diamond_alert_trusted") is False
     )
     os_propagated = int((market_evidence or {}).get("os_propagated_offers", 0))
     runtime = round(time.monotonic() - RUN_STARTED, 2)

@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import json
+import logging
 import sys
+import types
 import unittest
 from pathlib import Path
 
@@ -12,6 +14,7 @@ for candidate in (str(ROOT), str(ROOT / "src"), str(ROOT / "scripts")):
 
 import golden_sample_audit
 import matching_guard
+import promotion_runtime_guard
 import run_quality_metrics
 import scraper
 import tracker
@@ -26,11 +29,12 @@ class Phase1V91Tests(unittest.TestCase):
         self.assertEqual(row["history_fallback_max_age_hours"], 36)
         self.assertTrue(row["laptop_only"])
 
-    def test_rog_strix_laptop_chassis_codes_allowed_peripherals_rejected(self):
+    def test_rog_strix_laptop_chassis_codes_allowed_peripherals_and_desktops_rejected(self):
         self.assertTrue(scraper.eligible("ASUS ROG Strix G614JV i7 16GB Placa Gráfica RTX 4060"))
         self.assertTrue(scraper.eligible("ASUS ROG Strix G16 RTX 5060 16GB + Rato Gaming"))
         self.assertFalse(scraper.eligible("ASUS ROG Strix Scope II Teclado Mecânico"))
         self.assertFalse(scraper.eligible("ASUS ROG Strix GeForce RTX 4070 Placa Gráfica"))
+        self.assertFalse(scraper.eligible("ASUS ROG Strix G700TF Desktop Placa Gráfica RTX 5080"))
 
     def test_propagate_exact_os_evidence_links_ean_and_mpn_without_mixing_distinct_eans(self):
         records = [
@@ -66,6 +70,50 @@ class Phase1V91Tests(unittest.TestCase):
         self.assertEqual(res_d, {"propagated": 0, "conflicts": 0})
         self.assertEqual(distinct_eans[1]["spec"]["os_status"], "unknown")
 
+    def test_propagate_exact_os_evidence_blocks_transitive_conflict_and_ambiguous_bridge(self):
+        transitive = [
+            {
+                "item": {"loja": "StoreA", "ean": "9990001112223", "mpn": "MPN-X", "detail_source": "live", "titulo": "A"},
+                "spec": {"ram_gb": 16, "os_status": "windows"},
+            },
+            {
+                "item": {"loja": "StoreB", "ean": "9990001112223", "mpn": "MPN-Y", "detail_source": "live", "titulo": "B"},
+                "spec": {"ram_gb": None, "os_status": "unknown"},
+            },
+            {
+                "item": {"loja": "StoreC", "mpn": "MPN-Y", "detail_source": "live", "titulo": "C"},
+                "spec": {"ram_gb": 32, "os_status": "unknown"},
+            },
+        ]
+        res_t = matching_guard.propagate_exact_os_evidence(tracker, transitive)
+        self.assertEqual(res_t, {"propagated": 0, "conflicts": 0})
+        self.assertEqual(transitive[1]["spec"]["os_status"], "unknown")
+        self.assertEqual(transitive[2]["spec"]["os_status"], "unknown")
+
+        ambiguous_bridge = [
+            {
+                "item": {"loja": "StoreA", "ean": "1111111111111", "mpn": "MPN-BRIDGE", "detail_source": "live", "titulo": "A"},
+                "spec": {"os_status": "windows"},
+            },
+            {
+                "item": {"loja": "StoreB", "ean": "1111111111111", "detail_source": "live", "titulo": "B"},
+                "spec": {"os_status": "unknown"},
+            },
+            {
+                "item": {"loja": "StoreC", "mpn": "MPN-BRIDGE", "detail_source": "live", "titulo": "C"},
+                "spec": {"os_status": "unknown"},
+            },
+            {
+                "item": {"loja": "StoreD", "ean": "2222222222222", "mpn": "MPN-BRIDGE", "detail_source": "live", "titulo": "D"},
+                "spec": {"os_status": "unknown"},
+            },
+        ]
+        res_b = matching_guard.propagate_exact_os_evidence(tracker, ambiguous_bridge)
+        self.assertEqual(res_b, {"propagated": 1, "conflicts": 0})
+        self.assertEqual(ambiguous_bridge[1]["spec"]["os_status"], "windows")
+        self.assertEqual(ambiguous_bridge[2]["spec"]["os_status"], "unknown")
+        self.assertEqual(ambiguous_bridge[3]["spec"]["os_status"], "unknown")
+
     def test_weighted_coverage_and_degradation_detection(self):
         # 6*3 + 5*2 + 4*1 = 32; 15/32 = 46.9%
         stores = {
@@ -95,7 +143,7 @@ class Phase1V91Tests(unittest.TestCase):
         self.assertIn("LOW_TOTAL_ACCEPTED", codes)
         self.assertIn("TIER1_CONSECUTIVE_ZERO", codes)
 
-    def test_golden_sample_audit_is_deterministic(self):
+    def test_golden_sample_audit_is_deterministic_and_checks_quality_and_promo_state(self):
         offers = {}
         for i in range(35):
             url = f"https://example.pt/portatil-asus-tuf-{i}"
@@ -110,6 +158,7 @@ class Phase1V91Tests(unittest.TestCase):
                     "effective_tier": "DIAMANTE" if i == 0 else "OURO",
                     "stock": True,
                     "specs": {
+                        "cpu_modelo": "Intel Core i7-13620H",
                         "gpu_tipo": "dedicada",
                         "ram_gb": 16,
                         "vram_gb": 8,
@@ -128,6 +177,91 @@ class Phase1V91Tests(unittest.TestCase):
         self.assertEqual(len(r1["diamond_offers"]), 1)
         self.assertTrue(r1["diamond_offers"][0]["diamond_alert_trusted"])
         self.assertEqual(r1["random_sample"], r2["random_sample"])
+
+        low_quality_row = golden_sample_audit._summarize_record(
+            {
+                "loja": "Darty",
+                "titulo": "Portátil ASUS TUF F16",
+                "url": "https://example.pt/low-quality",
+                "price": 999.0,
+                "effective_value_score": 125.0,
+                "effective_tier": "DIAMANTE",
+                "stock": True,
+                "specs": {
+                    "gpu_tipo": "desconhecida",
+                    "os_status": "windows",
+                    "price_page_confidence": "HIGH",
+                },
+            }
+        )
+        self.assertFalse(low_quality_row["diamond_alert_trusted"])
+        self.assertEqual(low_quality_row["diamond_alert_hold_reason"], "spec_quality_low")
+
+        promo_row = golden_sample_audit._summarize_record(
+            {
+                "loja": "Radio Popular",
+                "titulo": "Portátil Lenovo LOQ",
+                "url": "https://example.pt/promo-row",
+                "price": 999.99,
+                "value_score": 88.1,
+                "tier": "OURO",
+                "promotion_checkout_price": 849.99,
+                "promotion_value_score": 102.8,
+                "promotion_tier": "OURO",
+                "stock": True,
+                "specs": {"os_status": "windows", "price_page_confidence": "HIGH"},
+            }
+        )
+        self.assertEqual(promo_row["price"], 849.99)
+        self.assertEqual(promo_row["value_score"], 102.8)
+        self.assertEqual(promo_row["tier"], "OURO")
+
+    def test_promotion_runtime_guard_marks_original_assessment_and_item_on_hold(self):
+        fake_tracker = types.SimpleNamespace(
+            LOGGER=logging.getLogger("test_promo_hold"),
+            discovery_routes=lambda cat, store: [],
+            _discover_html=lambda *args, **kwargs: 0,
+            candidate_priority=lambda item, weights, settings: 0.0,
+            select_with_cache=lambda items, spec_cache, max_items, weights, settings: items,
+            enrich=lambda item, config: (item, {}),
+            needs_price_refresh=lambda *args, **kwargs: False,
+            record_offer=lambda *args, **kwargs: (None, "k"),
+            maybe_alert=lambda *args, **kwargs: (False, False),
+            diamond_alert_trust_check=lambda *args, **kwargs: (False, "os_status_unknown"),
+            ntfy_send=lambda *args, **kwargs: True,
+            scraper=types.SimpleNamespace(
+                _PRICE_GUARD_ORIGINALS={"value_score": lambda rank, price, cfg: 125.0},
+                tier_from_value=lambda val, cfg: "DIAMANTE",
+                exceptional_deal_bonus=lambda price, conf, cfg: 0.0,
+            ),
+        )
+        promotion_runtime_guard.install(fake_tracker)
+        item = {
+            "loja": "Radio Popular",
+            "titulo": "Portátil ASUS TUF F16",
+            "url": "https://example.pt/promo-hold",
+            "preco": 1000.0,
+            "stock": True,
+            "promotion_price_live_confirmed": True,
+            "promotions": [
+                {
+                    "kind": "DIRECT_DISCOUNT",
+                    "percent": 10,
+                    "title": "10% direto",
+                    "eligibility": "explicit",
+                    "applicable": True,
+                }
+            ],
+        }
+        assessment = {"status": "ACEITE", "score_ranking": 85.0, "value_score": 108.0}
+        sent, suppressed = fake_tracker.maybe_alert(
+            {}, item, {"os_status": "unknown"}, assessment, "OURO", None, "k", {"alerta_min_tier": "OURO"}
+        )
+        self.assertFalse(sent)
+        self.assertTrue(suppressed)
+        self.assertFalse(assessment.get("diamond_alert_trusted"))
+        self.assertEqual(assessment.get("diamond_alert_hold_reason"), "os_status_unknown")
+        self.assertFalse(item.get("_diamond_alert_trusted"))
 
 
 if __name__ == "__main__":

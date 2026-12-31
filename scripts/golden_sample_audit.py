@@ -20,20 +20,61 @@ import scraper
 import tracker
 
 
+def _to_float(raw: Any, default: float = 0.0) -> float:
+    if raw is None:
+        return default
+    try:
+        return float(raw)
+    except (TypeError, ValueError):
+        return default
+
+
+def _effective_state(record: dict[str, Any]) -> tuple[Any, float, str | None]:
+    if (
+        record.get("effective_price") is not None
+        or record.get("effective_value_score") is not None
+        or record.get("effective_tier") is not None
+    ):
+        price = record.get("effective_price")
+        if price is None and record.get("promotion_applied"):
+            price = record.get("promotion_checkout_price")
+        if price is None:
+            price = record.get("price")
+        val = _to_float(
+            record.get("effective_value_score")
+            if record.get("effective_value_score") is not None
+            else record.get("value_score")
+        )
+        tier = record.get("effective_tier") or record.get("tier")
+        return price, val, tier
+
+    if (
+        record.get("promotion_checkout_price") is not None
+        or record.get("promotion_value_score") is not None
+        or record.get("promotion_tier") is not None
+    ):
+        price = (
+            record.get("promotion_checkout_price")
+            if record.get("promotion_checkout_price") is not None
+            else record.get("price")
+        )
+        val = _to_float(
+            record.get("promotion_value_score")
+            if record.get("promotion_value_score") is not None
+            else record.get("value_score")
+        )
+        tier = record.get("promotion_tier") or record.get("tier")
+        return price, val, tier
+
+    return record.get("price"), _to_float(record.get("value_score")), record.get("tier")
+
+
 def _effective_value(record: dict[str, Any]) -> float:
-    for key in ("effective_value_score", "promotion_value_score", "value_score"):
-        raw = record.get(key)
-        if raw is None:
-            continue
-        try:
-            return float(raw)
-        except (TypeError, ValueError):
-            continue
-    return 0.0
+    return _effective_state(record)[1]
 
 
 def _effective_tier(record: dict[str, Any]) -> str | None:
-    return record.get("effective_tier") or record.get("promotion_tier") or record.get("tier")
+    return _effective_state(record)[2]
 
 
 def _price_confidence(spec: dict[str, Any]) -> str:
@@ -49,16 +90,20 @@ def _price_confidence(spec: dict[str, Any]) -> str:
 
 def _summarize_record(record: dict[str, Any]) -> dict[str, Any]:
     spec = record.get("specs") if isinstance(record.get("specs"), dict) else {}
-    tier = _effective_tier(record)
-    val = _effective_value(record)
+    price, val, tier = _effective_state(record)
     price_conf = _price_confidence(spec)
     os_status = spec.get("os_status") or "unknown"
     check_spec = dict(spec)
     check_spec["os_status"] = os_status
+    spec_quality = scraper.quality(check_spec)[1]
     trusted, hold_reason = tracker.diamond_alert_trust_check(
         record,
         check_spec,
-        {"price_confidence": price_conf, "value_score": val},
+        {
+            "price_confidence": price_conf,
+            "value_score": val,
+            "qualidade_dados": spec_quality,
+        },
         tier,
     )
     return {
@@ -66,7 +111,7 @@ def _summarize_record(record: dict[str, Any]) -> dict[str, Any]:
         "titulo": record.get("titulo"),
         "url": record.get("url"),
         "configuration_key": record.get("configuration_key") or record.get("url"),
-        "price": record.get("effective_price") if record.get("effective_price") is not None else record.get("price"),
+        "price": price,
         "value_score": round(val, 1),
         "tier": tier,
         "stock": record.get("stock"),
