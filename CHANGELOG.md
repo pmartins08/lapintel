@@ -16,7 +16,7 @@ Este ficheiro concentra o histórico funcional e arquitetural relevante. Detalhe
 - **Consolidação:** integrou as correções nucleares do `PR #67` (`fix/review-block1-core`) e os filtros/otimizações de `feat/15-of-15-stores-residential`.
 - **Segurança de GitHub Actions:** removido o runner pessoal auto-alojado do workflow público e a dependência de tokens de deteção de runner; execução restrita a `ubuntu-latest`; actions fixadas por commit SHA-40; `permissions: contents: read` ao nível global (`contents: write` apenas no job `scrape`); `.github/workflows/ci.yml` ativado em `push` para `main` e com passo `history_integrity_guard.py`.
 - **Integridade de dados:** reforço de `scraper.eligible()`, `is_non_laptop_title()`, `url_is_excluded()` e `nram()` (eliminando confusão `GDDR*/VRAM → RAM`); sanitização histórica em `src/history_integrity_guard.py`; deteção de stock limitada ao contentor primário do produto (`tracker._scoped_product_stock()`).
-- **Diamond Alert Trust Gate e outbox NTFY:** retenção automática de alertas `DIAMANTE` sem preço `HIGH`, SO confirmado ou ficha `≥ MEDIA`; padrão `NTFY_OUTBOX_PATH` + `python runner.py flush-alerts` pós-persistência em `main`.
+- **Diamond Alert Trust Gate e outbox NTFY:** retenção automática de alertas `DIAMANTE` quando existem metadados de preço não-`HIGH`, `os_status` em `unknown`/`conflict` ou `qualidade_dados == BAIXA` (aceitando metadados ausentes por compatibilidade com registos legados); padrão `NTFY_OUTBOX_PATH` + `python runner.py flush-alerts` pós-persistência em `main` no workflow.
 - **System Guardian:** Pilar 1 reforçado com testes comportamentais e verificação do histórico.
 
 ## 9.0.0 — Release estável

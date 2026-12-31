@@ -19,7 +19,7 @@ A monitorização corre em **GitHub Actions (`ubuntu-latest`) a cada seis horas*
 2. **Confirmar** — identidade EAN/MPN, preço live, condição nova e disponibilidade elegível (stock limitado ao contentor do produto).
 3. **Avaliar** — produtividade, gaming, longevidade, portabilidade e custo total.
 4. **Comparar** — Value unificado, campanhas confirmadas, propagação exata de SO (`EAN`/`MPN`) e histórico verificável.
-5. **Validar e Notificar** — oportunidades Diamante passam pelo **Diamond Alert Trust Gate** (preço `HIGH`, SO confirmado `windows`/`none`, ficha `≥ MEDIA`), são gravadas em outbox e enviadas via NTFY apenas após validação e persistência em `main`.
+5. **Validar e Notificar** — oportunidades Diamante passam pelo **Diamond Alert Trust Gate** (preço `HIGH`, SO confirmado `windows`/`none`, ficha `≥ MEDIA` quando esses metadados existem). No **workflow de produção**, são gravadas em outbox (`NTFY_OUTBOX_PATH`) e enviadas via `runner.py flush-alerts` apenas após validação e persistência em `main`; em execução local (`python runner.py`) com `NTFY_TOPIC` definido e sem `NTFY_OUTBOX_PATH`, os alertas elegíveis podem ser enviados diretamente durante a execução.
 
 | Política | Regra atual |
 |---|---|
@@ -50,7 +50,7 @@ Configuração não equivale a cobertura integral. Nas Runs `#608`–`#610` (`20
 
 Cada execução grava `quality_metrics` (`C_w` e avisos de degradação silenciosa), `diamond_held_by_trust_gate` e `os_propagated_offers`. A auditoria reproduzível do Top 30 + 10 aleatórias corre via `scripts/golden_sample_audit.py`.
 
-Por execução: até **800 requests (`95`/loja), 360 fichas de detalhe, 650 avaliações e 12 minutos internos** (`15 minutos` de timeout do workflow, `8` workers, até `180` refreshes de preço live). Não há garantia de observar todos os produtos ou todas as campanhas. Consultar o [acesso às lojas](docs/STORE_ACCESS.md).
+No **workflow de produção**, por execução: até **800 requests (`95`/loja), 360 fichas de detalhe, 650 avaliações e 12 minutos internos** (`RUN_MAX_MINUTES=12`, `15 minutos` de timeout do workflow, `8` workers, até `180` refreshes de preço live). Em execução local de `python runner.py` sem `RUN_MAX_MINUTES` definido, o valor por defeito é de **8 minutos** (`tracker.py`). Não há garantia de observar todos os produtos ou todas as campanhas. Consultar o [acesso às lojas](docs/STORE_ACCESS.md).
 
 ## Executar e validar
 

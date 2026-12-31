@@ -16,7 +16,7 @@ Base: `9.1.0` (após merges do [PR `#68`](https://github.com/pmartins08/lapintel
 - **Nota sobre $C_w = 62,5\%$ (`20/32`):** representa a presença ponderada interna de ofertas aceites entre as `15` lojas monitorizadas (`6` Tier-1 × `3` + `5` Tier-2 × `2` + `4` Tier-3 × `1` = `32`), e **não** uma estimativa de quota do mercado português.
 - **`Novo Atalho` estabilizada:** recebeu `history_fallback` no `PR #69` (com confirmação live obrigatória via `coverage_guard.py`), mantendo `42` candidatos / `42` avaliados / `12` aceites nas 3 runs `#608`–`#610`.
 - **Lojas bloqueadas em Azure datacenter (`5/15`):** `CHIP7`, `PCDiga`, `PcComponentes`, `Worten` e `You Get`. O detetor de degradação sinaliza `3` avisos esperados `TIER1_CONSECUTIVE_ZERO` (`PCDiga`, `PcComponentes` e `Worten`).
-- **Auditoria *Golden Sample* (`scripts/golden_sample_audit.py` pós-Run `#610`):** `610` configurações únicas / `1.004` URLs mais recentes, `0` não-portáteis no histórico e no Top 30, `0` suspeitas `RAM == VRAM` e `5/5` ofertas `DIAMANTE` legadas retidas pelo Trust Gate.
+- **Auditoria *Golden Sample* (`scripts/golden_sample_audit.py` pós-Run `#610`):** `610` configurações únicas / `1.004` URLs mais recentes, `0` não-portáteis nas últimas entradas por URL (`entries[-1]`) e no Top 30, `0` suspeitas `RAM == VRAM` e `5/5` ofertas `DIAMANTE` legadas retidas pelo Trust Gate.
 
 ### Política de execução e segurança (pós-PR `#68`)
 - **Sem runners pessoais auto-alojados:** o mecanismo de runner residencial pessoal anterior foi removido no `PR #68` por segurança de repositório público (evitar execução de código não confiável ou exposição de recursos locais). O workflow corre exclusivamente em `ubuntu-latest` com actions fixadas por SHA-40 e `permissions` mínimas.
