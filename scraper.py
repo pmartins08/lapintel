@@ -393,13 +393,13 @@ _LAPTOP_EXPLICIT_RE = re.compile(
     r"\b(?:portatil|portateis|portatitl|laptop|laptops|notebook|notebooks|ultrabook|chromebook|"
     r"vivobook|zenbook|expertbook|proart|thinkpad|thinkbook|ideapad|loq|"
     r"omnibook|elitebook|probook|envy|pavilion|victus|swift|aspire|travelmate|"
-    r"rog\s+(?:strix\s+(?:g1[45678]|scar\s*1[5678])|zephyrus|flow)|tuf\s+(?:gaming\s+)?[af]1[45678]|"
+    r"rog\s+(?:strix\s+(?:g1[45678]|g[5678]\d{2}[a-z]*|scar\s*1[5678])|zephyrus|flow)|tuf\s+(?:gaming\s+)?[af]1[45678]|"
     r"legion\s+(?:[579]|pro|slim)|omen\s+1[567]|nitro\s+(?:v\s*)?1[4567]|"
     r"predator\s+(?:helios|triton))\b"
 )
 _GPU_CARD_RE = re.compile(r"\b(?:placa\s+grafica|placas\s+graficas|graphics\s+card|video\s+card)\b")
 _HARD_NON_LAPTOP_RE = re.compile(
-    r"\b(?:placa[- ]mae|motherboard|water\s*cooler|liquid\s*cooler|cooler\s+cpu|cpu\s+cooler|"
+    r"\b(?:desktop|placa[- ]mae|motherboard|water\s*cooler|liquid\s*cooler|cooler\s+cpu|cpu\s+cooler|"
     r"fonte\s+de\s+alimentacao|power\s+supply|caixa\s+(?:atx|pc|mid\s*tower)|"
     r"computador\s+(?:desktop|secretaria|de\s+secretaria|fixo|torre|bios)|"
     r"pc\s+(?:desktop|secretaria|torre|fixo)|bundle\s+pc\s+completo|"
@@ -408,7 +408,7 @@ _HARD_NON_LAPTOP_RE = re.compile(
     r"consola(?:\s+portatil)?|rog\s+(?:xbox\s+)?ally|legion\s+go|"
     r"ideatab|idea\s+tab|tab\s+m\d+|tab\s+p\d+|tab\s+one|\btb\d{3,4}[a-z]*\b|galaxy\s+tab|\bipad\b|"
     r"cadeira(?:\s+gaming|\s+de\s+escritorio|\s+escritorio)?|secretaria\s+gaming)\b"
-    r"|^\s*(?:desktop|torre|tabl(?:et)?|capa\s+tablet)\b"
+    r"|^\s*(?:torre|tabl(?:et)?|capa\s+tablet)\b"
 )
 _LEADING_PERIPHERAL_RE = re.compile(
     r"^\s*(?:monitor|monitores|rato|mouse|teclado|mochila|mala|bolsa|capa|caneta|stylus|"
