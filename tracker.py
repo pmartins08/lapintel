@@ -2655,6 +2655,10 @@ def main() -> dict:
     alerts += cross_store_alerts
     identity_refreshes = sum(row.get("identity_refreshes", 0) for row in stats.values())
     price_refreshes = sum(row.get("price_refreshes", 0) for row in stats.values())
+    diamond_held = sum(
+        1 for rec in match_records if (rec.get("assessment") or {}).get("diamond_alert_trusted") is False
+    )
+    os_propagated = int((market_evidence or {}).get("os_propagated_offers", 0))
     runtime = round(time.monotonic() - RUN_STARTED, 2)
     run = {
         "timestamp": now_iso(),
@@ -2667,6 +2671,8 @@ def main() -> dict:
         "alerts_sent": alerts,
         "notifications_suppressed": suppressed,
         "cross_store_alerts_sent": cross_store_alerts,
+        "diamond_held_by_trust_gate": diamond_held,
+        "os_propagated_offers": os_propagated,
         "access_requests": REQUESTS_USED,
         "requests_by_store": dict(sorted(REQUESTS_BY_STORE.items())),
         "detail_fetches": DETAIL_FETCHES_USED,
@@ -2677,6 +2683,26 @@ def main() -> dict:
         "tiers": tiers,
         "matching": matching,
     }
+
+    from src.run_quality_metrics import summarize_run_quality
+
+    run["quality_metrics"] = summarize_run_quality(
+        run, (history.get("learning", {}) or {}).get("runs", []) or []
+    )
+    q_cov = run["quality_metrics"]["coverage"]
+    LOGGER.info(
+        "Qualidade V9.1 | C_w=%.1f%% (%d/%d) | lojas_aceites=%d/%d | trust_gate_retidos=%d | os_propagados=%d | degradacao=%d",
+        q_cov["weighted_coverage_pct"],
+        q_cov["weighted_numerator"],
+        q_cov["weighted_denominator"],
+        q_cov["stores_with_accepted"],
+        q_cov["stores_total"],
+        diamond_held,
+        os_propagated,
+        len(run["quality_metrics"]["degradation_warnings"]),
+    )
+    for warning in run["quality_metrics"]["degradation_warnings"]:
+        LOGGER.warning("Degradação detetada | [%s] %s", warning.get("code"), warning.get("message"))
 
     run["access_health"] = summarize_access(
         run, per_store_limit=MAX_REQUESTS_PER_STORE, total_limit=MAX_REQUESTS

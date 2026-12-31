@@ -148,7 +148,7 @@ def propagate_exact_os_evidence(
             spec.pop("os_source", None)
             spec.pop("os_propagated_from_identifier", None)
 
-    grouped: dict[str, list[dict]] = {}
+    eligible_records: list[dict] = []
     for record in records:
         if not isinstance(record, dict):
             continue
@@ -156,24 +156,102 @@ def propagate_exact_os_evidence(
         spec = record.get("spec")
         if not isinstance(spec, dict):
             continue
-        key = _market_key(item)
-        if not key or key in blocked:
+        ean = _normal_id(item.get("ean"))
+        mpn = _normal_id(item.get("mpn"))
+        if not (ean or mpn):
             continue
-        grouped.setdefault(key, []).append(record)
+        if (ean and f"ean:{ean}" in blocked) or (mpn and f"mpn:{mpn}" in blocked):
+            continue
+        eligible_records.append(record)
+
+    n = len(eligible_records)
+    parent = list(range(n))
+
+    def find(idx: int) -> int:
+        while parent[idx] != idx:
+            parent[idx] = parent[parent[idx]]
+            idx = parent[idx]
+        return idx
+
+    def union(a: int, b: int) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    by_ean: dict[str, list[int]] = {}
+    by_mpn: dict[str, list[int]] = {}
+    for idx, rec in enumerate(eligible_records):
+        item = rec.get("item") or {}
+        ean = _normal_id(item.get("ean"))
+        mpn = _normal_id(item.get("mpn"))
+        if ean:
+            by_ean.setdefault(ean, []).append(idx)
+        if mpn:
+            by_mpn.setdefault(mpn, []).append(idx)
+
+    conflicting_roots: set[int] = set()
+    conflict_pairs: list[tuple[int, int]] = []
+
+    def _try_pair(i: int, j: int, *, check_ean_mismatch: bool) -> None:
+        li = eligible_records[i].get("item") or {}
+        ri = eligible_records[j].get("item") or {}
+        if check_ean_mismatch:
+            le, re_id = _normal_id(li.get("ean")), _normal_id(ri.get("ean"))
+            if le and re_id and le != re_id:
+                return
+        if configuration_conflicts(
+            tracker_module,
+            eligible_records[i].get("spec") or {},
+            eligible_records[j].get("spec") or {},
+        ):
+            conflict_pairs.append((i, j))
+            return
+        union(i, j)
+
+    for indices in by_ean.values():
+        for a in range(len(indices)):
+            for b in range(a + 1, len(indices)):
+                _try_pair(indices[a], indices[b], check_ean_mismatch=False)
+    for indices in by_mpn.values():
+        for a in range(len(indices)):
+            for b in range(a + 1, len(indices)):
+                _try_pair(indices[a], indices[b], check_ean_mismatch=True)
+
+    for i, j in conflict_pairs:
+        conflicting_roots.add(find(i))
+        conflicting_roots.add(find(j))
+
+    grouped: dict[int, list[dict]] = {}
+    for idx, rec in enumerate(eligible_records):
+        root = find(idx)
+        if root in conflicting_roots:
+            continue
+        grouped.setdefault(root, []).append(rec)
 
     propagated = 0
     conflicts = 0
     failed_sources = {"price_refresh_failed", "identity_refresh_failed"}
-    for key, members in grouped.items():
+    norm_fn = getattr(getattr(tracker_module, "scraper", None), "norm", None)
+    if not callable(norm_fn):
+        import scraper as _scraper
+        norm_fn = _scraper.norm
+
+    for members in grouped.values():
         stores = {str((m.get("item") or {}).get("loja") or "") for m in members}
         stores.discard("")
         if len(stores) < 2:
             continue
 
-        norm_fn = getattr(getattr(tracker_module, "scraper", None), "norm", None)
-        if not callable(norm_fn):
-            import scraper as _scraper
-            norm_fn = _scraper.norm
+        # Mantém registos com EANs não vazios contraditórios fora da mesma propagação.
+        distinct_eans = {_normal_id((m.get("item") or {}).get("ean")) for m in members}
+        distinct_eans.discard("")
+        if len(distinct_eans) > 1:
+            continue
+
+        group_key = next(
+            (k for k in (_market_key(m.get("item") or {}) for m in members) if k),
+            "exact_id",
+        )
 
         for member in members:
             spec = member["spec"]
@@ -205,7 +283,7 @@ def propagate_exact_os_evidence(
                 if spec.get("os_status") in {None, "unknown"}:
                     spec["os_status"] = agreed_os
                     spec["os_source"] = "cross_store_exact_id"
-                    spec["os_propagated_from_identifier"] = key
+                    spec["os_propagated_from_identifier"] = group_key
                     propagated += 1
         elif has_local_conflict or len(confirmed_statuses) > 1:
             for member in members:

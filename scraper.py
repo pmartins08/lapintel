@@ -393,7 +393,7 @@ _LAPTOP_EXPLICIT_RE = re.compile(
     r"\b(?:portatil|portateis|portatitl|laptop|laptops|notebook|notebooks|ultrabook|chromebook|"
     r"vivobook|zenbook|expertbook|proart|thinkpad|thinkbook|ideapad|loq|"
     r"omnibook|elitebook|probook|envy|pavilion|victus|swift|aspire|travelmate|"
-    r"rog\s+(?:strix\s+(?:g1[45678]|scar\s*1[5678])|zephyrus|flow)|tuf\s+(?:gaming\s+)?[af]1[45678]|"
+    r"rog\s+(?:strix\s+(?:g1[45678]|g[5678]\d{2}[a-z]*|scar\s*1[5678])|zephyrus|flow)|tuf\s+(?:gaming\s+)?[af]1[45678]|"
     r"legion\s+(?:[579]|pro|slim)|omen\s+1[567]|nitro\s+(?:v\s*)?1[4567]|"
     r"predator\s+(?:helios|triton))\b"
 )
