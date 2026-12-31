@@ -259,9 +259,58 @@ class Phase1V91Tests(unittest.TestCase):
         )
         self.assertFalse(sent)
         self.assertTrue(suppressed)
-        self.assertFalse(assessment.get("diamond_alert_trusted"))
+        self.assertIs(assessment.get("diamond_alert_trusted"), False)
         self.assertEqual(assessment.get("diamond_alert_hold_reason"), "os_status_unknown")
-        self.assertFalse(item.get("_diamond_alert_trusted"))
+        self.assertIs(item.get("_diamond_alert_trusted"), False)
+
+    def test_cross_store_diamond_trust_hold_is_counted_and_deduplicated(self):
+        best_offer = {
+            "loja": "Darty",
+            "url": "https://example.pt/asus-tuf-1",
+            "titulo": "Portátil ASUS TUF F16",
+            "price": 1000.0,
+            "tier": "DIAMANTE",
+            "value_score": 124.0,
+            "diamond_alert_trusted": False,
+        }
+        other_offer = {
+            "loja": "FNAC",
+            "url": "https://example.pt/fnac-asus-tuf-1",
+            "titulo": "Portátil ASUS TUF F16",
+            "price": 1150.0,
+            "tier": "OURO",
+            "value_score": 102.0,
+        }
+        group = {
+            "configuration_key": "cfg-cross-1",
+            "spread_eur": 150.0,
+            "offers": [best_offer, other_offer],
+        }
+        sent = tracker.maybe_alert_cross_store(
+            {"alert_state": {}},
+            group,
+            {"alerta_min_tier": "DIAMANTE", "cross_store_alert_min_eur": 50.0},
+        )
+        self.assertFalse(sent)
+        self.assertIs(best_offer.get("cross_store_diamond_held"), True)
+
+        # Alerta individual saiu antes do Trust Gate (sem flags no assessment/item)
+        only_cross = [
+            {
+                "item": {"loja": "Darty", "url": "https://example.pt/asus-tuf-1"},
+                "assessment": {},
+            }
+        ]
+        self.assertEqual(tracker._count_diamond_trust_holds(only_cross, {"groups": [group]}), 1)
+
+        # Mesmo portátil retido nos dois caminhos -> conta apenas 1 vez
+        both_paths = [
+            {
+                "item": {"loja": "Darty", "url": "https://example.pt/asus-tuf-1", "_diamond_alert_trusted": False},
+                "assessment": {"diamond_alert_trusted": False},
+            }
+        ]
+        self.assertEqual(tracker._count_diamond_trust_holds(both_paths, {"groups": [group]}), 1)
 
 
 if __name__ == "__main__":

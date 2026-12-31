@@ -1945,6 +1945,36 @@ def diamond_alert_trust_check(
     return True, None
 
 
+def _count_diamond_trust_holds(
+    match_records: list[dict],
+    matching: dict | None = None,
+) -> int:
+    """Conta ofertas únicas retidas pelo Trust Gate (individual e/ou cross-store)."""
+    held_keys: set[tuple[str, str]] = set()
+    for idx, rec in enumerate(match_records):
+        assessment = rec.get("assessment") or {}
+        item = rec.get("item") or {}
+        if (
+            assessment.get("diamond_alert_trusted") is False
+            or item.get("_diamond_alert_trusted") is False
+        ):
+            url = str(item.get("url") or "").strip()
+            store = str(item.get("loja") or "").strip()
+            held_keys.add((store, url) if url else (store, f"__rec_{idx}"))
+
+    for idx, group in enumerate((matching or {}).get("groups", [])):
+        offers = group.get("offers") or []
+        if not offers:
+            continue
+        best = offers[0]
+        if best.get("cross_store_diamond_held") is True:
+            url = str(best.get("url") or "").strip()
+            store = str(best.get("loja") or "").strip()
+            held_keys.add((store, url) if url else (store, f"__cross_{idx}"))
+
+    return len(held_keys)
+
+
 def finalize_run(run: dict) -> None:
     """Hook for decision metadata, independent of notification delivery."""
     return None
@@ -2204,6 +2234,7 @@ def maybe_alert_cross_store(history: dict, group: dict, settings: dict) -> bool:
     if order.get(str(best.get("tier") or ""), 0) < max(3, order.get(min_notify, 3)):
         return False
     if str(best.get("tier") or "").upper() == "DIAMANTE" and best.get("diamond_alert_trusted") is False:
+        best["cross_store_diamond_held"] = True
         return False
 
     key = f"cross_store:{group['configuration_key']}"
@@ -2656,12 +2687,7 @@ def main() -> dict:
     alerts += cross_store_alerts
     identity_refreshes = sum(row.get("identity_refreshes", 0) for row in stats.values())
     price_refreshes = sum(row.get("price_refreshes", 0) for row in stats.values())
-    diamond_held = sum(
-        1
-        for rec in match_records
-        if (rec.get("assessment") or {}).get("diamond_alert_trusted") is False
-        or (rec.get("item") or {}).get("_diamond_alert_trusted") is False
-    )
+    diamond_held = _count_diamond_trust_holds(match_records, matching)
     os_propagated = int((market_evidence or {}).get("os_propagated_offers", 0))
     runtime = round(time.monotonic() - RUN_STARTED, 2)
     run = {
