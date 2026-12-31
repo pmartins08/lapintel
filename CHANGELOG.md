@@ -2,6 +2,23 @@
 
 Este ficheiro concentra o histórico funcional e arquitetural relevante. Detalhes de implementação continuam preservados no histórico Git e nas métricas das runs; relatórios temporários de validação não são mantidos indefinidamente no repositório.
 
+## 9.1.0 — Observabilidade, Cobertura Ponderada e Golden Sample (PR #69)
+
+- **Cobertura ponderada interna $C_w$ e deteção de degradação (`src/run_quality_metrics.py`):** cálculo de $C_w$ com denominador `32` (`6` Tier-1 × `3` + `5` Tier-2 × `2` + `4` Tier-3 × `1`) e avisos automáticos para degradação silenciosa (`LOW_ACTIVE_STORES`, `LOW_TOTAL_ACCEPTED`, `TIER1_CONSECUTIVE_ZERO`).
+- **Auditoria *Golden Sample* (`scripts/golden_sample_audit.py`):** amostra reproduzível (Top 30 por estado efetivo coerente + 10 aleatórias com seed fixa), verificando não-portáteis, suspeitas `RAM == VRAM`, confiança de preço, confirmação de SO, stock e `qualidade_dados` no Trust Gate.
+- **Estabilização do `Novo Atalho`:** adicionado `history_fallback` em `config/config.json` (com confirmação live obrigatória via `coverage_guard.py`).
+- **Endurecimento de matching e Trust Gate:** propagação de SO por `EAN`/`MPN` atualizada para union-find bloqueando conflitos transitivos e pontes MPN ambíguas com EANs distintos (`src/matching_guard.py`); rejeição de desktops `ROG Strix` (`scraper.py`); contagem deduplicada de retenções Trust Gate entre caminho individual, promocional, preço e *cross-store* (`tracker.py`, `src/promotion_runtime_guard.py`, `src/price_change_alert_guard.py`).
+- **Validação em produção:** `3` runs consecutivas verdes em `main` (`#608`–`#610`, `200 / 197 / 167` aceites, `10/15` lojas ativas, $C_w = 62,5\%$, `0` não-portáteis, `5/5` Diamantes legados retidos), `541` testes unitários e `8/8` pilares do System Guardian.
+- **Versionamento SemVer (Etapa 2.1):** `version.py` atualizado para `9.1.0` mantendo `STATE_EPOCH = "8.8.8-refresh-1"` intacto.
+
+## 9.0.1 — Segurança, Integridade e Diamond Trust Gate (PR #68)
+
+- **Consolidação:** integrou as correções nucleares do `PR #67` (`fix/review-block1-core`) e os filtros/otimizações de `feat/15-of-15-stores-residential`.
+- **Segurança de GitHub Actions:** removido o runner pessoal auto-alojado do workflow público e a dependência de tokens de deteção de runner; execução restrita a `ubuntu-latest`; actions fixadas por commit SHA-40; `permissions: contents: read` ao nível global (`contents: write` apenas no job `scrape`); `.github/workflows/ci.yml` ativado em `push` para `main` e com passo `history_integrity_guard.py`.
+- **Integridade de dados:** reforço de `scraper.eligible()`, `is_non_laptop_title()`, `url_is_excluded()` e `nram()` (eliminando confusão `GDDR*/VRAM → RAM`); sanitização histórica em `src/history_integrity_guard.py`; deteção de stock limitada ao contentor primário do produto (`tracker._scoped_product_stock()`).
+- **Diamond Alert Trust Gate e outbox NTFY:** retenção automática de alertas `DIAMANTE` quando existem metadados de preço não-`HIGH`, `os_status` em `unknown`/`conflict` ou `qualidade_dados == BAIXA` (aceitando metadados ausentes por compatibilidade com registos legados); padrão `NTFY_OUTBOX_PATH` + `python runner.py flush-alerts` pós-persistência em `main` no workflow.
+- **System Guardian:** Pilar 1 reforçado com testes comportamentais e verificação do histórico.
+
 ## 9.0.0 — Release estável
 
 - **Disponibilidade e Cache sincronizados**: `availability_guard` força refresh live quando o TTL de 6h expira em lojas sem stock explícito em listagem (`Auchan`, `Clickfiel`, `Radio Popular`, `Darty`), eliminando falsas rejeições de `availability_not_eligible`.

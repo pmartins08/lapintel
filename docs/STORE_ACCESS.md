@@ -1,25 +1,27 @@
 # Acesso às lojas
 
-## Estado verificado (Fase 4.8 — `2026-12-23`)
+## Estado verificado (V9.1.0 — `2026-12-31`, Runs `#608`–`#610`)
 
-Base: `9.0.0` estável + Fase 4.8 (`a928e10` → Run `#586` em fallback automático `ubuntu-latest`).
+Base: `9.1.0` (após merges do [PR `#68`](https://github.com/pmartins08/lapintel/pull/68) e [PR `#69`](https://github.com/pmartins08/lapintel/pull/69)) em execução **100% `ubuntu-latest`** no GitHub Actions (`LAPINTEL_RESIDENTIAL_ACCESS=0`).
 
-### Produção GitHub Actions (`ubuntu-latest`, Run `#586` — `2026-12-23`)
-- **Workflow híbrido validado (`choose-runner` → fallback automático `ubuntu-latest`):** `completed / success` em **`10m 10s` workflow (`541,54 s` tracker — `-17,5%` mais rápida que a `#584`)**, **`selectolax==1.0.2`** instalado em Linux Python 3.11 e **`501/501` testes** verdes.
-- **`394` descobertos · `394` avaliados · `205` aceites (`100%` avaliados; `7` OURO)** em `9/15` lojas na janela (`UPTECHBOX 39`, `Darty 34`, `Tek4life 30`, `FNAC 27`, `Auchan 23`, `Globaldata 18`, `Clickfiel 16`, `MEO 10`, `Radio Popular 8`; `Novo Atalho` com oscilação transitória na Azure após ter feito `16` aceites na `#584`).
-- **Limpeza de estado comprovada:** `data/access_learning.json` caiu de **`1.206,0 KB` → `828,0 KB` (`-31,3%`, `auto_keys_left: 0`)**; `data/history.json` baixou de **`26.238,2 KB` → `25.465,9 KB`** logo na primeira run.
+### Produção GitHub Actions (`ubuntu-latest`)
 
-### Modo Residencial (`LAPINTEL_RESIDENTIAL_ACCESS=1`, benchmark local isolado)
-- **Novo recorde histórico absoluto:** **`556` descobertos · `427` avaliados · `220` aceites em `744,52 s` (`12m 24s` < `15 min`)**, `validate_decision_run.py` com exit `0`, **`14/15` lojas com candidatos (`15/15` sem bloqueio WAF)**.
-- **`CHIP7` desbloqueada** via sitemap oficial (`11` cand. / `11` eval. / `2` aceites, matching cross-store real); **`PCDiga` expandida** para `21` cand. / `16` eval. / `5` aceites após correção de `<li><strong>` em `scraper.pairs()`, fallback `<link rel="canonical">` em `tracker.jsonld_primary_product()` e remoção de `™`/`®`/`℠` em `scraper.norm()`.
-- **`PcComponentes` (`72` cand.) e `You Get` (`16` cand.):** descobertas em IP residencial, mas os primeiros `22`/`5` itens avaliados foram `ram_8gb` e o teto de `360` detail fetches esgotou antes dos restantes. **`Worten`:** `search_index` devolveu `0` URLs nesta tentativa (candidata a afinação fina futura).
+| Run | Evento | Duração (tracker) | Cand. / Aval. / Aceites | Lojas aceites | $C_w$ (interna) | `Novo Atalho` | `os_prop` | Alertas |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `#608` | `push` (`f4cfd59`) | `560,16 s` | `421 / 421 / 200` | `10/15` | `62,5%` (`20/32`) | `42 / 42 / 12` | `11` | `0` |
+| `#609` | `schedule` | `689,09 s` | `416 / 416 / 197` | `10/15` | `62,5%` (`20/32`) | `42 / 42 / 12` | `10` | `0` |
+| `#610` | `schedule` | `734,47 s` | `382 / 382 / 167` | `10/15` | `62,5%` (`20/32`) | `42 / 42 / 12` | `8` | `0` |
 
-### Arquitetura Híbrida e Caminhos Futuros `0 €` para Regresso à Cloud
-- **Agora:** `.github/workflows/tracker.yml` suporta `runner_mode` (`auto` / `self-hosted` / `cloud`) com job `choose-runner` (`ubuntu-latest`, `3 s`). Se existir um runner `self-hosted` online e livre (verificado via `RUNNER_CHECK_TOKEN`, opcional e só de leitura), corre em modo residencial (`LAPINTEL_RESIDENTIAL_ACCESS=1`); caso contrário, cai automaticamente e sem erro para `ubuntu-latest`.
-- **Futuro a `0 €/mês` (100% cloud):**
-  1. **Oracle Cloud Always Free** (VM Linux gratuita 24/7 com o mesmo `self-hosted` runner, testada com `scripts/store_access_probe.py`);
-  2. **Datafeeds oficiais gratuitos** (**TradeTracker PT** `0 €` para `You Get`, **Awin** custo líquido `0 €` para `PcComponentes`, `Worten`, `Globaldata` e `Auchan`);
-  3. **Outras clouds free-tier** (Fly.io / Render / Koyeb) validadas previamente via `store_access_probe.py`, mantendo sempre o fallback `ubuntu-latest`.
+- **Lojas com ofertas aceites (`10/15`):** `Auchan`, `Clickfiel`, `Darty`, `FNAC`, `Globaldata`, `MEO`, `Novo Atalho`, `Radio Popular`, `Tek4life` e `UPTECHBOX`.
+- **Nota sobre $C_w = 62,5\%$ (`20/32`):** representa a presença ponderada interna de ofertas aceites entre as `15` lojas monitorizadas (`6` Tier-1 × `3` + `5` Tier-2 × `2` + `4` Tier-3 × `1` = `32`), e **não** uma estimativa de quota do mercado português.
+- **`Novo Atalho` estabilizada:** recebeu `history_fallback` no `PR #69` (com confirmação live obrigatória via `coverage_guard.py`), mantendo `42` candidatos / `42` avaliados / `12` aceites nas 3 runs `#608`–`#610`.
+- **Lojas bloqueadas em Azure datacenter (`5/15`):** `CHIP7`, `PCDiga`, `PcComponentes`, `Worten` e `You Get`. O detetor de degradação sinaliza `3` avisos esperados `TIER1_CONSECUTIVE_ZERO` (`PCDiga`, `PcComponentes` e `Worten`).
+- **Auditoria *Golden Sample* (`scripts/golden_sample_audit.py` pós-Run `#610`):** `610` configurações únicas / `1.004` URLs mais recentes, `0` não-portáteis nas últimas entradas por URL (`entries[-1]`) e no Top 30, `0` suspeitas `RAM == VRAM` e `5/5` ofertas `DIAMANTE` legadas retidas pelo Trust Gate.
+
+### Política de execução e segurança (pós-PR `#68`)
+- **Sem runners pessoais auto-alojados:** o mecanismo de runner residencial pessoal anterior foi removido no `PR #68` por segurança de repositório público (evitar execução de código não confiável ou exposição de recursos locais). O workflow corre exclusivamente em `ubuntu-latest` com actions fixadas por SHA-40 e `permissions` mínimas.
+- **Conformidade:** o LapIntel não utiliza IP residencial, proxies, cookies de terceiros ou solvers de CAPTCHA para contornar restrições explícitas de acesso automatizado.
+- **Caminhos futuros para melhorar cobertura sem violar restrições:** avaliação de **feeds oficiais autorizados** (**Awin** para `Worten`, `Globaldata`, `PcComponentes`, `Darty`, `Auchan`; **TradeTracker PT** para `You Get`), verificando previamente cobertura real, frescura de stock, SKUs, condições de adesão e eventuais depósitos ou custos.
 
 ## Estado anterior (Run `#584` — `2026-12-23`)
 
